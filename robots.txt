@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://neuraldesksynthstudio-hash.github.io/sitemap.xml
