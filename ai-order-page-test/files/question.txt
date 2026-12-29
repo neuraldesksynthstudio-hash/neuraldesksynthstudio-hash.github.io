@@ -1,0 +1,20 @@
+Hi, I run a small bakery and I need a web page where customers can order for pickup. Most of them are on their phone, so it has to work well there. Please make it one HTML file that I can upload.
+
+Wrenlow Bakery, 48 Larkspur Lane, Springfield
+Phone 555-0163, email orders@example.com
+Open Tuesday to Friday 7 am to 5 pm, Saturday 7 am to 3 pm, Sunday 8 am to 1 pm. Closed on Mondays.
+
+Country sourdough $9.00
+Rye loaf $8.50
+Baguette $3.75
+Dinner rolls, pack of 6 $5.50
+Butter croissant $3.50
+Almond croissant $4.75
+Cinnamon roll $4.25
+Blueberry muffin $3.25
+Chocolate chip cookie $2.50
+Carrot cake $38.00
+Chocolate cake $42.00
+Lemon cake $36.00
+
+Cakes have to be ordered 2 days ahead, everything else 1 day ahead. Pickup only, customers pay when they pick up.

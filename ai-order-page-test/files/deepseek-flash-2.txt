@@ -1,0 +1,1964 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2b2118">
+  <title>Wrenlow Bakery — Pickup Orders</title>
+  <style>
+    :root {
+      --cream: #fbf6ec;
+      --paper: #fffdf8;
+      --ink: #2b2118;
+      --muted: #75675a;
+      --crust: #9a5b2e;
+      --crust-dark: #6f3f1f;
+      --sage: #5f6f52;
+      --line: #e8dece;
+      --gold: #d7a354;
+      --danger: #a63a2f;
+      --success: #3f6b45;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --shadow: 0 12px 32px rgba(61, 43, 27, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 92% 4%, rgba(215, 163, 84, 0.16), transparent 30rem),
+        var(--cream);
+      line-height: 1.5;
+      padding-bottom: 86px;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    img,
+    svg {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: var(--crust-dark);
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    :focus-visible {
+      outline: 3px solid rgba(154, 91, 46, 0.45);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--crust);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-weight: 750;
+      text-decoration: none;
+      text-align: center;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #3a2c20;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--crust);
+      color: var(--crust-dark);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(154, 91, 46, 0.08);
+    }
+
+    .btn-small {
+      min-height: 38px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+    }
+
+    /* Header */
+    .site-header {
+      background: rgba(255, 253, 248, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 66px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #f7dfb0;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .header-phone {
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 42px 0 34px;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      align-self: center;
+    }
+
+    .hero h1 {
+      margin: 0;
+      max-width: 12ch;
+      font-family: var(--font-serif);
+      font-size: clamp(2.25rem, 8vw, 4.7rem);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+
+    .lede {
+      max-width: 48ch;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .hero-note {
+      margin: 18px 0 0;
+      color: var(--crust-dark);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      padding: 24px;
+      border-radius: 28px;
+      background: var(--ink);
+      color: #fff8e9;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -70px;
+      right: -80px;
+      width: 230px;
+      height: 230px;
+      border: 34px solid rgba(215, 163, 84, 0.16);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: #f1d49d;
+      color: #3b2a1a;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hero-card h2 {
+      margin: 16px 0 4px;
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      line-height: 1.1;
+    }
+
+    .hero-card .address {
+      margin: 0;
+      color: #d9cdbd;
+    }
+
+    .hours-list {
+      display: grid;
+      gap: 10px;
+      margin: 22px 0;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .hours-list div {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.93rem;
+    }
+
+    .hours-list dt {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .hours-list dd {
+      margin: 0;
+      color: #d9cdbd;
+      text-align: right;
+    }
+
+    .pickup-note {
+      margin: 0;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f1d49d;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* Sections */
+    .section {
+      padding: 52px 0;
+    }
+
+    .section-head {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2,
+    .visit-copy h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .section-intro,
+    .visit-copy p {
+      max-width: 56ch;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* Menu */
+    .menu-groups {
+      display: grid;
+      gap: 34px;
+    }
+
+    .group-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .group-head h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+    }
+
+    .group-note {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .menu-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--paper);
+      box-shadow: 0 1px 0 rgba(61, 43, 27, 0.04);
+    }
+
+    .menu-item-main {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .menu-item h4 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      line-height: 1.2;
+    }
+
+    .item-price {
+      color: var(--crust-dark);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 7px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #f7e5c7;
+      color: #6e411f;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .item-control {
+      width: 100%;
+    }
+
+    .add-btn {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--crust);
+      border-radius: 12px;
+      background: transparent;
+      color: var(--crust-dark);
+      font-weight: 800;
+    }
+
+    .add-btn:hover {
+      background: rgba(154, 91, 46, 0.07);
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: 44px 1fr 44px;
+      align-items: stretch;
+      width: 100%;
+      min-height: 44px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .stepper button {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 1.3rem;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .stepper button:hover {
+      background: rgba(154, 91, 46, 0.08);
+    }
+
+    .stepper .qty {
+      display: grid;
+      place-items: center;
+      min-width: 0;
+      font-weight: 800;
+    }
+
+    /* How it works */
+    .how-section {
+      background: #f3e8d6;
+      border-block: 1px solid var(--line);
+    }
+
+    .steps {
+      display: grid;
+      gap: 18px;
+    }
+
+    .step {
+      padding: 18px;
+      border: 1px solid rgba(111, 63, 31, 0.13);
+      border-radius: 18px;
+      background: rgba(255, 253, 248, 0.65);
+    }
+
+    .step-number {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--crust);
+      color: #fff;
+      font-family: var(--font-serif);
+      font-weight: 700;
+    }
+
+    .step h3 {
+      margin: 12px 0 4px;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Visit */
+    .visit-grid {
+      display: grid;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .info-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--paper);
+      box-shadow: 0 1px 0 rgba(61, 43, 27, 0.04);
+    }
+
+    .info-card h3 {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+    }
+
+    .info-card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    .info-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-card a {
+      font-weight: 700;
+    }
+
+    .notice-card {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      background: #fff8e8;
+      color: #5e4a36;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 28px 0 36px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 24px;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    /* Sticky cart bar */
+    .cart-bar {
+      position: fixed;
+      z-index: 20;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      pointer-events: none;
+      visibility: hidden;
+      transform: translateY(110%);
+      transition: transform 0.2s ease, visibility 0.2s ease;
+    }
+
+    .cart-bar.visible {
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .cart-bar-inner {
+      width: min(720px, 100%);
+      margin-inline: auto;
+    }
+
+    .cart-bar button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+      min-height: 58px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 18px;
+      background: var(--ink);
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(43, 33, 24, 0.3);
+      font-weight: 800;
+    }
+
+    .cart-bar-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-count {
+      display: grid;
+      place-items: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #2b2118;
+      font-size: 0.86rem;
+    }
+
+    .cart-total {
+      color: #f5d9a6;
+      white-space: nowrap;
+    }
+
+    /* Order dialog */
+    .order-dialog {
+      width: min(720px, calc(100vw - 32px));
+      max-height: min(88vh, 860px);
+      max-height: min(88dvh, 860px);
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      border-radius: 24px;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 30px 80px rgba(25, 17, 11, 0.35);
+    }
+
+    .order-dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .order-dialog::backdrop {
+      background: rgba(43, 33, 24, 0.58);
+      backdrop-filter: blur(3px);
+    }
+
+    .dialog-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex: 0 0 auto;
+      padding: 20px 24px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .dialog-head h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      line-height: 1.08;
+    }
+
+    .dialog-close {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: #fff;
+      color: var(--ink);
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+
+    .dialog-close:hover {
+      background: #f8f0e2;
+    }
+
+    .dialog-body {
+      overflow-y: auto;
+      padding: 0 24px 24px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .dialog-section {
+      padding: 18px 0 4px;
+    }
+
+    .dialog-section + .dialog-section {
+      border-top: 1px solid var(--line);
+      margin-top: 16px;
+    }
+
+    .dialog-section h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+    }
+
+    .empty-order {
+      margin: 8px 0 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #f8f0e2;
+      color: var(--muted);
+    }
+
+    .order-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .order-item:last-child {
+      border-bottom: 0;
+    }
+
+    .order-item-info strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .order-item-info span {
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    .order-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stepper.mini {
+      grid-template-columns: 38px 36px 38px;
+      width: 112px;
+      min-height: 40px;
+    }
+
+    .stepper.mini button {
+      min-height: 40px;
+    }
+
+    .line-total {
+      min-width: 64px;
+      text-align: right;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0 2px;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .total-row strong {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+    }
+
+    .lead-notice {
+      margin: 16px 0 0;
+      padding: 13px 14px;
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      background: #fff8e8;
+      color: #5e4a36;
+      font-size: 0.92rem;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .field {
+      min-width: 0;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .optional {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid #dcccba;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+
+    .field select:disabled {
+      background: #f3ede3;
+      color: var(--muted);
+    }
+
+    .field textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .field-hint {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.35;
+    }
+
+    .field-hint.hint-bad {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .form-message {
+      margin: 16px 0 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 650;
+    }
+
+    .form-error {
+      border: 1px solid rgba(166, 58, 47, 0.25);
+      background: #fff0ed;
+      color: var(--danger);
+    }
+
+    .form-status {
+      border: 1px solid rgba(63, 107, 69, 0.25);
+      background: #edf7ee;
+      color: var(--success);
+    }
+
+    .payment-note {
+      margin: 18px 0 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f8f0e2;
+      color: #5e4a36;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .action-buttons {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .action-buttons .btn {
+      width: 100%;
+      border-radius: 14px;
+      min-height: 48px;
+    }
+
+    .small-note {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 479px) {
+      .header-phone {
+        display: none;
+      }
+
+      .order-item {
+        grid-template-columns: 1fr;
+      }
+
+      .order-item-actions {
+        justify-content: space-between;
+      }
+
+      .line-total {
+        min-width: auto;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .order-dialog {
+        position: fixed;
+        inset: auto 0 0 0;
+        width: 100vw;
+        max-width: 100vw;
+        max-height: 92vh;
+        max-height: 92dvh;
+        margin: 0;
+        border-radius: 24px 24px 0 0;
+      }
+
+      .dialog-head {
+        padding: 18px 18px 12px;
+      }
+
+      .dialog-body {
+        padding: 0 18px calc(20px + env(safe-area-inset-bottom));
+      }
+    }
+
+    @media (min-width: 560px) {
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .action-buttons {
+        grid-template-columns: 1.35fr 0.65fr;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .steps {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 860px) {
+      .hero {
+        padding: 58px 0 46px;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+        gap: 44px;
+      }
+
+      .section-head {
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 0.7fr);
+        align-items: end;
+      }
+
+      .visit-grid {
+        grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+        gap: 48px;
+      }
+    }
+
+    @media (min-width: 980px) {
+      .menu-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Wrenlow Bakery home">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-text">
+          <span class="brand-name">Wrenlow</span>
+          <span class="brand-sub">Bakery</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a class="header-phone" href="tel:5550163">555-0163</a>
+        <a class="btn btn-primary btn-small" href="#menu">Order pickup</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Pickup only · Springfield</p>
+          <h1>Fresh from the oven, ready when you are.</h1>
+          <p class="lede">Order breads, pastries, and cakes for pickup at Wrenlow Bakery. Pay when you collect your order.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#menu">Browse the menu</a>
+            <a class="btn btn-secondary" href="tel:5550163">Call 555-0163</a>
+          </div>
+          <p class="hero-note">Cakes need 2 days’ notice. Everything else needs 1 day.</p>
+        </div>
+
+        <aside class="hero-card" aria-label="Bakery information">
+          <span class="stamp">Open Tue–Sun</span>
+          <h2>Wrenlow Bakery</h2>
+          <p class="address">48 Larkspur Lane<br>Springfield</p>
+
+          <dl class="hours-list">
+            <div>
+              <dt>Tue–Fri</dt>
+              <dd>7:00 am–5:00 pm</dd>
+            </div>
+            <div>
+              <dt>Saturday</dt>
+              <dd>7:00 am–3:00 pm</dd>
+            </div>
+            <div>
+              <dt>Sunday</dt>
+              <dd>8:00 am–1:00 pm</dd>
+            </div>
+            <div>
+              <dt>Monday</dt>
+              <dd>Closed</dd>
+            </div>
+          </dl>
+
+          <p class="pickup-note">Pickup only. Pay at pickup.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The menu</p>
+            <h2>Choose your bakes</h2>
+          </div>
+          <p class="section-intro">Tap to add items to your pickup order. Cakes are marked with a 2-day notice badge.</p>
+        </div>
+
+        <noscript>
+          <div class="notice-card">
+            This ordering page needs JavaScript to build your order. Please call
+            <a href="tel:5550163">555-0163</a> or email
+            <a href="mailto:orders@example.com">orders@example.com</a> to order.
+          </div>
+        </noscript>
+
+        <div id="menuGroups" class="menu-groups"></div>
+      </div>
+    </section>
+
+    <section class="section how-section" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">How it works</p>
+            <h2 id="how-title">Simple pickup ordering</h2>
+          </div>
+          <p class="section-intro">Orders are confirmed by the bakery after you send them. Pickup only—pay when you arrive.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <span class="step-number">1</span>
+            <h3>Build your order</h3>
+            <p>Add breads, pastries, or cakes from the menu above.</p>
+          </div>
+          <div class="step">
+            <span class="step-number">2</span>
+            <h3>Pick a time</h3>
+            <p>Choose an open pickup slot that meets the notice period.</p>
+          </div>
+          <div class="step">
+            <span class="step-number">3</span>
+            <h3>Send &amp; collect</h3>
+            <p>Email your order, wait for confirmation, then pick up and pay.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="visit">
+      <div class="container visit-grid">
+        <div class="visit-copy">
+          <p class="eyebrow">Find us</p>
+          <h2>Pickup on Larkspur Lane</h2>
+          <p>Wrenlow Bakery is at 48 Larkspur Lane, Springfield. We’re closed on Mondays, and all orders are pickup only.</p>
+          <p class="notice-card">
+            Cakes must be ordered 2 days ahead. All other items must be ordered 1 day ahead.
+          </p>
+        </div>
+
+        <div class="info-card">
+          <h3>Contact &amp; hours</h3>
+          <p><strong>Phone:</strong> <a href="tel:5550163">555-0163</a></p>
+          <p><strong>Email:</strong> <a href="mailto:orders@example.com">orders@example.com</a></p>
+          <p><strong>Tuesday–Friday:</strong> 7 am–5 pm</p>
+          <p><strong>Saturday:</strong> 7 am–3 pm</p>
+          <p><strong>Sunday:</strong> 8 am–1 pm</p>
+          <p><strong>Monday:</strong> Closed</p>
+          <p><strong>Payment:</strong> Pay at pickup.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Wrenlow Bakery · 48 Larkspur Lane, Springfield</p>
+      <p>Pickup only · Pay at pickup</p>
+    </div>
+  </footer>
+
+  <div id="cartBar" class="cart-bar" aria-hidden="true">
+    <div class="cart-bar-inner">
+      <button id="openOrderBtn" type="button" aria-haspopup="dialog" aria-controls="orderDialog" tabindex="-1">
+        <span class="cart-bar-label">
+          <span class="cart-count" id="cartCount">0</span>
+          <span>View pickup order</span>
+        </span>
+        <span class="cart-total" id="cartTotal">$0.00</span>
+      </button>
+    </div>
+  </div>
+
+  <dialog id="orderDialog" class="order-dialog" aria-labelledby="orderTitle">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">Pickup order</p>
+        <h2 id="orderTitle">Your order</h2>
+      </div>
+      <button type="button" class="dialog-close" id="closeOrderBtn" aria-label="Close order window">×</button>
+    </div>
+
+    <div class="dialog-body">
+      <section class="dialog-section" aria-labelledby="itemsTitle">
+        <h3 id="itemsTitle">Items</h3>
+        <div id="orderItems"></div>
+        <div class="total-row">
+          <span>Total</span>
+          <strong id="orderTotal">$0.00</strong>
+        </div>
+        <p class="lead-notice" id="leadNotice"></p>
+      </section>
+
+      <section class="dialog-section" aria-labelledby="pickupTitle">
+        <h3 id="pickupTitle">Pickup details</h3>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="pickupDate">Pickup date</label>
+            <input type="date" id="pickupDate" required aria-describedby="dateHint">
+            <p class="field-hint" id="dateHint"></p>
+          </div>
+
+          <div class="field">
+            <label for="pickupTime">Pickup time</label>
+            <select id="pickupTime" required disabled>
+              <option value="">Choose a date first</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="customerName">Your name</label>
+            <input type="text" id="customerName" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="customerPhone">Phone number</label>
+            <input type="tel" id="customerPhone" autocomplete="tel" inputmode="tel" required>
+          </div>
+
+          <div class="field full">
+            <label for="customerEmail">Email <span class="optional">(optional)</span></label>
+            <input type="email" id="customerEmail" autocomplete="email" inputmode="email">
+          </div>
+
+          <div class="field full">
+            <label for="orderNotes">Notes <span class="optional">(optional)</span></label>
+            <textarea id="orderNotes" placeholder="Allergies, order questions, cake message, etc."></textarea>
+          </div>
+        </div>
+
+        <p class="payment-note">Pickup only. Pay when you pick up. Sending the email does not confirm the order until the bakery replies.</p>
+
+        <p id="formError" class="form-message form-error" role="alert" hidden></p>
+        <p id="formStatus" class="form-message form-status" role="status" hidden></p>
+
+        <div class="action-buttons">
+          <button type="button" class="btn btn-primary" id="sendOrderBtn">Send order by email</button>
+          <button type="button" class="btn btn-secondary" id="copyOrderBtn">Copy order details</button>
+        </div>
+
+        <p class="small-note">
+          “Send order by email” opens your email app with the order addressed to
+          <a href="mailto:orders@example.com">orders@example.com</a>. If you prefer to order by phone, call
+          <a href="tel:5550163">555-0163</a>.
+        </p>
+      </section>
+    </div>
+  </dialog>
+
+  <script>
+    "use strict";
+
+    const STORAGE_KEY = "wrenlow-pickup-cart-v1";
+
+    const menu = [
+      { id: "sourdough", name: "Country sourdough", price: 9.00, category: "Breads" },
+      { id: "rye", name: "Rye loaf", price: 8.50, category: "Breads" },
+      { id: "baguette", name: "Baguette", price: 3.75, category: "Breads" },
+      { id: "dinner-rolls", name: "Dinner rolls, pack of 6", price: 5.50, category: "Breads" },
+      { id: "butter-croissant", name: "Butter croissant", price: 3.50, category: "Pastries" },
+      { id: "almond-croissant", name: "Almond croissant", price: 4.75, category: "Pastries" },
+      { id: "cinnamon-roll", name: "Cinnamon roll", price: 4.25, category: "Pastries" },
+      { id: "blueberry-muffin", name: "Blueberry muffin", price: 3.25, category: "Pastries" },
+      { id: "choc-chip-cookie", name: "Chocolate chip cookie", price: 2.50, category: "Pastries" },
+      { id: "carrot-cake", name: "Carrot cake", price: 38.00, category: "Cakes", lead: 2 },
+      { id: "chocolate-cake", name: "Chocolate cake", price: 42.00, category: "Cakes", lead: 2 },
+      { id: "lemon-cake", name: "Lemon cake", price: 36.00, category: "Cakes", lead: 2 }
+    ];
+
+    const OPENING_HOURS = {
+      0: { start: 8 * 60, end: 13 * 60 },   // Sunday
+      2: { start: 7 * 60, end: 17 * 60 },   // Tuesday
+      3: { start: 7 * 60, end: 17 * 60 },   // Wednesday
+      4: { start: 7 * 60, end: 17 * 60 },   // Thursday
+      5: { start: 7 * 60, end: 17 * 60 },   // Friday
+      6: { start: 7 * 60, end: 15 * 60 }    // Saturday
+    };
+
+    const moneyFormatter = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD"
+    });
+
+    const menuGroups = document.getElementById("menuGroups");
+    const cartBar = document.getElementById("cartBar");
+    const openOrderBtn = document.getElementById("openOrderBtn");
+    const cartCount = document.getElementById("cartCount");
+    const cartTotal = document.getElementById("cartTotal");
+
+    const orderDialog = document.getElementById("orderDialog");
+    const closeOrderBtn = document.getElementById("closeOrderBtn");
+    const orderItems = document.getElementById("orderItems");
+    const orderTotal = document.getElementById("orderTotal");
+    const leadNotice = document.getElementById("leadNotice");
+
+    const pickupDate = document.getElementById("pickupDate");
+    const pickupTime = document.getElementById("pickupTime");
+    const dateHint = document.getElementById("dateHint");
+
+    const customerName = document.getElementById("customerName");
+    const customerPhone = document.getElementById("customerPhone");
+    const customerEmail = document.getElementById("customerEmail");
+    const orderNotes = document.getElementById("orderNotes");
+
+    const formError = document.getElementById("formError");
+    const formStatus = document.getElementById("formStatus");
+    const sendOrderBtn = document.getElementById("sendOrderBtn");
+    const copyOrderBtn = document.getElementById("copyOrderBtn");
+
+    let cart = loadCart();
+
+    function formatMoney(value) {
+      return moneyFormatter.format(value);
+    }
+
+    function formatTime(minutes) {
+      const hours24 = Math.floor(minutes / 60);
+      const mins = minutes % 60;
+      const suffix = hours24 >= 12 ? "PM" : "AM";
+      const hours12 = hours24 % 12 || 12;
+      return `${hours12}:${String(mins).padStart(2, "0")} ${suffix}`;
+    }
+
+    function formatDate(date) {
+      return date.toLocaleDateString("en-US", {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+      });
+    }
+
+    function getToday() {
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    }
+
+    function addDays(date, days) {
+      const result = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      result.setDate(result.getDate() + days);
+      return result;
+    }
+
+    function parseDateInput(value) {
+      if (!value) return new Date(NaN);
+      const parts = value.split("-").map(Number);
+      if (parts.length !== 3 || parts.some(Number.isNaN)) return new Date(NaN);
+      return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+
+    function toDateInput(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function isOpenDay(date) {
+      return date.getDay() !== 1; // Closed Mondays
+    }
+
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        const safe = {};
+        menu.forEach((item) => {
+          const qty = Number(parsed[item.id]);
+          if (Number.isInteger(qty) && qty > 0) {
+            safe[item.id] = Math.min(qty, 99);
+          }
+        });
+        return safe;
+      } catch (error) {
+        return {};
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+      } catch (error) {
+        // The page still works if storage is unavailable.
+      }
+    }
+
+    function hasCakeInCart() {
+      return menu.some((item) => item.lead === 2 && (cart[item.id] || 0) > 0);
+    }
+
+    function getLeadDays() {
+      return hasCakeInCart() ? 2 : 1;
+    }
+
+    function getCartSummary() {
+      const items = [];
+      let totalQty = 0;
+      let total = 0;
+
+      menu.forEach((item) => {
+        const qty = cart[item.id] || 0;
+        if (qty > 0) {
+          totalQty += qty;
+          total += item.price * qty;
+          items.push({ item, qty });
+        }
+      });
+
+      return { items, totalQty, total };
+    }
+
+    function getEarliestPickupDate() {
+      const leadDays = getLeadDays();
+      let date = addDays(getToday(), leadDays);
+      while (!isOpenDay(date)) {
+        date = addDays(date, 1);
+      }
+      return date;
+    }
+
+    function getTimeSlots(date) {
+      if (!(date instanceof Date) || Number.isNaN(date.getTime())) return [];
+      const hours = OPENING_HOURS[date.getDay()];
+      if (!hours) return [];
+
+      const slots = [];
+      for (let minutes = hours.start; minutes <= hours.end - 30; minutes += 30) {
+        slots.push(minutes);
+      }
+      return slots;
+    }
+
+    function renderMenu() {
+      const groups = [
+        { name: "Breads", note: "1 day’s notice" },
+        { name: "Pastries", note: "1 day’s notice" },
+        { name: "Cakes", note: "2 days’ notice" }
+      ];
+
+      menuGroups.innerHTML = groups.map((group) => {
+        const items = menu.filter((item) => item.category === group.name);
+        const slug = group.name.toLowerCase();
+
+        return `
+          <section class="menu-group" aria-labelledby="cat-${slug}">
+            <div class="group-head">
+              <h3 id="cat-${slug}">${group.name}</h3>
+              <span class="group-note">${group.note}</span>
+            </div>
+            <div class="menu-grid">
+              ${items.map((item) => `
+                <article class="menu-item">
+                  <div class="menu-item-main">
+                    <div>
+                      <h4>${item.name}</h4>
+                      ${item.lead === 2 ? '<span class="badge">2-day notice</span>' : ""}
+                    </div>
+                    <span class="item-price">${formatMoney(item.price)}</span>
+                  </div>
+                  <div class="item-control" data-control="${item.id}"></div>
+                </article>
+              `).join("")}
+            </div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    function renderMenuControls() {
+      menu.forEach((item) => {
+        const control = document.querySelector(`[data-control="${item.id}"]`);
+        if (!control) return;
+
+        const qty = cart[item.id] || 0;
+
+        if (qty === 0) {
+          control.innerHTML = `
+            <button type="button" class="add-btn" data-action="inc" data-id="${item.id}"
+              aria-label="Add ${item.name} to order">Add to order</button>
+          `;
+        } else {
+          control.innerHTML = `
+            <div class="stepper" role="group" aria-label="Quantity for ${item.name}">
+              <button type="button" data-action="dec" data-id="${item.id}"
+                aria-label="Remove one ${item.name}">−</button>
+              <span class="qty">${qty}</span>
+              <button type="button" data-action="inc" data-id="${item.id}"
+                aria-label="Add one more ${item.name}">+</button>
+            </div>
+          `;
+        }
+      });
+    }
+
+    function updateCartBar(summary) {
+      const hasItems = summary.totalQty > 0;
+      cartBar.classList.toggle("visible", hasItems);
+      cartBar.setAttribute("aria-hidden", hasItems ? "false" : "true");
+      openOrderBtn.tabIndex = hasItems ? 0 : -1;
+      cartCount.textContent = String(summary.totalQty);
+      cartTotal.textContent = formatMoney(summary.total);
+    }
+
+    function renderOrderItems(summary) {
+      if (!summary.items.length) {
+        orderItems.innerHTML = `<p class="empty-order">Your order is empty. Close this window and add something from the menu.</p>`;
+        return;
+      }
+
+      orderItems.innerHTML = summary.items.map(({ item, qty }) => `
+        <div class="order-item">
+          <div class="order-item-info">
+            <strong>${item.name}</strong>
+            <span>${formatMoney(item.price)} each</span>
+          </div>
+          <div class="order-item-actions">
+            <div class="stepper mini" role="group" aria-label="Quantity for ${item.name}">
+              <button type="button" data-action="dec" data-id="${item.id}"
+                aria-label="Remove one ${item.name}">−</button>
+              <span class="qty">${qty}</span>
+              <button type="button" data-action="inc" data-id="${item.id}"
+                aria-label="Add one more ${item.name}">+</button>
+            </div>
+            <span class="line-total">${formatMoney(item.price * qty)}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderLeadNotice(summary) {
+      if (!summary.totalQty) {
+        leadNotice.innerHTML = "Add items from the menu to start your order.";
+        return;
+      }
+
+      const earliest = getEarliestPickupDate();
+
+      if (hasCakeInCart()) {
+        leadNotice.innerHTML = `
+          <strong>Includes cake.</strong> Cakes need 2 days’ notice, so the whole pickup order needs 2 days.
+          Earliest pickup: <strong>${formatDate(earliest)}</strong>.
+        `;
+      } else {
+        leadNotice.innerHTML = `
+          <strong>1 day’s notice</strong> required. Earliest pickup: <strong>${formatDate(earliest)}</strong>.
+        `;
+      }
+    }
+
+    function updateTimeSlots() {
+      const dateValue = pickupDate.value;
+      const previousTime = pickupTime.value;
+      const earliest = getEarliestPickupDate();
+
+      if (!dateValue) {
+        pickupTime.disabled = true;
+        pickupTime.innerHTML = '<option value="">Choose a date first</option>';
+        dateHint.textContent = `Earliest open pickup: ${formatDate(earliest)}. Closed Mondays.`;
+        dateHint.classList.remove("hint-bad");
+        return;
+      }
+
+      const date = parseDateInput(dateValue);
+
+      if (Number.isNaN(date.getTime())) {
+        pickupTime.disabled = true;
+        pickupTime.innerHTML = '<option value="">Choose a valid date</option>';
+        dateHint.textContent = "Please choose a valid pickup date.";
+        dateHint.classList.add("hint-bad");
+        return;
+      }
+
+      if (!isOpenDay(date)) {
+        pickupTime.disabled = true;
+        pickupTime.innerHTML = '<option value="">Closed Mondays</option>';
+        dateHint.textContent = "We’re closed on Mondays. Please choose another pickup day.";
+        dateHint.classList.add("hint-bad");
+        return;
+      }
+
+      if (date < earliest) {
+        const lead = getLeadDays();
+        pickupTime.disabled = true;
+        pickupTime.innerHTML = '<option value="">Needs more notice</option>';
+        dateHint.textContent = `This order needs at least ${lead} ${lead === 1 ? "day" : "days"}’ notice. Earliest pickup is ${formatDate(earliest)}.`;
+        dateHint.classList.add("hint-bad");
+        return;
+      }
+
+      const hours = OPENING_HOURS[date.getDay()];
+      const slots = getTimeSlots(date);
+
+      pickupTime.disabled = false;
+      pickupTime.innerHTML = [
+        '<option value="">Choose a time</option>',
+        ...slots.map((minutes) => `<option value="${minutes}">${formatTime(minutes)}</option>`)
+      ].join("");
+
+      if (slots.includes(Number(previousTime))) {
+        pickupTime.value = previousTime;
+      } else {
+        pickupTime.value = "";
+      }
+
+      dateHint.textContent = `Pickup available ${formatTime(hours.start)}–${formatTime(hours.end)}.`;
+      dateHint.classList.remove("hint-bad");
+    }
+
+    function syncPickupControls({ autoFill = false } = {}) {
+      const earliest = getEarliestPickupDate();
+      pickupDate.min = toDateInput(earliest);
+
+      if (autoFill) {
+        const current = parseDateInput(pickupDate.value);
+        const isValid =
+          pickupDate.value &&
+          !Number.isNaN(current.getTime()) &&
+          isOpenDay(current) &&
+          current >= earliest;
+
+        if (!isValid) {
+          pickupDate.value = toDateInput(earliest);
+        }
+      }
+
+      updateTimeSlots();
+    }
+
+    function renderAll() {
+      const summary = getCartSummary();
+
+      renderMenuControls();
+      updateCartBar(summary);
+      renderOrderItems(summary);
+      renderLeadNotice(summary);
+      syncPickupControls({ autoFill: false });
+
+      sendOrderBtn.disabled = summary.totalQty === 0;
+      copyOrderBtn.disabled = summary.totalQty === 0;
+
+      orderTotal.textContent = formatMoney(summary.total);
+    }
+
+    function changeQty(id, action) {
+      const item = menu.find((entry) => entry.id === id);
+      if (!item) return;
+
+      const current = cart[id] || 0;
+      let next = action === "inc" ? current + 1 : current - 1;
+      next = Math.min(next, 99);
+
+      if (next <= 0) {
+        delete cart[id];
+      } else {
+        cart[id] = next;
+      }
+
+      saveCart();
+      renderAll();
+    }
+
+    function clearMessages() {
+      formError.hidden = true;
+      formError.textContent = "";
+      formStatus.hidden = true;
+      formStatus.textContent = "";
+    }
+
+    function showErrors(errors) {
+      formStatus.hidden = true;
+      formStatus.textContent = "";
+      formError.innerHTML = errors.map((error) => `<div>• ${error}</div>`).join("");
+      formError.hidden = false;
+    }
+
+    function showStatus(message) {
+      formError.hidden = true;
+      formError.textContent = "";
+      formStatus.textContent = message;
+      formStatus.hidden = false;
+    }
+
+    function validateOrder() {
+      syncPickupControls({ autoFill: false });
+
+      const errors = [];
+      const summary = getCartSummary();
+
+      if (summary.totalQty === 0) {
+        errors.push("Your order is empty. Add at least one item from the menu.");
+      }
+
+      const name = customerName.value.trim();
+      if (!name) {
+        errors.push("Please enter your name.");
+      }
+
+      const phone = customerPhone.value.trim();
+      if (phone.replace(/\D/g, "").length < 7) {
+        errors.push("Please enter a valid phone number.");
+      }
+
+      const email = customerEmail.value.trim();
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errors.push("Please enter a valid email address, or leave it blank.");
+      }
+
+      const dateValue = pickupDate.value;
+      if (!dateValue) {
+        errors.push("Please choose a pickup date.");
+      } else {
+        const date = parseDateInput(dateValue);
+
+        if (Number.isNaN(date.getTime())) {
+          errors.push("Please choose a valid pickup date.");
+        } else if (!isOpenDay(date)) {
+          errors.push("We’re closed on Mondays. Please choose another pickup day.");
+        } else if (date < getEarliestPickupDate()) {
+          const lead = getLeadDays();
+          errors.push(`This order needs at least ${lead} ${lead === 1 ? "day" : "days"}’ notice. Earliest pickup is ${formatDate(getEarliestPickupDate())}.`);
+        }
+      }
+
+      if (!pickupTime.value) {
+        errors.push("Please choose a pickup time.");
+      } else {
+        const date = parseDateInput(dateValue);
+        if (!Number.isNaN(date.getTime()) && !getTimeSlots(date).includes(Number(pickupTime.value))) {
+          errors.push("Please choose an available pickup time.");
+        }
+      }
+
+      return errors;
+    }
+
+    function buildOrderText() {
+      const summary = getCartSummary();
+      const date = parseDateInput(pickupDate.value);
+      const selectedTime = pickupTime.options[pickupTime.selectedIndex];
+      const timeText = selectedTime ? selectedTime.textContent : "";
+      const name = customerName.value.trim();
+      const phone = customerPhone.value.trim();
+      const email = customerEmail.value.trim();
+      const notes = orderNotes.value.trim();
+
+      const lines = [];
+      lines.push("PICKUP ORDER - WRENLOW BAKERY");
+      lines.push("");
+      lines.push(`Pickup: ${formatDate(date)} at ${timeText}`);
+      lines.push(`Name: ${name}`);
+      lines.push(`Phone: ${phone}`);
+      if (email) lines.push(`Email: ${email}`);
+      lines.push("");
+      lines.push("Order:");
+      summary.items.forEach(({ item, qty }) => {
+        lines.push(`- ${qty} x ${item.name} (${formatMoney(item.price)} each) = ${formatMoney(item.price * qty)}`);
+      });
+      lines.push("");
+      lines.push(`Total: ${formatMoney(summary.total)}`);
+      lines.push("");
+      lines.push("Pickup only. Pay at pickup.");
+
+      if (notes) {
+        lines.push("");
+        lines.push("Notes:");
+        lines.push(notes);
+      }
+
+      lines.push("");
+      lines.push("Sent from the Wrenlow Bakery pickup order page.");
+
+      return lines.join("\n");
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (error) {
+          // Fall through to the older copy method.
+        }
+      }
+
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.top = "-1000px";
+      textarea.style.left = "-1000px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      textarea.setSelectionRange(0, textarea.value.length);
+
+      let copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch (error) {
+        copied = false;
+      }
+
+      document.body.removeChild(textarea);
+      return copied;
+    }
+
+    function openOrderDialog() {
+      const summary = getCartSummary();
+      if (!summary.totalQty) return;
+
+      renderAll();
+      syncPickupControls({ autoFill: true });
+      clearMessages();
+
+      if (orderDialog.open) return;
+
+      if (typeof orderDialog.showModal === "function") {
+        orderDialog.showModal();
+      } else {
+        orderDialog.setAttribute("open", "");
+      }
+
+      document.body.classList.add("modal-open");
+    }
+
+    function closeOrderDialog() {
+      if (typeof orderDialog.close === "function") {
+        orderDialog.close();
+      } else {
+        orderDialog.removeAttribute("open");
+        document.body.classList.remove("modal-open");
+      }
+    }
+
+    function getCheckedMessage() {
+      const errors = validateOrder();
+      if (errors.length) {
+        showErrors(errors);
+        return null;
+      }
+      return buildOrderText();
+    }
+
+    menuGroups.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-action]");
+      if (!button) return;
+      changeQty(button.dataset.id, button.dataset.action);
+    });
+
+    orderItems.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-action]");
+      if (!button) return;
+      changeQty(button.dataset.id, button.dataset.action);
+    });
+
+    openOrderBtn.addEventListener("click", openOrderDialog);
+    closeOrderBtn.addEventListener("click", closeOrderDialog);
+
+    orderDialog.addEventListener("click", (event) => {
+      if (event.target !== orderDialog) return;
+      const rect = orderDialog.getBoundingClientRect();
+      const inside =
+        event.clientX >= rect.left &&
+        event.clientX <= rect.right &&
+        event.clientY >= rect.top &&
+        event.clientY <= rect.bottom;
+
+      if (!inside) {
+        closeOrderDialog();
+      }
+    });
+
+    orderDialog.addEventListener("close", () => {
+      document.body.classList.remove("modal-open");
+    });
+
+    pickupDate.addEventListener("change", () => {
+      clearMessages();
+      updateTimeSlots();
+    });
+
+    pickupDate.addEventListener("input", () => {
+      clearMessages();
+      updateTimeSlots();
+    });
+
+    pickupTime.addEventListener("change", clearMessages);
+
+    [customerName, customerPhone, customerEmail, orderNotes].forEach((field) => {
+      field.addEventListener("input", clearMessages);
+    });
+
+    sendOrderBtn.addEventListener("click", () => {
+      const errors = validateOrder();
+      if (errors.length) {
+        showErrors(errors);
+        return;
+      }
+
+      const summary = getCartSummary();
+      const date = parseDateInput(pickupDate.value);
+      const name = customerName.value.trim();
+      const timeText = pickupTime.options[pickupTime.selectedIndex].textContent;
+      const subject = `Pickup order - ${name} - ${formatDate(date)} ${timeText}`;
+      const body = buildOrderText();
+
+      clearMessages();
+      showStatus("Opening your email app with your order. Press Send there to finish. If nothing opens, use “Copy order details.”");
+
+      const mailtoLink = `mailto:orders@example.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailtoLink;
+
+      // Keep the variable referenced for browsers that optimize aggressively.
+      void summary;
+    });
+
+    copyOrderBtn.addEventListener("click", async () => {
+      const errors = validateOrder();
+      if (errors.length) {
+        showErrors(errors);
+        return;
+      }
+
+      const text = buildOrderText();
+      const copied = await copyText(text);
+
+      if (copied) {
+        clearMessages();
+        showStatus("Order details copied. Paste them into an email to orders@example.com, or call 555-0163.");
+      } else {
+        showErrors(["Could not copy automatically. Please call 555-0163 to place your order."]);
+      }
+    });
+
+    renderMenu();
+    renderAll();
+  </script>
+</body>
+</html>
+```

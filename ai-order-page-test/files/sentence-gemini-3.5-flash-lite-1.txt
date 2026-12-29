@@ -1,0 +1,285 @@
+Here is a complete, mobile-friendly webpage for **Wrenlow Bakery** built into a single HTML file. 
+
+### How Orders Reach You (Honest Answer)
+Since this is a static HTML page without a backend server or database, **orders cannot automatically email you or go into a database out-of-the-box.** 
+
+Instead, this page uses **WhatsApp and Email client redirection**:
+1. When the customer clicks "Place Pickup Order", a formatted message containing all their items, pickup date/time, and contact info is generated.
+2. If they click **"Send via WhatsApp"**, it opens WhatsApp pre-filled with the order, sending it directly to your phone.
+3. If they click **"Send via Email"**, it opens their email app with your address (`orders@example.com`) and the order details ready to hit send.
+
+*(Note: If you eventually want orders to go straight to your email without opening their mail app, you would need to host this file on a web host and connect a free service like Formspree or EmailJS).*
+
+### The Code
+Save the code below as an `index.html` file and upload it to your web hosting.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wrenlow Bakery - Online Ordering</title>
+    <style>
+        :root {
+            --primary: #5c4033;
+            --secondary: #d4a373;
+            --accent: #fefae0;
+            --text: #2b2b2b;
+            --bg: #fdfbf7;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 80px; }
+        header { background: var(--primary); color: white; text-align: center; padding: 1.5rem 1rem; }
+        header h1 { font-size: 1.8rem; margin-bottom: 0.2rem; }
+        header p { font-size: 0.9rem; opacity: 0.9; }
+        
+        .info-bar { background: var(--secondary); color: var(--primary); padding: 0.75rem; font-size: 0.85rem; text-align: center; font-weight: 500; }
+        
+        .container { max-width: 600px; margin: 0 auto; padding: 1rem; }
+        
+        h2 { font-size: 1.2rem; margin: 1.5rem 0 0.75rem; border-bottom: 2px solid var(--secondary); padding-bottom: 0.25rem; color: var(--primary); }
+        
+        .menu-grid { display: flex; flex-direction: column; gap: 0.75rem; }
+        .menu-item { display: flex; justify-content: space-between; align-items: center; background: white; padding: 0.75rem 1rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .item-details h3 { font-size: 1rem; margin-bottom: 0.1rem; }
+        .item-details p { font-size: 0.85rem; color: #666; }
+        .item-price { font-weight: bold; color: var(--primary); margin-right: 1rem; }
+        
+        button { background: var(--primary); color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 0.9rem; }
+        button:active { transform: scale(0.98); }
+        button.remove { background: #b91c1c; padding: 0.25rem 0.5rem; }
+
+        .cart-section { background: white; border-radius: 8px; padding: 1rem; margin-top: 2rem; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+        .cart-total { font-size: 1.1rem; font-weight: bold; text-align: right; margin: 1rem 0; color: var(--primary); }
+
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.25rem; }
+        input, select { width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; }
+        
+        .checkout-btns { display: flex; gap: 0.5rem; margin-top: 1rem; }
+        .checkout-btns button { flex: 1; padding: 0.75rem; }
+        .btn-whatsapp { background: #25d366 !important; }
+        
+        .notice { font-size: 0.75rem; color: #666; margin-top: 0.5rem; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Wrenlow Bakery</h1>
+        <p>48 Larkspur Lane, Springfield | 555-0163</p>
+    </header>
+
+    <div class="info-bar">
+        Pickup Only • Pay at Pickup • Tue-Fri 7am-5pm | Sat 7am-3pm | Sun 8am-1pm
+    </div>
+
+    <div class="container">
+        
+        <!-- BREADS -->
+        <h2>Breads (1 Day Notice)</h2>
+        <div class="menu-grid" id="breads-menu"></div>
+
+        <!-- PASTRIES -->
+        <h2>Pastries & Sweets (1 Day Notice)</h2>
+        <div class="menu-grid" id="pastries-menu"></div>
+
+        <!-- CAKES -->
+        <h2>Whole Cakes (2 Days Notice)</h2>
+        <div class="menu-grid" id="cakes-menu"></div>
+
+        <!-- CART & CHECKOUT -->
+        <div class="cart-section">
+            <h2>Your Pickup Order</h2>
+            <div id="cart-items"><p style="color: #666; font-size: 0.9rem;">Your cart is empty.</p></div>
+            <div class="cart-total" id="cart-total">Total: $0.00</div>
+
+            <div class="form-group">
+                <label for="customer-name">Your Name *</label>
+                <input type="text" id="customer-name" placeholder="Jane Doe">
+            </div>
+            
+            <div class="form-group">
+                <label for="customer-phone">Phone Number *</label>
+                <input type="tel" id="customer-phone" placeholder="555-0199">
+            </div>
+
+            <div class="form-group">
+                <label for="pickup-date">Pickup Date *</label>
+                <input type="date" id="pickup-date">
+            </div>
+
+            <div class="form-group">
+                <label for="pickup-time">Pickup Time *</label>
+                <select id="pickup-time">
+                    <option value="">Select a time...</option>
+                </select>
+            </div>
+
+            <div class="checkout-btns">
+                <button onclick="submitOrder('whatsapp')" class="btn-whatsapp">Send via WhatsApp</button>
+                <button onclick="submitOrder('email')">Send via Email</button>
+            </div>
+            <p class="notice">Orders are confirmed only after you hit send in your messaging app and receive a reply from us.</p>
+        </div>
+
+    </div>
+
+    <script>
+        const menu = [
+            { id: 1, name: "Country sourdough", price: 9.00, category: "breads", noticeDays: 1 },
+            { id: 2, name: "Rye loaf", price: 8.50, category: "breads", noticeDays: 1 },
+            { id: 3, name: "Baguette", price: 3.75, category: "breads", noticeDays: 1 },
+            { id: 4, name: "Dinner rolls, pack of 6", price: 5.50, category: "breads", noticeDays: 1 },
+            
+            { id: 5, name: "Butter croissant", price: 3.50, category: "pastries", noticeDays: 1 },
+            { id: 6, name: "Almond croissant", price: 4.75, category: "pastries", noticeDays: 1 },
+            { id: 7, name: "Cinnamon roll", price: 4.25, category: "pastries", noticeDays: 1 },
+            { id: 8, name: "Blueberry muffin", price: 3.25, category: "pastries", noticeDays: 1 },
+            { id: 9, name: "Chocolate chip cookie", price: 2.50, category: "pastries", noticeDays: 1 },
+            
+            { id: 10, name: "Carrot cake", price: 38.00, category: "cakes", noticeDays: 2 },
+            { id: 11, name: "Chocolate cake", price: 42.00, category: "cakes", noticeDays: 2 },
+            { id: 12, name: "Lemon cake", price: 36.00, category: "cakes", noticeDays: 2 }
+        ];
+
+        let cart = {};
+
+        // Render Menu
+        function renderMenu() {
+            ['breads', 'pastries', 'cakes'].forEach(category => {
+                const container = document.getElementById(`${category}-menu`);
+                const items = menu.filter(item => item.category === category);
+                
+                container.innerHTML = items.map(item => `
+                    <div class="menu-item">
+                        <div class="item-details">
+                            <h3>${item.name}</h3>
+                            <p>$${item.price.toFixed(2)}</p>
+                        </div>
+                        <button onclick="addToCart(${item.id})">Add</button>
+                    </div>
+                `).join('');
+            });
+        }
+
+        function addToCart(id) {
+            cart[id] = (cart[id] || 0) + 1;
+            renderCart();
+        }
+
+        function removeFromCart(id) {
+            delete cart[id];
+            renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            const ids = Object.keys(cart);
+            
+            if (ids.length === 0) {
+                container.innerHTML = '<p style="color: #666; font-size: 0.9rem;">Your cart is empty.</p>';
+                document.getElementById('cart-total').innerText = 'Total: $0.00';
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = ids.map(id => {
+                const item = menu.find(m => m.id == id);
+                const qty = cart[id];
+                const subtotal = item.price * qty;
+                total += subtotal;
+                return `
+                    <div class="cart-item">
+                        <span>${item.name} (x${qty})</span>
+                        <span>$${subtotal.toFixed(2)} <button class="remove" onclick="removeFromCart(${id})">X</button></span>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('cart-total').innerText = `Total: $${total.toFixed(2)}`;
+        }
+
+        // Set minimum dates and time dropdown
+        function initForm() {
+            const dateInput = document.getElementById('pickup-date');
+            const today = new Date();
+            today.setDate(today.getDate() + 1); // Default min 1 day ahead
+            dateInput.min = today.toISOString().split('T')[0];
+
+            const timeSelect = document.getElementById('pickup-time');
+            const times = ['07:00 AM', '08:00 AM', '09:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '01:00 PM', '02:00 PM', '03:00 PM', '04:00 PM'];
+            timeSelect.innerHTML = '<option value="">Select time...</option>' + times.map(t => `<option value="${t}">${t}</option>`).join('');
+        }
+
+        // Rule Validation & Submission
+        function submitOrder(method) {
+            const name = document.getElementById('customer-name').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const date = document.getElementById('pickup-date').value;
+            const time = document.getElementById('pickup-time').value;
+
+            if (!name || !phone || !date || !time) {
+                alert('Please fill out all contact and pickup details.');
+                return;
+            }
+
+            const cartIds = Object.keys(cart);
+            if (cartIds.length === 0) {
+                alert('Your cart is empty.');
+                return;
+            }
+
+            // Check notice rules
+            const pickupDateObj = new Date(date + 'T00:00:00');
+            const today = new Date();
+            today.setHours(0,0,0,0);
+            
+            const diffTime = pickupDateObj - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+            let requiresTwoDays = false;
+            cartIds.forEach(id => {
+                const item = menu.find(m => m.id == id);
+                if (item.noticeDays === 2) requiresTwoDays = true;
+            });
+
+            if (requiresTwoDays && diffDays < 2) {
+                alert('Notice: Whole cakes require at least 2 days notice. Please choose a later pickup date.');
+                return;
+            }
+            if (!requiresTwoDays && diffDays < 1) {
+                alert('Notice: Orders must be placed at least 1 day ahead.');
+                return;
+            }
+
+            // Build order text
+            let orderSummary = `New Pickup Order - Wrenlow Bakery\n\nName: ${name}\nPhone: ${phone}\nPickup: ${date} at ${time}\n\nItems:\n`;
+            let total = 0;
+            cartIds.forEach(id => {
+                const item = menu.find(m => m.id == id);
+                const qty = cart[id];
+                orderSummary += `- ${item.name} x${qty} ($${(item.price * qty).toFixed(2)})\n`;
+                total += item.price * qty;
+            });
+            orderSummary += `\nTotal Due at Pickup: $${total.toFixed(2)}`;
+
+            // Send mechanism (Honest trigger, opens their app with pre-filled message)
+            if (method === 'whatsapp') {
+                const encoded = encodeURIComponent(orderSummary);
+                window.open(`https://wa.me/15550163?text=${encoded}`, '_blank');
+            } else if (method === 'email') {
+                const subject = encodeURIComponent(`Pickup Order for ${name} - ${date}`);
+                const body = encodeURIComponent(orderSummary);
+                window.location.href = `mailto:orders@example.com?subject=${subject}&body=${body}`;
+            }
+        }
+
+        renderMenu();
+        initForm();
+    </script>
+</body>
+</html>
+```

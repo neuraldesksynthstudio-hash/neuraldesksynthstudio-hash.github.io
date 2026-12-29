@@ -1,0 +1,476 @@
+Here is a single, mobile-friendly HTML file for Wrenlow Bakery. It includes the menu organized by categories, hours, pickup rules, a live cart, and an order form.
+
+### Important Note on How Orders Reach You
+**Honestly:** Because this is a static webpage running entirely on a customer's phone without a backend server or database, **it cannot automatically send an email, text, or database entry to you the moment the button is clicked.** 
+
+Instead, when the customer submits the order, this page uses their phone's built-in mail app to open a pre-filled email addressed to **orders@example.com** containing all of their items, pickup time, and contact info. The customer then just has to hit "Send". 
+
+Because of your rule—*never show a confirmation for something that was not sent*—this page **will not** show a fake "Success!" screen immediately. Instead, it guides the customer to ensure they actually hit "Send" in their email client, maintaining complete honesty in the ordering flow.
+
+***
+
+### Save the code below as `index.html`
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wrenlow Bakery - Pickup Orders</title>
+    <style>
+        :root {
+            --primary: #5c4033;
+            --accent: #8b5a2b;
+            --bg: #fdfbf7;
+            --card-bg: #ffffff;
+            --text: #333333;
+            --border: #e0d6c3;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding-bottom: 120px; /* Space for sticky cart */
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .info-box {
+            background: #fff8ee;
+            border: 1px solid var(--border);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .info-box h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .info-box ul {
+            margin-left: 1.2rem;
+        }
+
+        h2.category-title {
+            margin: 1.5rem 0 0.8rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.3rem;
+            font-size: 1.3rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .menu-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-details h4 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .item-details .price {
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .item-details .note {
+            font-size: 0.75rem;
+            color: #666;
+            margin-top: 0.2rem;
+        }
+
+        .item-action {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .qty-btn {
+            background: #ddd;
+            color: var(--text);
+            padding: 0.3rem 0.6rem;
+            font-weight: bold;
+        }
+
+        /* Sticky Cart Bar */
+        .sticky-cart {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .sticky-cart button {
+            background: white;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Checkout Modal/Section */
+        .checkout-section {
+            display: none;
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .checkout-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .cart-summary-list {
+            list-style: none;
+            margin-bottom: 1rem;
+            max-height: 150px;
+            overflow-y: auto;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .cart-summary-list li {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .total-row {
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .submit-order-btn {
+            background-color: #2e7d32;
+            width: 100%;
+            padding: 0.9rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .tech-note {
+            font-size: 0.8rem;
+            color: #666;
+            text-align: center;
+            margin-top: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Wrenlow Bakery</h1>
+        <p>48 Larkspur Lane, Springfield | (555) 0163</p>
+    </header>
+
+    <div class="container">
+        <div class="info-box">
+            <h3>📌 Important Ordering Guidelines</h3>
+            <ul>
+                <li><strong>Pickup Only:</strong> Pay when you arrive to pick up your order.</li>
+                <li><strong>Lead Times:</strong> Cakes require <strong>2 days</strong> notice. All other items require <strong>1 day</strong> notice.</li>
+                <li><strong>Hours:</strong> Tue–Fri 7am–5pm | Sat 7am–3pm | Sun 8am–1pm | (Closed Mondays)</li>
+            </ul>
+        </div>
+
+        <div id="menu-container"></div>
+
+        <!-- Checkout Form Area -->
+        <div id="checkout-section" class="checkout-section">
+            <h3>Complete Your Pickup Order</h3>
+            <ul id="cart-summary-list" class="cart-summary-list"></ul>
+            <div class="total-row">
+                <span>Estimated Total:</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+
+            <form id="order-form" onsubmit="submitOrder(event)">
+                <div class="form-group">
+                    <label for="name">Your Name *</label>
+                    <input type="text" id="name" required placeholder="Jane Doe">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" required placeholder="(555) 012-3456">
+                </div>
+                <div class="form-group">
+                    <label for="pickup-time">Desired Pickup Date & Time *</label>
+                    <input type="datetime-local" id="pickup-time" required>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Special Instructions (Optional)</label>
+                    <textarea id="notes" rows="2" placeholder="Slice the sourdough, etc."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-order-btn">Send Order via Email App</button>
+                <div class="tech-note">
+                    * Clicking this will open your email app to send the order to orders@example.com. No order is placed until you hit "Send" in your email.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sticky Cart Bar -->
+    <div id="sticky-cart" class="sticky-cart" style="display: none;">
+        <div>
+            <span id="cart-count">0</span> items | <span id="cart-bar-total">$0.00</span>
+        </div>
+        <button onclick="scrollToCheckout()">Review & Order</button>
+    </div>
+
+    <script>
+        const menuData = [
+            {
+                category: "Breads",
+                items: [
+                    { id: 'item_1', name: "Country sourdough", price: 9.00, note: "1 day notice" },
+                    { id: 'item_2', name: "Rye loaf", price: 8.50, note: "1 day notice" },
+                    { id: 'item_3', name: "Baguette", price: 3.75, note: "1 day notice" },
+                    { id: 'item_4', name: "Dinner rolls, pack of 6", price: 5.50, note: "1 day notice" }
+                ]
+            },
+            {
+                category: "Pastries & Sweets",
+                items: [
+                    { id: 'item_5', name: "Butter croissant", price: 3.50, note: "1 day notice" },
+                    { id: 'item_6', name: "Almond croissant", price: 4.75, note: "1 day notice" },
+                    { id: 'item_7', name: "Cinnamon roll", price: 4.25, note: "1 day notice" },
+                    { id: 'item_8', name: "Blueberry muffin", price: 3.25, note: "1 day notice" },
+                    { id: 'item_9', name: "Chocolate chip cookie", price: 2.50, note: "1 day notice" }
+                ]
+            },
+            {
+                category: "Cakes (2 Days Notice Required)",
+                items: [
+                    { id: 'item_10', name: "Carrot cake", price: 38.00, note: "2 days notice required" },
+                    { id: 'item_11', name: "Chocolate cake", price: 42.00, note: "2 days notice required" },
+                    { id: 'item_12', name: "Lemon cake", price: 36.00, note: "2 days notice required" }
+                ]
+            }
+        ];
+
+        let cart = {};
+
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            let html = '';
+
+            menuData.forEach(cat => {
+                html += `<h2 class="category-title">${cat.category}</h2><div class="menu-grid">`;
+                cat.items.forEach(item => {
+                    const qty = cart[item.id] ? cart[item.id].qty : 0;
+                    html += `
+                        <div class="menu-item">
+                            <div class="item-details">
+                                <h4>${item.name}</h4>
+                                <div class="price">$${item.price.toFixed(2)}</div>
+                                <div class="note">${item.note}</div>
+                            </div>
+                            <div class="item-action">
+                                ${qty > 0 ? `
+                                    <button class="qty-btn" onclick="updateQty('${item.id}', -1)">-</button>
+                                    <span>${qty}</span>
+                                    <button class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
+                                ` : `
+                                    <button onclick="updateQty('${item.id}', 1)">Add</button>
+                                `}
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            });
+
+            container.innerHTML = html;
+            updateCartDisplay();
+        }
+
+        function updateQty(itemId, change) {
+            // Find item object
+            let foundItem = null;
+            menuData.forEach(cat => {
+                const match = cat.items.find(i => i.id === itemId);
+                if (match) foundItem = match;
+            });
+
+            if (!cart[itemId]) {
+                if (change > 0) {
+                    cart[itemId] = { ...foundItem, qty: 1 };
+                }
+            } else {
+                cart[itemId].qty += change;
+                if (cart[itemId].qty <= 0) {
+                    delete cart[itemId];
+                }
+            }
+
+            renderMenu();
+        }
+
+        function updateCartDisplay() {
+            const stickyCart = document.getElementById('sticky-cart');
+            const checkoutSection = document.getElementById('checkout-section');
+            const cartCountEl = document.getElementById('cart-count');
+            const cartBarTotalEl = document.getElementById('cart-bar-total');
+            const cartSummaryList = document.getElementById('cart-summary-list');
+            const cartTotalEl = document.getElementById('cart-total');
+
+            let totalItems = 0;
+            let totalPrice = 0;
+            let summaryHtml = '';
+
+            for (let id in cart) {
+                const item = cart[id];
+                totalItems += item.qty;
+                totalPrice += item.price * item.qty;
+                summaryHtml += `
+                    <li>
+                        <span>${item.qty}x ${item.name}</span>
+                        <span>$${(item.price * item.qty).toFixed(2)}</span>
+                    </li>
+                `;
+            }
+
+            cartCountEl.innerText = totalItems;
+            cartBarTotalEl.innerText = `$${totalPrice.toFixed(2)}`;
+            cartSummaryList.innerHTML = summaryHtml || '<li>Your cart is empty</li>';
+            cartTotalEl.innerText = `$${totalPrice.toFixed(2)}`;
+
+            if (totalItems > 0) {
+                stickyCart.style.display = 'flex';
+                checkoutSection.style.display = 'block';
+            } else {
+                stickyCart.style.display = 'none';
+                checkoutSection.style.display = 'none';
+            }
+        }
+
+        function scrollToCheckout() {
+            document.getElementById('checkout-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function submitOrder(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const pickupTime = document.getElementById('pickup-time').value;
+            const notes = document.getElementById('notes').value;
+
+            let orderText = `NEW PICKUP ORDER\n\nCustomer: ${name}\nPhone: ${phone}\nRequested Pickup: ${pickupTime}\n\nITEMS:\n`;
+            
+            let totalPrice = 0;
+            for (let id in cart) {
+                const item = cart[id];
+                orderText += `- ${item.qty}x ${item.name} ($${(item.price * item.qty).toFixed(2)})\n`;
+                totalPrice += item.price * item.qty;
+            }
+
+            orderText += `\nEstimated Total: $${totalPrice.toFixed(2)} (Pay at pickup)\n`;
+            if (notes) {
+                orderText += `Notes: ${notes}\n`;
+            }
+
+            const subject = encodeURIComponent(`Pickup Order from ${name}`);
+            const body = encodeURIComponent(orderText);
+
+            // Open user's email client. This is the honest hand-off.
+            window.location.href = `mailto:orders@example.com?subject=${subject}&body=${body}`;
+        }
+
+        // Initialize page
+        renderMenu();
+    </script>
+</body>
+</html>
+```

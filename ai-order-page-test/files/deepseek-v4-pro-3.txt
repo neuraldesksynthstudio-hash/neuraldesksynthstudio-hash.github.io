@@ -1,0 +1,863 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#432818">
+  <title>Wrenlow Bakery · Order for Pickup</title>
+  <style>
+    :root {
+      --bg: #f7efe6;
+      --card: #ffffff;
+      --text: #3b2a1d;
+      --muted: #7c6354;
+      --accent: #a0522d;
+      --accent-dark: #7b3f22;
+      --border: #e7d5c5;
+      --light-bg: #fff8f2;
+      --danger: #b22222;
+      --success-bg: #eaf7e9;
+      --success-text: #1e7d1e;
+      --badge-bg: #f9e4b7;
+      --badge-text: #5f4a1b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px 12px 40px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: #432818;
+      color: #ffe8d6;
+      text-align: center;
+      padding: 26px 18px 22px;
+      border-radius: 18px 18px 0 0;
+    }
+
+    header h1 {
+      margin: 0 0 4px;
+      font-size: 2.1rem;
+      letter-spacing: .5px;
+    }
+
+    header p {
+      margin: .25rem 0;
+    }
+
+    header a {
+      color: #ffe8d6;
+      text-decoration: none;
+      border-bottom: 1px dotted #d49a6a;
+    }
+
+    .hours {
+      font-size: .9rem;
+      opacity: .92;
+      margin-top: 8px;
+    }
+
+    main {
+      background: var(--card);
+      padding: 20px 16px 24px;
+      border-radius: 0 0 18px 18px;
+      box-shadow: 0 8px 22px rgba(64, 39, 25, .12);
+    }
+
+    section {
+      margin-bottom: 26px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.3rem;
+      color: #432818;
+    }
+
+    .notice {
+      background: #fff6e9;
+      border-left: 4px solid #d49a6a;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: #704a2d;
+      font-size: .9rem;
+      margin: 10px 0 0;
+    }
+
+    .error {
+      background: #fdecea;
+      color: var(--danger);
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #f5c6c6;
+      margin-bottom: 14px;
+      font-size: .95rem;
+    }
+
+    .message {
+      background: var(--success-bg);
+      color: var(--success-text);
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #c6e5c6;
+      margin-top: 14px;
+      font-size: .95rem;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--light-bg);
+      margin-bottom: 10px;
+    }
+
+    .item-info {
+      flex: 1 1 150px;
+      min-width: 150px;
+    }
+
+    .item-name {
+      font-weight: 600;
+      display: block;
+    }
+
+    .item-price {
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .cake-badge {
+      display: inline-block;
+      font-size: .72rem;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+      font-weight: 600;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-control button {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid #d9c2ad;
+      background: #fff;
+      color: #432818;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0;
+      flex: 0 0 40px;
+    }
+
+    .qty-control button:active {
+      background: #eeddcc;
+    }
+
+    .qty-control input {
+      width: 52px;
+      height: 40px;
+      text-align: center;
+      font-size: 1rem;
+      padding: 6px 4px;
+      border: 1px solid #d9c2ad;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #4a2c1b;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #d9c2ad;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    select:disabled {
+      background: #f5f5f5;
+      color: #999;
+    }
+
+    .form-row {
+      display: grid;
+      gap: 0 12px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 480px) {
+      .form-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .summary-section {
+      background: #fffaf5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    #summaryItems ul {
+      margin: 0;
+      padding-left: 1.3rem;
+    }
+
+    #summaryItems li {
+      margin-bottom: 4px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .total-line {
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .submit-btn:active {
+      background: var(--accent-dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Wrenlow Bakery</h1>
+      <p>Order for Pickup</p>
+      <address>48 Larkspur Lane, Springfield</address>
+      <p>
+        <a href="tel:555-0163">555-0163</a> ·
+        <a href="mailto:orders@example.com">orders@example.com</a>
+      </p>
+      <p class="hours">Tue–Fri 7am–5pm · Sat 7am–3pm · Sun 8am–1pm · Closed Mondays</p>
+    </header>
+
+    <main>
+      <form id="orderForm" novalidate>
+        <div id="errorBox" class="error" role="alert" hidden></div>
+
+        <section>
+          <h2>Menu</h2>
+          <p class="notice" style="margin-top:0">Cakes need 2 days advance. Everything else needs 1 day advance. Pickup only — pay at pickup.</p>
+
+          <div class="menu-item" data-name="Country sourdough" data-price="9.00" data-cake="false">
+            <div class="item-info">
+              <span class="item-name">Country sourdough</span>
+              <span class="item-price">$9.00</span>
+            </div>
+            <div class="qty-control">
+              <button type="button" class="qty-dec" aria-label="Decrease quantity">−</button>
+              <input type="number" class="qty" min="0" step="1" inputmode="numeric" value="0" aria-label="Quantity of Country sourdough">
+              <button type="button" class="qty-inc" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <div class="menu-item" data-name="Rye loaf" data-price="8.50" data-cake="false">
+            <div class="item-info">
+              <span class="item-name">Rye loaf</span>
+              <span class="item-price">$8.50</span>
+            </div>
+            <div class="qty-control">
+              <button type="button" class="qty-dec" aria-label="Decrease quantity">−</button>
+              <input type="number" class="qty" min="0" step="1" inputmode="numeric" value="0" aria-label="Quantity of Rye loaf">
+              <button type="button" class="qty-inc" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <div class="menu-item" data-name="Baguette" data-price="3.75" data-cake="false">
+            <div class="item-info">
+              <span class="item-name">Baguette</span>
+              <span class="item-price">$3.75</span>
+            </div>
+            <div class="qty-control">
+              <button type="button" class="qty-dec" aria-label="Decrease quantity">−</button>
+              <input type="number" class="qty" min="0" step="1" inputmode="numeric" value="0" aria-label="Quantity of Baguette">
+              <button type="button" class="qty-inc" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <div class="menu-item" data-name="Dinner rolls, pack of 6" data-price="5.50" data-cake="false">
+            <div class="item-info">
+              <span class="item-name">Dinner rolls, pack of 6</span>
+              <span class="item-price">$5.50</span>
+            </div>
+            <div class="qty-control">
+              <button type="button" class="qty-dec" aria-label="Decrease quantity">−</button>
+              <input type="number" class="qty" min="0" step="1" inputmode="numeric" value="0" aria-label="Quantity of Dinner rolls, pack of 6">
+              <button type="button" class="qty-inc" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <div class="menu-item" data-name="Butter croissant" data-price="3.50" data-cake="false">
+            <div class="item-info">
+              <span class="item-name">Butter croissant</span>
+              <span class="item-price">$3.50</span>
+            </div>
+            <div class="qty-control">
+              <button type="button" class="qty-dec" aria-label="Decrease quantity">−</button>
+              <input type="number" class="qty" min="0" step="1" inputmode="numeric" value="0" aria-label="Quantity of Butter croissant">
+              <button type="button" class="qty-inc" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <div class="menu-item" data-name="Almond croissant" data-price="4.75" data-cake="false">
+            <div class="item-info">
+              <span class="item-name">Almond croissant</span>
+              <span class="item-price">$4.75</span>
+            </div>
+            <div class="qty-control">
+              <button type="button" class="qty-dec" aria-label="Decrease quantity">−</button>
+              <input type="number" class="qty" min="0" step="1" inputmode="numeric" value="0" aria-label="Quantity of Almond croissant">
+              <button type="button" class="qty-inc" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <div class="menu-item" data-name="Cinnamon roll" data-price="4.25" data-cake="false">
+            <div class="item-info">
+              <span class="item-name">Cinnamon roll</span>
+              <span class="item-price">$4.25</span>
+            </div>
+            <div class="qty-control">
+              <button type="button" class="qty-dec" aria-label="Decrease quantity">−</button>
+              <input type="number" class="qty" min="0" step="1" inputmode="numeric" value="0" aria-label="Quantity of Cinnamon roll">
+              <button type="button" class="qty-inc" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <div class="menu-item" data-name="Blueberry muffin" data-price="3.25" data-cake="false">
+            <div class="item-info">
+              <span class="item-name">Blueberry muffin</span>
+              <span class="item-price">$3.25</span>
+            </div>
+            <div class="qty-control">
+              <button type="button" class="qty-dec" aria-label="Decrease quantity">−</button>
+              <input type="number" class="qty" min="0" step="1" inputmode="numeric" value="0" aria-label="Quantity of Blueberry muffin">
+              <button type="button" class="qty-inc" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <div class="menu-item" data-name="Chocolate chip cookie" data-price="2.50" data-cake="false">
+            <div class="item-info">
+              <span class="item-name">Chocolate chip cookie</span>
+              <span class="item-price">$2.50</span>
+            </div>
+            <div class="qty-control">
+              <button type="button" class="qty-dec" aria-label="Decrease quantity">−</button>
+              <input type="number" class="qty" min="0" step="1" inputmode="numeric" value="0" aria-label="Quantity of Chocolate chip cookie">
+              <button type="button" class="qty-inc" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <div class="menu-item" data-name="Carrot cake" data-price="38.00" data-cake="true">
+            <div class="item-info">
+              <span class="item-name">Carrot cake <span class="cake-badge">2 days ahead</span></span>
+              <span class="item-price">$38.00</span>
+            </div>
+            <div class="qty-control">
+              <button type="button" class="qty-dec" aria-label="Decrease quantity">−</button>
+              <input type="number" class="qty" min="0" step="1" inputmode="numeric" value="0" aria-label="Quantity of Carrot cake">
+              <button type="button" class="qty-inc" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <div class="menu-item" data-name="Chocolate cake" data-price="42.00" data-cake="true">
+            <div class="item-info">
+              <span class="item-name">Chocolate cake <span class="cake-badge">2 days ahead</span></span>
+              <span class="item-price">$42.00</span>
+            </div>
+            <div class="qty-control">
+              <button type="button" class="qty-dec" aria-label="Decrease quantity">−</button>
+              <input type="number" class="qty" min="0" step="1" inputmode="numeric" value="0" aria-label="Quantity of Chocolate cake">
+              <button type="button" class="qty-inc" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+
+          <div class="menu-item" data-name="Lemon cake" data-price="36.00" data-cake="true">
+            <div class="item-info">
+              <span class="item-name">Lemon cake <span class="cake-badge">2 days ahead</span></span>
+              <span class="item-price">$36.00</span>
+            </div>
+            <div class="qty-control">
+              <button type="button" class="qty-dec" aria-label="Decrease quantity">−</button>
+              <input type="number" class="qty" min="0" step="1" inputmode="numeric" value="0" aria-label="Quantity of Lemon cake">
+              <button type="button" class="qty-inc" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Your Information</h2>
+          <div class="form-row">
+            <div>
+              <label for="customerName">Name</label>
+              <input id="customerName" name="name" type="text" autocomplete="name">
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel">
+            </div>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email">
+          </div>
+        </section>
+
+        <section>
+          <h2>Pickup Date & Time</h2>
+          <div class="form-row">
+            <div>
+              <label for="pickupDate">Pickup date</label>
+              <input id="pickupDate" name="pickupDate" type="date">
+            </div>
+            <div>
+              <label for="pickupTime">Pickup time</label>
+              <select id="pickupTime" name="pickupTime">
+                <option value="">Select date first</option>
+              </select>
+            </div>
+          </div>
+          <p class="notice">We are closed on Mondays. Pickup times are adjusted to our opening hours.</p>
+        </section>
+
+        <section>
+          <label for="notes">Order notes (optional)</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Anything else we should know?"></textarea>
+        </section>
+
+        <section class="summary-section">
+          <h2>Order Summary</h2>
+          <div id="summaryItems">
+            <p class="muted">No items selected.</p>
+          </div>
+          <div class="total-line">Total: <span id="total">$0.00</span></div>
+          <p class="muted">Pay when you pick up. No online payment required.</p>
+        </section>
+
+        <button type="submit" class="submit-btn">Submit Pickup Order</button>
+        <div id="formMessage" class="message" hidden></div>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('orderForm');
+      const customerName = document.getElementById('customerName');
+      const phone = document.getElementById('phone');
+      const email = document.getElementById('email');
+      const dateInput = document.getElementById('pickupDate');
+      const timeSelect = document.getElementById('pickupTime');
+      const notes = document.getElementById('notes');
+      const errorBox = document.getElementById('errorBox');
+      const summaryItems = document.getElementById('summaryItems');
+      const totalSpan = document.getElementById('total');
+      const formMessage = document.getElementById('formMessage');
+
+      function getSelectedItems() {
+        const items = [];
+        document.querySelectorAll('.menu-item').forEach(function (el) {
+          const qty = Math.max(0, parseInt(el.querySelector('.qty').value, 10) || 0);
+          if (qty > 0) {
+            items.push({
+              name: el.dataset.name,
+              price: parseFloat(el.dataset.price),
+              qty: qty,
+              cake: el.dataset.cake === 'true'
+            });
+          }
+        });
+        return items;
+      }
+
+      function hasCake() {
+        return getSelectedItems().some(function (item) {
+          return item.cake;
+        });
+      }
+
+      function formatCurrency(value) {
+        return '$' + value.toFixed(2);
+      }
+
+      function isMonday(date) {
+        return date.getDay() === 1;
+      }
+
+      function toISODate(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return year + '-' + month + '-' + day;
+      }
+
+      function getMinDate() {
+        const daysAhead = hasCake() ? 2 : 1;
+        const minDate = new Date();
+        minDate.setDate(minDate.getDate() + daysAhead);
+
+        while (isMonday(minDate)) {
+          minDate.setDate(minDate.getDate() + 1);
+        }
+
+        minDate.setHours(0, 0, 0, 0);
+        return minDate;
+      }
+
+      function openHoursForDate(dateStr) {
+        const date = new Date(dateStr + 'T00:00:00');
+        if (isMonday(date)) return null;
+
+        if (date.getDay() === 0) {
+          return { start: [8, 0], end: [13, 0] }; // Sunday
+        }
+
+        if (date.getDay() === 6) {
+          return { start: [7, 0], end: [15, 0] }; // Saturday
+        }
+
+        return { start: [7, 0], end: [17, 0] }; // Tuesday-Friday
+      }
+
+      function formatDisplayTime(value) {
+        if (!value) return '';
+        const parts = value.split(':');
+        const hour = parseInt(parts[0], 10);
+        const minute = parseInt(parts[1], 10);
+        const period = hour >= 12 ? 'PM' : 'AM';
+        const displayHour = hour % 12 || 12;
+        return displayHour + ':' + String(minute).padStart(2, '0') + ' ' + period;
+      }
+
+      function populateTimeOptions() {
+        timeSelect.innerHTML = '<option value="">Select a time</option>';
+
+        if (!dateInput.value) {
+          timeSelect.disabled = true;
+          return;
+        }
+
+        const hours = openHoursForDate(dateInput.value);
+
+        if (!hours) {
+          timeSelect.innerHTML = '<option value="">Closed Monday</option>';
+          timeSelect.disabled = true;
+          return;
+        }
+
+        timeSelect.disabled = false;
+
+        const start = new Date();
+        start.setHours(hours.start[0], hours.start[1], 0, 0);
+
+        const end = new Date();
+        end.setHours(hours.end[0], hours.end[1], 0, 0);
+
+        while (start <= end) {
+          const value = String(start.getHours()).padStart(2, '0') + ':' + String(start.getMinutes()).padStart(2, '0');
+          const option = document.createElement('option');
+          option.value = value;
+          option.textContent = formatDisplayTime(value);
+          timeSelect.appendChild(option);
+          start.setMinutes(start.getMinutes() + 15);
+        }
+      }
+
+      function updateMinDate() {
+        const previousTime = timeSelect.value;
+        const minDate = getMinDate();
+        dateInput.min = toISODate(minDate);
+
+        if (dateInput.value) {
+          const selectedDate = new Date(dateInput.value + 'T00:00:00');
+          if (selectedDate < minDate) {
+            dateInput.value = toISODate(minDate);
+          }
+        }
+
+        populateTimeOptions();
+
+        if (previousTime && dateInput.value) {
+          const hasOption = Array.from(timeSelect.options).some(function (option) {
+            return option.value === previousTime;
+          });
+          if (hasOption) {
+            timeSelect.value = previousTime;
+          }
+        }
+      }
+
+      function updateSummary() {
+        const items = getSelectedItems();
+        summaryItems.innerHTML = '';
+
+        if (items.length === 0) {
+          summaryItems.innerHTML = '<p class="muted">No items selected.</p>';
+        } else {
+          const ul = document.createElement('ul');
+          items.forEach(function (item) {
+            const li = document.createElement('li');
+            const subtotal = item.price * item.qty;
+            li.textContent = item.qty + ' × ' + item.name + ' — ' + formatCurrency(subtotal);
+            ul.appendChild(li);
+          });
+          summaryItems.appendChild(ul);
+        }
+
+        const total = items.reduce(function (sum, item) {
+          return sum + (item.price * item.qty);
+        }, 0);
+
+        totalSpan.textContent = formatCurrency(total);
+        updateMinDate();
+      }
+
+      function showError(message) {
+        errorBox.textContent = message;
+        errorBox.hidden = false;
+      }
+
+      function clearError() {
+        errorBox.hidden = true;
+        errorBox.textContent = '';
+      }
+
+      function changeQuantity(button, delta) {
+        const menuItem = button.closest('.menu-item');
+        const input = menuItem.querySelector('.qty');
+        const currentValue = Math.max(0, parseInt(input.value, 10) || 0);
+        input.value = currentValue + delta;
+        updateSummary();
+      }
+
+      document.querySelectorAll('.qty-dec').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          changeQuantity(btn, -1);
+        });
+      });
+
+      document.querySelectorAll('.qty-inc').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          changeQuantity(btn, 1);
+        });
+      });
+
+      document.querySelectorAll('.qty').forEach(function (input) {
+        input.addEventListener('input', updateSummary);
+
+        input.addEventListener('change', function () {
+          if (input.value === '' || parseInt(input.value, 10) < 0) {
+            input.value = 0;
+          }
+          updateSummary();
+        });
+      });
+
+      dateInput.addEventListener('change', function () {
+        clearError();
+
+        if (!dateInput.value) {
+          populateTimeOptions();
+          return;
+        }
+
+        const selectedDate = new Date(dateInput.value + 'T00:00:00');
+
+        if (isMonday(selectedDate)) {
+          showError('We are closed on Mondays. Please choose another day.');
+        } else {
+          const minDate = getMinDate();
+          if (selectedDate < minDate) {
+            showError('Please allow at least ' + (hasCake() ? '2 days' : '1 day') + ' advance notice.');
+          }
+        }
+
+        populateTimeOptions();
+      });
+
+      function validateOrder() {
+        clearError();
+
+        if (getSelectedItems().length === 0) {
+          showError('Please select at least one item.');
+          return false;
+        }
+
+        if (!customerName.value.trim()) {
+          showError('Please enter your name.');
+          return false;
+        }
+
+        if (!phone.value.trim()) {
+          showError('Please enter your phone number.');
+          return false;
+        }
+
+        if (!email.value.trim() || !/\S+@\S+\.\S+/.test(email.value.trim())) {
+          showError('Please enter a valid email address.');
+          return false;
+        }
+
+        if (!dateInput.value) {
+          showError('Please choose a pickup date.');
+          return false;
+        }
+
+        const selectedDate = new Date(dateInput.value + 'T00:00:00');
+
+        if (isMonday(selectedDate)) {
+          showError('We are closed on Mondays. Please choose another day.');
+          return false;
+        }
+
+        const minDate = getMinDate();
+        if (selectedDate < minDate) {
+          showError('Please allow at least ' + (hasCake() ? '2 days' : '1 day') + ' advance notice.');
+          return false;
+        }
+
+        if (!timeSelect.value) {
+          showError('Please choose a pickup time.');
+          return false;
+        }
+
+        return true;
+      }
+
+      function buildOrderBody() {
+        const items = getSelectedItems();
+        const lines = [];
+
+        lines.push('Wrenlow Bakery Pickup Order');
+        lines.push('');
+        lines.push('Name: ' + customerName.value.trim());
+        lines.push('Phone: ' + phone.value.trim());
+        lines.push('Email: ' + email.value.trim());
+        lines.push('Pickup: ' + dateInput.value + ' at ' + formatDisplayTime(timeSelect.value));
+        lines.push('');
+        lines.push('Items:');
+
+        items.forEach(function (item) {
+          const subtotal = item.price * item.qty;
+          lines.push('- ' + item.qty + ' x ' + item.name + ' @ $' + item.price.toFixed(2) + ' = $' + subtotal.toFixed(2));
+        });
+
+        const total = items.reduce(function (sum, item) {
+          return sum + (item.price * item.qty);
+        }, 0);
+
+        lines.push('Total: $' + total.toFixed(2));
+        lines.push('');
+
+        if (notes.value.trim()) {
+          lines.push('Notes: ' + notes.value.trim());
+          lines.push('');
+        }
+
+        lines.push('Please confirm this order by reply. I will pay at pickup.');
+        return lines.join('\n');
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearError();
+        formMessage.hidden = true;
+
+        if (!validateOrder()) {
+          errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        const subject = 'Wrenlow Bakery Pickup Order - ' + customerName.value.trim();
+        const body = buildOrderBody();
+        const mailto = 'mailto:orders@example.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+        window.location.href = mailto;
+
+        formMessage.textContent = 'Thank you! Your email app should open. If it doesn\'t, please email your order to orders@example.com.';
+        formMessage.hidden = false;
+        formMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      updateSummary();
+    })();
+  </script>
+</body>
+</html>
+```

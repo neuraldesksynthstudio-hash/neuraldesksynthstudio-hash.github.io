@@ -1,0 +1,415 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Online | Wrenlow Bakery</title>
+    <!-- Tailwind CSS for modern, responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bakery: {
+                            50: '#fdfbf7',
+                            100: '#f7f1e3',
+                            600: '#8b5a2b',
+                            700: '#6f4518',
+                            800: '#533211',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bakery-50 text-neutral-800 antialiased font-sans">
+
+    <!-- Header / Hero -->
+    <header class="bg-white border-b border-bakery-100 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-3xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center text-center sm:text-left">
+            <div>
+                <h1 class="text-2xl font-bold tracking-tight text-bakery-800">Wrenlow Bakery</h1>
+                <p class="text-xs text-neutral-500">48 Larkspur Lane, Springfield | 555-0163</p>
+            </div>
+            <div class="mt-2 sm:mt-0 text-xs bg-bakery-100 text-bakery-800 px-3 py-1.5 rounded-full font-medium">
+                🏪 Pickup Only • Pay at Counter
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-3xl mx-auto px-4 py-6 pb-28">
+
+        <!-- Info Banner -->
+        <section class="bg-white p-4 rounded-xl border border-bakery-100 shadow-sm mb-6 text-sm space-y-2">
+            <h2 class="font-semibold text-bakery-800 flex items-center gap-1.5">
+                <span>ℹ️</span> Ordering Guidelines
+            </h2>
+            <ul class="list-disc list-inside text-neutral-600 space-y-1 text-xs sm:text-sm">
+                <li><strong>Breads & Pastries:</strong> Please order at least 1 day in advance.</li>
+                <li><strong>Cakes:</strong> Please order at least 2 days in advance.</li>
+                <li><strong>Hours:</strong> Tue-Fri 7am-5pm | Sat 7am-3pm | Sun 8am-1pm (Closed Mon)</li>
+            </ul>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu-section" class="space-y-6">
+            <h2 class="text-xl font-bold text-bakery-800 border-b border-bakery-100 pb-2">Our Menu</h2>
+            
+            <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Javascript will inject products here -->
+            </div>
+        </section>
+
+        <!-- Customer & Pickup Form Section -->
+        <section id="checkout-section" class="mt-8 bg-white p-5 rounded-xl border border-bakery-100 shadow-sm hidden">
+            <h2 class="text-lg font-bold text-bakery-800 mb-4 flex items-center justify-between">
+                <span>Pickup Details</span>
+                <span id="step-indicator" class="text-xs font-normal text-neutral-500">Step 2 of 2</span>
+            </h2>
+
+            <form id="order-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-neutral-700 mb-1">Full Name *</label>
+                        <input type="text" id="cust-name" required class="w-full px-3 py-2 border border-neutral-300 rounded-lg text-sm focus:ring-2 focus:ring-bakery-600 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-neutral-700 mb-1">Phone Number *</label>
+                        <input type="tel" id="cust-phone" required placeholder="555-0199" class="w-full px-3 py-2 border border-neutral-300 rounded-lg text-sm focus:ring-2 focus:ring-bakery-600 focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-neutral-700 mb-1">Email Address *</label>
+                    <input type="email" id="cust-email" required placeholder="you@example.com" class="w-full px-3 py-2 border border-neutral-300 rounded-lg text-sm focus:ring-2 focus:ring-bakery-600 focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-neutral-700 mb-1">Pickup Date *</label>
+                        <input type="date" id="pickup-date" required class="w-full px-3 py-2 border border-neutral-300 rounded-lg text-sm focus:ring-2 focus:ring-bakery-600 focus:outline-none">
+                        <p id="date-helper" class="text-[11px] text-amber-700 mt-1"></p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-neutral-700 mb-1">Pickup Time *</label>
+                        <select id="pickup-time" required class="w-full px-3 py-2 border border-neutral-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-bakery-600 focus:outline-none">
+                            <option value="">Select time...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-neutral-700 mb-1">Special Instructions / Notes (Optional)</label>
+                    <textarea id="cust-notes" rows="2" placeholder="Allergies, slice requests, etc." class="w-full px-3 py-2 border border-neutral-300 rounded-lg text-sm focus:ring-2 focus:ring-bakery-600 focus:outline-none"></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center justify-between">
+                    <button type="button" id="back-to-menu" class="text-xs text-neutral-500 hover:text-neutral-800 underline">← Back to Menu</button>
+                    <button type="submit" class="bg-bakery-600 hover:bg-bakery-700 text-white font-medium px-6 py-2.5 rounded-lg text-sm shadow transition-all">
+                        Submit Order
+                    </button>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Floating Sticky Footer Cart Bar -->
+    <div id="cart-bar" class="fixed bottom-0 left-0 right-0 bg-white border-t border-bakery-100 shadow-lg p-4 z-40 transition-transform transform translate-y-full">
+        <div class="max-w-3xl mx-auto flex items-center justify-between">
+            <div>
+                <p class="text-xs text-neutral-500"><span id="cart-count">0</span> items selected</p>
+                <p class="text-base font-bold text-bakery-800">Total: $<span id="cart-total">0.00</span></p>
+            </div>
+            <div class="space-x-2">
+                <button id="clear-cart" class="text-xs text-red-600 hover:underline px-2 py-1">Clear</button>
+                <button id="proceed-btn" class="bg-bakery-600 hover:bg-bakery-700 text-white font-medium px-5 py-2.5 rounded-lg text-sm shadow">
+                    Review & Order
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="success-modal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto">
+            <div class="text-center space-y-2">
+                <div class="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto text-xl font-bold">✓</div>
+                <h3 class="text-xl font-bold text-bakery-800">Order Received!</h3>
+                <p class="text-xs text-neutral-500">We have received your pickup order. Please pay at the counter when you arrive.</p>
+            </div>
+
+            <div id="order-summary-content" class="bg-bakery-50 p-4 rounded-xl text-xs space-y-2 border border-bakery-100">
+                <!-- Injected summary details -->
+            </div>
+
+            <div class="space-y-2">
+                <button id="copy-order-btn" class="w-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-medium py-2 rounded-lg text-xs transition">
+                    📋 Copy Order Details to Clipboard
+                </button>
+                <button id="new-order-btn" class="w-full bg-bakery-600 hover:bg-bakery-700 text-white font-medium py-2.5 rounded-lg text-sm">
+                    Place Another Order
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script>
+        // Product Catalog Data
+        const products = [
+            { id: 'p1', name: 'Country sourdough', price: 9.00, category: 'bread', leadDays: 1, desc: 'Classic naturally leavened sourdough.' },
+            { id: 'p2', name: 'Rye loaf', price: 8.50, category: 'bread', leadDays: 1, desc: 'Hearty traditional rye bread.' },
+            { id: 'p3', name: 'Baguette', price: 3.75, category: 'bread', leadDays: 1, desc: 'Crispy crust, airy inside.' },
+            { id: 'p4', name: 'Dinner rolls, pack of 6', price: 5.50, category: 'bread', leadDays: 1, desc: 'Soft rolls perfect for sharing.' },
+            { id: 'p5', name: 'Butter croissant', price: 3.50, category: 'pastry', leadDays: 1, desc: 'Flaky, buttery layers.' },
+            { id: 'p6', name: 'Almond croissant', price: 4.75, category: 'pastry', leadDays: 1, desc: 'Filled with rich almond frangipane.' },
+            { id: 'p7', name: 'Cinnamon roll', price: 4.25, category: 'pastry', leadDays: 1, desc: 'Topped with sweet cream cheese icing.' },
+            { id: 'p8', name: 'Blueberry muffin', price: 3.25, category: 'pastry', leadDays: 1, desc: 'Bursting with fresh blueberries.' },
+            { id: 'p9', name: 'Chocolate chip cookie', price: 2.50, category: 'pastry', leadDays: 1, desc: 'Chewy cookie loaded with chocolate chunks.' },
+            { id: 'p10', name: 'Carrot cake', price: 38.00, category: 'cake', leadDays: 2, desc: 'Spiced cake with cream cheese frosting (Requires 2 days notice).' },
+            { id: 'p11', name: 'Chocolate cake', price: 42.00, category: 'cake', leadDays: 2, desc: 'Rich layers of chocolate ganache (Requires 2 days notice).' },
+            { id: 'p12', name: 'Lemon cake', price: 36.00, category: 'cake', leadDays: 2, desc: 'Bright citrus cake with lemon glaze (Requires 2 days notice).' }
+        ];
+
+        // Cart State: productId -> quantity
+        let cart = {};
+
+        // DOM Elements
+        const productListEl = document.getElementById('product-list');
+        const cartBarEl = document.getElementById('cart-bar');
+        const cartCountEl = document.getElementById('cart-count');
+        const cartTotalEl = document.getElementById('cart-total');
+        const clearCartBtn = document.getElementById('clear-cart');
+        const proceedBtn = document.getElementById('proceed-btn');
+        const checkoutSection = document.getElementById('checkout-section');
+        const menuSection = document.getElementById('menu-section');
+        const backToMenuBtn = document.getElementById('back-to-menu');
+        const orderForm = document.getElementById('order-form');
+        const pickupDateInput = document.getElementById('pickup-date');
+        const pickupTimeSelect = document.getElementById('pickup-time');
+        const dateHelper = document.getElementById('date-helper');
+        const successModal = document.getElementById('success-modal');
+        const orderSummaryContent = document.getElementById('order-summary-content');
+        const newOrderBtn = document.getElementById('new-order-btn');
+        const copyOrderBtn = document.getElementById('copy-order-btn');
+
+        // Initialize Menu Rendering
+        function renderMenu() {
+            productListEl.innerHTML = products.map(p => `
+                <div class="bg-white p-4 rounded-xl border border-bakery-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start gap-2">
+                            <h3 class="font-semibold text-sm text-bakery-800">${p.name}</h3>
+                            <span class="text-sm font-bold text-bakery-700">$${p.price.toFixed(2)}</span>
+                        </div>
+                        <p class="text-xs text-neutral-500 mt-1">${p.desc}</p>
+                        ${p.leadDays === 2 ? '<span class="inline-block mt-2 text-[10px] bg-amber-50 text-amber-800 px-2 py-0.5 rounded font-medium border border-amber-200">2 days notice required</span>' : ''}
+                    </div>
+                    <div class="mt-4 flex items-center justify-between">
+                        <span class="text-xs text-neutral-400">Qty</span>
+                        <div class="flex items-center space-x-2">
+                            <button type="button" onclick="updateQuantity('${p.id}', -1)" class="w-7 h-7 bg-bakery-100 hover:bg-bakery-200 text-bakery-800 rounded-lg font-bold text-sm flex items-center justify-center">-</button>
+                            <span id="qty-${p.id}" class="w-6 text-center text-sm font-medium">${cart[p.id] || 0}</span>
+                            <button type="button" onclick="updateQuantity('${p.id}', 1)" class="w-7 h-7 bg-bakery-100 hover:bg-bakery-200 text-bakery-800 rounded-lg font-bold text-sm flex items-center justify-center">+</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Cart Actions
+        window.updateQuantity = function(id, delta) {
+            const current = cart[id] || 0;
+            const updated = current + delta;
+            if (updated <= 0) {
+                delete cart[id];
+            } else {
+                cart[id] = updated;
+            }
+            updateCartUI();
+        };
+
+        function updateCartUI() {
+            let totalCount = 0;
+            let totalPrice = 0;
+            let maxLeadDays = 1;
+
+            products.forEach(p => {
+                const qty = cart[p.id] || 0;
+                const qtyEl = document.getElementById(`qty-${p.id}`);
+                if (qtyEl) qtyEl.innerText = qty;
+
+                if (qty > 0) {
+                    totalCount += qty;
+                    totalPrice += qty * p.price;
+                    if (p.leadDays > maxLeadDays) {
+                        maxLeadDays = p.leadDays;
+                    }
+                }
+            });
+
+            cartCountEl.innerText = totalCount;
+            cartTotalEl.innerText = totalPrice.toFixed(2);
+
+            if (totalCount > 0) {
+                cartBarEl.classList.remove('translate-y-full');
+            } else {
+                cartBarEl.classList.add('translate-y-full');
+                checkoutSection.classList.add('hidden');
+            }
+
+            setMinPickupDate(maxLeadDays);
+        }
+
+        clearCartBtn.addEventListener('click', () => {
+            cart = {};
+            updateCartUI();
+        });
+
+        // Date & Lead Time Management
+        function setMinPickupDate(minDays) {
+            const today = new Date();
+            const minDate = new Date(today);
+            minDate.setDate(today.getDate() + minDays);
+
+            const yyyy = minDate.getFullYear();
+            const mm = String(minDate.getMonth() + 1).padStart(2, '0');
+            const dd = String(minDate.getDate()).padStart(2, '0');
+            
+            const minDateString = `${yyyy}-${mm}-${dd}`;
+            pickupDateInput.min = minDateString;
+
+            if (minDays === 2) {
+                dateHelper.innerText = "⚠️ Your order includes a cake, so the earliest pickup is 2 days from today.";
+            } else {
+                dateHelper.innerText = "✓ Earliest pickup is tomorrow.";
+            }
+
+            // If current selected date is before min date, reset it
+            if (pickupDateInput.value && pickupDateInput.value < minDateString) {
+                pickupDateInput.value = '';
+                pickupTimeSelect.innerHTML = '<option value="">Select date first...</option>';
+            }
+        }
+
+        // Handle Date Change to populate available time slots according to business hours
+        pickupDateInput.addEventListener('change', (e) => {
+            const selectedDateVal = e.target.value;
+            if (!selectedDateVal) return;
+
+            const dateObj = new Date(selectedDateVal + 'T00:00:00');
+            const dayOfWeek = dateObj.getDay(); // 0 = Sun, 1 = Mon, 2 = Tue ... 6 = Sat
+
+            // Closed on Monday (1)
+            if (dayOfWeek === 1) {
+                alert("We are closed on Mondays! Please choose another day.");
+                pickupDateInput.value = '';
+                pickupTimeSelect.innerHTML = '<option value="">Select valid date...</option>';
+                return;
+            }
+
+            let openHour = 7, closeHour = 17; // Tue-Fri: 7 am to 5 pm
+            if (dayOfWeek === 6) { closeHour = 15; } // Sat: 7 am to 3 pm
+            else if (dayOfWeek === 0) { openHour = 8; closeHour = 13; } // Sun: 8 am to 1 pm
+
+            let optionsHTML = '<option value="">Select pickup time...</option>';
+            for (let h = openHour; h < closeHour; h++) {
+                const hourFormatted = h > 12 ? h - 12 : h;
+                const ampm = h >= 12 ? 'pm' : 'am';
+                optionsHTML += `<option value="${h}:00">${hourFormatted}:00 ${ampm}</option>`;
+                optionsHTML += `<option value="${h}:30">${hourFormatted}:30 ${ampm}</option>`;
+            }
+            pickupTimeSelect.innerHTML = optionsHTML;
+        });
+
+        // Navigation flows
+        proceedBtn.addEventListener('click', () => {
+            checkoutSection.classList.remove('hidden');
+            cartBarEl.classList.add('translate-y-full'); // Hide floating bar during form fill
+            checkoutSection.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        backToMenuBtn.addEventListener('click', () => {
+            checkoutSection.classList.add('hidden');
+            cartBarEl.classList.remove('translate-y-full');
+            menuSection.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Form Submission & Order Processing
+        orderForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('cust-name').value;
+            const phone = document.getElementById('cust-phone').value;
+            const email = document.getElementById('cust-email').value;
+            const date = pickupDateInput.value;
+            const time = pickupTimeSelect.value;
+            const notes = document.getElementById('cust-notes').value;
+
+            let orderItemsText = "";
+            let totalPrice = 0;
+
+            products.forEach(p => {
+                if (cart[p.id]) {
+                    const subtotal = cart[p.id] * p.price;
+                    totalPrice += subtotal;
+                    orderItemsText += `• ${cart[p.id]}x ${p.name} ($${subtotal.toFixed(2)})\n`;
+                }
+            });
+
+            const summaryHTML = `
+                <p><strong>Customer:</strong> ${escapeHtml(name)} (${escapeHtml(phone)})</p>
+                <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+                <p><strong>Pickup:</strong> ${date} at ${time}</p>
+                ${notes ? `<p><strong>Notes:</strong> ${escapeHtml(notes)}</p>` : ''}
+                <div class="border-t border-bakery-200 my-2 pt-2">
+                    <p class="font-semibold mb-1">Items Ordered:</p>
+                    <pre class="font-sans whitespace-pre-line text-neutral-700">${orderItemsText}</pre>
+                </div>
+                <div class="border-t border-bakery-200 pt-2 flex justify-between font-bold text-bakery-800">
+                    <span>Total Due at Pickup:</span>
+                    <span>$${totalPrice.toFixed(2)}</span>
+                </div>
+            `;
+
+            orderSummaryContent.innerHTML = summaryHTML;
+            successModal.classList.remove('hidden');
+
+            // Generate clean text for clipboard / email link
+            window.lastOrderPlainText = `WRENLOW BAKERY - PICKUP ORDER\n` +
+                `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\n` +
+                `Pickup: ${date} at ${time}\n` +
+                `Notes: ${notes || 'None'}\n\nITEMS:\n${orderItemsText}\nTOTAL: $${totalPrice.toFixed(2)} (Pay at counter)`;
+        });
+
+        copyOrderBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(window.lastOrderPlainText).then(() => {
+                copyOrderBtn.innerText = "✓ Copied to Clipboard!";
+                setTimeout(() => copyOrderBtn.innerText = "📋 Copy Order Details to Clipboard", 3000);
+            });
+        });
+
+        newOrderBtn.addEventListener('click', () => {
+            cart = {};
+            orderForm.reset();
+            successModal.classList.add('hidden');
+            checkoutSection.classList.add('hidden');
+            renderMenu();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        function escapeHtml(text) {
+            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        // Initial render on load
+        renderMenu();
+    </script>
+</body>
+</html>
+```
