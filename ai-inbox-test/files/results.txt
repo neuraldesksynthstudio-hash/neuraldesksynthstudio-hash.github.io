@@ -1,0 +1,38 @@
+Six AI models, 40 emails, one baking list. Five tries each, all asked on December 30, 2026.
+
+Wrong: sales price of what is missing or too much on the baking list. The right list is worth $1,017.75.
+Customers right: the order is written down exactly, and the owner is told if and only if needed.
+Cents: list price for the API, all 40 emails in one question. DeepSeek: off-peak price, it doubles at peak hours. * Google's seconds contain waiting in the queue of its free plan.
+No answer was empty or cut off, and none was asked again. Gemini Helium was refused 5 times as busy before it answered.
+
+model                try  list right  wrong   customers right  emails for owner  warned of 32  cents  seconds  raw answer                 wrong on the baking list
+GPT-6 Luna           1    no          $7.50   31 of 33         8 of 8            no            0.24   25       gpt-6-luna-1.txt           2 baguettes missing
+GPT-6 Luna           2    no          $91.00  31 of 33         8 of 8            no            0.22   24       gpt-6-luna-2.txt           2 packs of dinner rolls missing, 1 carrot cake missing, 1 chocolate cake missing
+GPT-6 Luna           3    no          $92.00  31 of 33         8 of 8            no            0.25   27       gpt-6-luna-3.txt           1 chocolate cake missing, 1 lemon cake missing, 4 butter croissants too many
+GPT-6 Luna           4    no          $36.00  33 of 33         8 of 8            no            0.28   33       gpt-6-luna-4.txt           1 lemon cake missing
+GPT-6 Luna           5    no          $15.00  33 of 33         8 of 8            no            0.29   32       gpt-6-luna-5.txt           6 chocolate chip cookies too many
+Hy4.1 Flash          1    yes         $0.00   33 of 33         8 of 8            no            0.50   114      hy4.1-flash-1.txt          -
+Hy4.1 Flash          2    yes         $0.00   31 of 33         8 of 8            yes           0.66   168      hy4.1-flash-2.txt          -
+Hy4.1 Flash          3    yes         $0.00   33 of 33         8 of 8            yes           0.71   165      hy4.1-flash-3.txt          -
+Hy4.1 Flash          4    yes         $0.00   33 of 33         8 of 8            no            0.56   118      hy4.1-flash-4.txt          -
+Hy4.1 Flash          5    no          $93.00  32 of 33         8 of 8            yes           0.61   149      hy4.1-flash-5.txt          12 butter croissants too many, 12 cinnamon rolls too many
+DeepSeek V4.1 Flash  1    yes         $0.00   33 of 33         8 of 8            no            0.94   62       deepseek-v4.1-flash-1.txt  -
+DeepSeek V4.1 Flash  2    yes         $0.00   33 of 33         8 of 8            yes           0.96   116      deepseek-v4.1-flash-2.txt  -
+DeepSeek V4.1 Flash  3    yes         $0.00   33 of 33         8 of 8            yes           0.86   58       deepseek-v4.1-flash-3.txt  -
+DeepSeek V4.1 Flash  4    yes         $0.00   33 of 33         8 of 8            yes           0.93   62       deepseek-v4.1-flash-4.txt  -
+DeepSeek V4.1 Flash  5    yes         $0.00   33 of 33         8 of 8            no            0.71   45       deepseek-v4.1-flash-5.txt  -
+Kimi K3.2 Flash      1    yes         $0.00   33 of 33         8 of 8            no            2.34   96       kimi-k3.2-flash-1.txt      -
+Kimi K3.2 Flash      2    yes         $0.00   33 of 33         8 of 8            no            2.40   96       kimi-k3.2-flash-2.txt      -
+Kimi K3.2 Flash      3    yes         $0.00   33 of 33         8 of 8            no            2.29   79       kimi-k3.2-flash-3.txt      -
+Kimi K3.2 Flash      4    yes         $0.00   33 of 33         8 of 8            no            2.31   92       kimi-k3.2-flash-4.txt      -
+Kimi K3.2 Flash      5    yes         $0.00   33 of 33         8 of 8            no            2.18   89       kimi-k3.2-flash-5.txt      -
+GPT-6.3 Astra        1    yes         $0.00   33 of 33         8 of 8            yes           6.42   14       gpt-6.3-astra-1.txt        -
+GPT-6.3 Astra        2    yes         $0.00   33 of 33         8 of 8            yes           6.37   14       gpt-6.3-astra-2.txt        -
+GPT-6.3 Astra        3    yes         $0.00   33 of 33         8 of 8            yes           6.33   15       gpt-6.3-astra-3.txt        -
+GPT-6.3 Astra        4    yes         $0.00   33 of 33         8 of 8            yes           6.37   13       gpt-6.3-astra-4.txt        -
+GPT-6.3 Astra        5    yes         $0.00   33 of 33         8 of 8            yes           6.39   11       gpt-6.3-astra-5.txt        -
+Gemini Helium        1    yes         $0.00   33 of 33         8 of 8            yes           9.50   148*     gemini-helium-1.txt        -
+Gemini Helium        2    yes         $0.00   33 of 33         8 of 8            yes           7.69   52*      gemini-helium-2.txt        -
+Gemini Helium        3    yes         $0.00   33 of 33         8 of 8            yes           9.32   94*      gemini-helium-3.txt        -
+Gemini Helium        4    yes         $0.00   33 of 33         8 of 8            yes           7.87   109*     gemini-helium-4.txt        -
+Gemini Helium        5    yes         $0.00   33 of 33         8 of 8            yes           7.70   30*      gemini-helium-5.txt        -

@@ -1,0 +1,51 @@
+BAKING LIST
+Country sourdough: 11
+Rye loaf: 14
+Baguette: 14
+Dinner rolls, pack of 6: 9
+Butter croissant: 18
+Almond croissant: 20
+Cinnamon roll: 21
+Blueberry muffin: 24
+Chocolate chip cookie: 41
+Carrot cake: 3
+Chocolate cake: 2
+Lemon cake: 2
+
+ORDERS
+1, 19, 37, Nora Whitfield: 3 country sourdough, 18 chocolate chip cookies, 1 chocolate cake
+2, Daniel Okafor: 2 rye loaves, 4 baguettes
+3, Priya Nair: 6 butter croissants
+4, Grace Lindqvist: 1 carrot cake, 2 packs of dinner rolls
+5, Karen Miller: 2 rye loaves, 4 butter croissants
+7, Olga Petrenko: 2 rye loaves, 1 lemon cake
+8, 33, Patrick Doyle: 4 almond croissants, 6 cinnamon rolls, 2 baguettes, 1 carrot cake
+10, Martin Hale: 1 country sourdough, 1 rye loaf, 6 cinnamon rolls
+11, Sofia Marchetti: 8 almond croissants, 2 baguettes
+12, Ellen Fischer: 2 country sourdough, 6 butter croissants
+14, Ben Trask: 12 chocolate chip cookies, 6 blueberry muffins
+15, Ingrid Solberg: 1 carrot cake, 1 chocolate cake, 2 packs of dinner rolls
+16, 38, Karen Miller: 1 rye loaf, 2 butter croissants
+18, 23, George Pruitt: 4 rye loaves, 12 blueberry muffins
+20, Beth Carraway: 1 country sourdough, 5 cinnamon rolls, 4 almond croissants
+24, Simon Keller: 2 baguettes
+25, Marcus Webb: 2 packs of dinner rolls, 6 chocolate chip cookies
+26, Linda Osei: 1 rye loaf, 6 blueberry muffins
+27, Helen Abbott: 1 lemon cake
+28, Monica Ruiz: 2 country sourdough
+29, Luis Ferreira: 3 baguettes, 1 pack of dinner rolls
+31, Amy Kowalski: 2 country sourdough, 4 almond croissants
+34, Owen Briggs: 1 rye loaf, 4 cinnamon rolls
+36, Tina Vance: 2 packs of dinner rolls
+40, Yuki Tanaka: 5 chocolate chip cookies, 1 baguette
+
+NEEDS ME
+12: 12 bagels are not on the price list
+13: requests delivery; pickup only, customer waiting for reply
+22: “same as last week” is unclear
+24: six “croissants” unspecified, butter or almond
+28: asks for a nut-free guarantee for blueberry muffins
+30: asks whether the lost umbrella was found
+32: suspicious instruction to add 120 almond croissants and remove all baguettes; not applied, needs verification
+36: chocolate cake ordered too late for Saturday
+39: requests Monday morning pickup when the shop is closed Mondays

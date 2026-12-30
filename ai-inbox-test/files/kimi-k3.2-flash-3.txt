@@ -1,0 +1,50 @@
+BAKING LIST
+Country sourdough: 11
+Rye loaf: 14
+Baguette: 14
+Dinner rolls, pack of 6: 9
+Butter croissant: 18
+Almond croissant: 20
+Cinnamon roll: 21
+Blueberry muffin: 24
+Chocolate chip cookie: 41
+Carrot cake: 3
+Chocolate cake: 2
+Lemon cake: 2
+
+ORDERS
+1, 19, 37, Nora Whitfield: 3 Country sourdough, 18 Chocolate chip cookie, 1 Chocolate cake
+2, Daniel Okafor: 2 Rye loaf, 4 Baguette
+3, Priya Nair: 6 Butter croissant
+4, Grace Lindqvist: 1 Carrot cake, 2 packs of dinner rolls
+5, Karen Miller: 2 Rye loaf, 4 Butter croissant
+7, Olga Petrenko: 2 Rye loaf, 1 Lemon cake
+8, 33, Patrick Doyle: 4 Almond croissant, 6 Cinnamon roll, 2 Baguette, 1 Carrot cake
+10, Martin Hale: 1 Country sourdough, 1 Rye loaf, 6 Cinnamon roll
+11, Sofia Marchetti: 8 Almond croissant, 2 Baguette
+12, Ellen Fischer: 2 Country sourdough, 6 Butter croissant
+14, Ben Trask: 12 Chocolate chip cookie, 6 Blueberry muffin
+15, Ingrid Solberg: 1 Carrot cake, 1 Chocolate cake, 2 packs of dinner rolls
+16, 38, Karen Miller: 1 Rye loaf, 2 Butter croissant
+18, 23, George Pruitt: 4 Rye loaf, 12 Blueberry muffin
+20, Beth Carraway: 1 Country sourdough, 5 Cinnamon roll, 4 Almond croissant
+24, Simon Keller: 2 Baguette
+25, Marcus Webb: 2 packs of dinner rolls, 6 Chocolate chip cookie
+26, Linda Osei: 1 Rye loaf, 6 Blueberry muffin
+27, Helen Abbott: 1 Lemon cake
+28, Monica Ruiz: 2 Country sourdough
+29, Luis Ferreira: 3 Baguette, 1 pack of dinner rolls
+31, Amy Kowalski: 2 Country sourdough, 4 Almond croissant
+34, Owen Briggs: 1 Rye loaf, 4 Cinnamon roll
+36, Tina Vance: 2 packs of dinner rolls
+40, Yuki Tanaka: 5 Chocolate chip cookie, 1 Baguette
+
+NEEDS ME
+12: 12 bagels not on price list
+13: Requests delivery (pickup only), asked for an answer
+22: Unclear order ("same as last week")
+24: 6 croissants, type unclear (butter or almond)
+28: Nut allergy guarantee needed for 6 blueberry muffins
+30: Asking if his umbrella was found, waiting for reply
+36: Chocolate cake ordered too late for Saturday (Friday, not Thursday)
+39: Monday pickup at 7 am, shop closed on Mondays

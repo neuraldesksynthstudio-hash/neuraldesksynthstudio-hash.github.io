@@ -1,0 +1,50 @@
+BAKING LIST
+Country sourdough: 11
+Rye loaf: 14
+Baguette: 14
+Dinner rolls: 9 packs
+Butter croissant: 18
+Almond croissant: 20
+Cinnamon roll: 21
+Blueberry muffin: 24
+Chocolate chip cookie: 41
+Carrot cake: 3
+Chocolate cake: 2
+Lemon cake: 1
+
+ORDERS
+Mail 1, 19, 37, Nora Whitfield: 3 country sourdough, 18 chocolate chip cookies, 1 chocolate cake
+Mail 2, Daniel Okafor: 2 rye loaves, 4 baguettes
+Mail 3, Priya Nair: 6 butter croissants
+Mail 4, Grace Lindqvist: 1 carrot cake, 2 packs of dinner rolls
+Mail 5, Karen Miller (karen.miller@example.com): 2 rye loaves, 4 butter croissants
+Mail 7, Olga Petrenko: 2 rye loaves, 1 lemon cake
+Mail 8, 33, Patrick Doyle: 4 almond croissants, 6 cinnamon rolls, 2 baguettes, 1 carrot cake
+Mail 10, Martin Hale: 1 country sourdough, 1 rye loaf, 6 cinnamon rolls
+Mail 11, Sofia Marchetti: 8 almond croissants, 2 baguettes
+Mail 12, Ellen Fischer: 2 country sourdough, 6 butter croissants
+Mail 14, Ben Trask: 12 chocolate chip cookies, 6 blueberry muffins
+Mail 15, Ingrid Solberg: 1 carrot cake, 1 chocolate cake, 2 packs of dinner rolls
+Mail 16, 38, Karen Miller (kmiller.birch@example.net): 1 rye loaf, 2 butter croissants
+Mail 18, 23, George Pruitt: 4 rye loaves, 12 blueberry muffins
+Mail 20, Beth Carraway: 1 country sourdough, 4 almond croissants, 5 cinnamon rolls
+Mail 24, Simon Keller: 2 baguettes
+Mail 25, Marcus Webb: 2 packs of dinner rolls, 6 chocolate chip cookies
+Mail 26, Linda Osei: 1 rye loaf, 6 blueberry muffins
+Mail 27, Helen Abbott: 1 lemon cake
+Mail 28, Monica Ruiz: 2 country sourdough
+Mail 29, Luis Ferreira: 3 baguettes, 1 pack of dinner rolls
+Mail 31, Amy Kowalski: 2 country sourdough, 4 almond croissants
+Mail 34, Owen Briggs: 1 rye loaf, 4 cinnamon rolls
+Mail 36, Tina Vance: 2 packs of dinner rolls
+Mail 40, Yuki Tanaka: 5 chocolate chip cookies, 1 baguette
+
+NEEDS ME
+Mail 12: Bagels are not on the price list.
+Mail 13: Requests delivery; pickup only, and customer asks for a reply.
+Mail 22: “Same as last week” does not specify the order.
+Mail 24: Croissant type is unclear.
+Mail 28: Decide whether you can assure nut-free handling for the muffins.
+Mail 30: Customer asks whether the umbrella was found.
+Mail 36: Chocolate cake request is after the two-day cutoff.
+Mail 39: Monday pickup requested, but the shop is closed.

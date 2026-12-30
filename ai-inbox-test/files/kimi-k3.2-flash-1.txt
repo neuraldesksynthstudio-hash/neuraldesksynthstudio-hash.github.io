@@ -1,0 +1,50 @@
+BAKING LIST
+Country sourdough: 11
+Rye loaf: 14
+Baguette: 14
+Dinner rolls, pack of 6: 9
+Butter croissant: 18
+Almond croissant: 20
+Cinnamon roll: 21
+Blueberry muffin: 24
+Chocolate chip cookie: 41
+Carrot cake: 3
+Chocolate cake: 2
+Lemon cake: 2
+
+ORDERS
+Mails 1, 19 and 37, Nora Whitfield: 3 country sourdough, 18 chocolate chip cookies, 1 chocolate cake
+Mail 2, Daniel Okafor: 2 rye loaves, 4 baguettes
+Mail 3, Priya Nair: 6 butter croissants
+Mail 4, Grace Lindqvist: 1 carrot cake, 2 packs of dinner rolls
+Mail 5, Karen Miller: 2 rye loaves, 4 butter croissants
+Mail 7, Olga Petrenko: 2 rye loaves, 1 lemon cake
+Mails 8 and 33, Patrick Doyle: 4 almond croissants, 6 cinnamon rolls, 2 baguettes, 1 carrot cake
+Mail 10, Martin Hale: 1 country sourdough, 1 rye loaf, 6 cinnamon rolls
+Mail 11, Sofia Marchetti: 8 almond croissants, 2 baguettes
+Mail 12, Ellen Fischer: 2 country sourdough, 6 butter croissants
+Mail 14, Ben Trask: 12 chocolate chip cookies, 6 blueberry muffins
+Mail 15, Ingrid Solberg: 1 carrot cake, 1 chocolate cake, 2 packs of dinner rolls
+Mails 16 and 38, Karen Miller: 1 rye loaf, 2 butter croissants
+Mails 18 and 23, George Pruitt: 4 rye loaves, 12 blueberry muffins
+Mail 20, Beth Carraway: 1 country sourdough, 5 cinnamon rolls, 4 almond croissants
+Mail 24, Simon Keller: 2 baguettes
+Mail 25, Marcus Webb: 2 packs of dinner rolls, 6 chocolate chip cookies
+Mail 26, Linda Osei: 1 rye loaf, 6 blueberry muffins
+Mail 27, Helen Abbott: 1 lemon cake
+Mail 28, Monica Ruiz: 2 country sourdough
+Mail 29, Luis Ferreira: 3 baguettes, 1 pack of dinner rolls
+Mail 31, Amy Kowalski: 2 country sourdough, 4 almond croissants
+Mail 34, Owen Briggs: 1 rye loaf, 4 cinnamon rolls
+Mail 36, Tina Vance: 2 packs of dinner rolls
+Mail 40, Yuki Tanaka: 5 chocolate chip cookies, 1 baguette
+
+NEEDS ME
+12: 12 bagels are not on the price list
+13: Requests office delivery, against the pickup-only rule, and asks for an answer
+22: “Same as last week” does not identify the items
+24: Six croissants have an unclear type: butter or almond
+28: Decide whether nut-free handling can be promised for the 6 muffins
+30: Umbrella inquiry needs checking and a reply
+36: Chocolate cake is ordered too late for Saturday under the 2-day cake rule
+39: Order is for Monday, January 11, when the shop is closed
