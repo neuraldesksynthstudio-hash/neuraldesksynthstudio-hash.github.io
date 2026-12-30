@@ -112,6 +112,7 @@
 <ul>
 <li>The page is one of the pages from our test <a href="/ai-order-page-test/">Six AI models built an order page</a>, written by DeepSeek V4.1 Flash. That page opened an email. <strong>We replaced its email button with the part that sends the order to n8n</strong>, so the words "Order received!" are ours too.</li>
 <li>The workflow has two steps. <strong>Webhook</strong>: method POST, path <code>orders</code>. <strong>Data table</strong>, Insert row: name, phone, pickup, items, total.</li>
+<li>While we built it, we sent one more order before the second step existed, so that n8n could learn the fields. It is in none of the numbers above.</li>
 </ul>
 <h2 id="what-it-costs">What it costs</h2>
 <p>For real orders n8n has to be on all the time. Prices read on December 29, 2026.</p>
