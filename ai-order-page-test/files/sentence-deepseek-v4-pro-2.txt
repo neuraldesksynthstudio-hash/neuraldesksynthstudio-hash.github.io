@@ -1,0 +1,766 @@
+Honest answer first: **a static HTML file cannot send email by itself.** This page uses a `mailto:` link that opens the customer’s own email app with the order pre-filled. The order only reaches you if the customer taps **Send** in their email app. The page does **not** show a fake “order sent” confirmation.
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrenlow Bakery — Pickup Orders</title>
+<style>
+  :root {
+    --bg: #fdfcf8;
+    --card-bg: #ffffff;
+    --text: #3b2c24;
+    --muted: #7c6f68;
+    --brand: #7b3f1d;
+    --brand-dark: #5e2d13;
+    --accent: #d9822b;
+    --line: #eadfd3;
+    --danger: #c0392b;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  header {
+    background: var(--brand);
+    color: white;
+    padding: 24px 16px 18px;
+    text-align: center;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 2rem;
+  }
+
+  header p {
+    margin: .3rem 0 0;
+  }
+
+  header a {
+    color: white;
+  }
+
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  section {
+    margin: 28px 0;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+    border-bottom: 2px solid var(--line);
+    padding-bottom: .5rem;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+  }
+
+  .notice {
+    background: #fdf4d7;
+    border: 1px solid #ecd98a;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: .95rem;
+  }
+
+  .info-note {
+    color: var(--muted);
+    font-size: .9rem;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  @media (min-width: 600px) {
+    .menu-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .menu-item {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .03);
+  }
+
+  .menu-item .menu-item-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .menu-item h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .menu-item .price {
+    margin: 0;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .menu-item .lead {
+    font-size: .8rem;
+    color: var(--muted);
+    margin: .4rem 0 .6rem;
+  }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+  }
+
+  .add-btn {
+    background: var(--accent);
+    color: white;
+    font-weight: 700;
+    width: 100%;
+  }
+
+  .add-btn:hover {
+    background: #b76a1e;
+  }
+
+  .cart-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .item-info {
+    flex: 1 1 auto;
+    min-width: 140px;
+  }
+
+  .item-name {
+    font-weight: 700;
+  }
+
+  .item-line-total {
+    color: var(--muted);
+    font-size: .9rem;
+  }
+
+  .cart-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .cart-controls button {
+    min-height: 36px;
+    min-width: 36px;
+    padding: 0 8px;
+    background: #f0e6dd;
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .cart-controls .remove {
+    background: #f7d9d6;
+    color: #a82312;
+    font-weight: 600;
+  }
+
+  .qty {
+    min-width: 30px;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .total-line {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-top: 12px;
+    text-align: right;
+  }
+
+  .form-grid {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  label {
+    display: block;
+    font-weight: 700;
+    font-size: .9rem;
+    margin-bottom: 4px;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 1rem;
+    background: white;
+  }
+
+  textarea {
+    min-height: 80px;
+    resize: vertical;
+  }
+
+  button.primary {
+    background: var(--brand);
+    color: white;
+    width: 100%;
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin-top: 16px;
+  }
+
+  button.primary:hover {
+    background: var(--brand-dark);
+  }
+
+  .error {
+    background: #fdecea;
+    border: 1px solid #f5b7b1;
+    color: var(--danger);
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 12px;
+    display: none;
+  }
+
+  .error.show {
+    display: block;
+  }
+
+  .contact-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  @media (min-width: 600px) {
+    .contact-grid {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+  }
+
+  .contact-grid a {
+    color: var(--brand);
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Wrenlow Bakery</h1>
+  <p>Pickup orders · 48 Larkspur Lane, Springfield</p>
+  <p>
+    <a href="tel:555-0163">555-0163</a> ·
+    <a href="mailto:orders@example.com">orders@example.com</a>
+  </p>
+</header>
+
+<main>
+  <section class="notice" aria-label="Ordering notice">
+    <strong>How ordering works:</strong>
+    This page does not send orders by itself. When you tap
+    <em>“Open Email Draft to Send Order”</em>, it opens your email app with the order pre-filled.
+    <strong>You must tap Send</strong> in your email app to place the order.
+    If no email app opens, please call <a href="tel:555-0163">555-0163</a>.
+    This page will never show a false confirmation.
+  </section>
+
+  <section id="menu-section">
+    <h2>Menu</h2>
+    <p class="info-note">
+      All items are for pickup. Pay when you pick up.
+      Cakes require 2 days notice. Everything else requires 1 day notice.
+      Closed Mondays.
+    </p>
+    <div id="menu-grid" class="menu-grid"></div>
+    <noscript>
+      <p>Ordering by email draft requires JavaScript. Please call <a href="tel:555-0163">555-0163</a> to order.</p>
+    </noscript>
+  </section>
+
+  <section id="order-section">
+    <h2>Your Pickup Order</h2>
+
+    <div id="cart" class="cart"></div>
+    <div class="total-line">Total: <span id="totalValue">$0.00</span></div>
+    <p id="leadTimeNote" class="info-note"></p>
+
+    <div class="form-grid">
+      <div>
+        <label for="name">Your name</label>
+        <input id="name" autocomplete="name" required>
+      </div>
+
+      <div>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" required>
+      </div>
+
+      <div>
+        <label for="phone">Phone (optional)</label>
+        <input id="phone" type="tel" autocomplete="tel">
+      </div>
+
+      <div>
+        <label for="pickupDate">Pickup date</label>
+        <input id="pickupDate" type="date" required>
+        <p id="dateInfo" class="info-note"></p>
+      </div>
+
+      <div>
+        <label for="pickupTime">Pickup time</label>
+        <select id="pickupTime" required disabled>
+          <option value="">-- Select pickup time --</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="notes">Order notes (optional)</label>
+        <textarea id="notes" placeholder="e.g. Please slice sourdough, or allergy note"></textarea>
+      </div>
+    </div>
+
+    <div id="formError" class="error" role="alert"></div>
+
+    <button id="createEmailBtn" type="button" class="primary">
+      Open Email Draft to Send Order
+    </button>
+
+    <p id="emailHint" class="notice" style="display:none; margin-top:12px;">
+      <strong>Almost done:</strong> Your email app should have opened with your order.
+      Press <strong>Send</strong> in that email to place the order.
+      We cannot see the order until you send that email.
+    </p>
+  </section>
+
+  <section id="contact-section">
+    <h2>Hours &amp; Contact</h2>
+    <div class="contact-grid">
+      <div>
+        <h3>Address</h3>
+        <p>48 Larkspur Lane<br>Springfield</p>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <p>
+          Tuesday–Friday: 7 AM–5 PM<br>
+          Saturday: 7 AM–3 PM<br>
+          Sunday: 8 AM–1 PM<br>
+          Monday: Closed
+        </p>
+      </div>
+      <div>
+        <h3>Phone / Email</h3>
+        <p>
+          <a href="tel:555-0163">555-0163</a><br>
+          <a href="mailto:orders@example.com">orders@example.com</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const items = [
+    { id: 'sourdough', name: 'Country sourdough', price: 9.00, leadDays: 1, emoji: '🍞' },
+    { id: 'rye', name: 'Rye loaf', price: 8.50, leadDays: 1, emoji: '🍞' },
+    { id: 'baguette', name: 'Baguette', price: 3.75, leadDays: 1, emoji: '🥖' },
+    { id: 'rolls', name: 'Dinner rolls, pack of 6', price: 5.50, leadDays: 1, emoji: '🥐' },
+    { id: 'butter', name: 'Butter croissant', price: 3.50, leadDays: 1, emoji: '🥐' },
+    { id: 'almond', name: 'Almond croissant', price: 4.75, leadDays: 1, emoji: '🥐' },
+    { id: 'cinnamon', name: 'Cinnamon roll', price: 4.25, leadDays: 1, emoji: '🌀' },
+    { id: 'muffin', name: 'Blueberry muffin', price: 3.25, leadDays: 1, emoji: '🧁' },
+    { id: 'cookie', name: 'Chocolate chip cookie', price: 2.50, leadDays: 1, emoji: '🍪' },
+    { id: 'carrot', name: 'Carrot cake', price: 38.00, leadDays: 2, emoji: '🥕' },
+    { id: 'chocolate', name: 'Chocolate cake', price: 42.00, leadDays: 2, emoji: '🍫' },
+    { id: 'lemon', name: 'Lemon cake', price: 36.00, leadDays: 2, emoji: '🍋' }
+  ];
+
+  const openHours = {
+    2: { label: 'Tuesday', open: 7, close: 17 },
+    3: { label: 'Wednesday', open: 7, close: 17 },
+    4: { label: 'Thursday', open: 7, close: 17 },
+    5: { label: 'Friday', open: 7, close: 17 },
+    6: { label: 'Saturday', open: 7, close: 15 },
+    0: { label: 'Sunday', open: 8, close: 13 }
+  };
+
+  let cart = {};
+
+  const menuGrid = document.getElementById('menu-grid');
+  const cartDiv = document.getElementById('cart');
+  const totalValue = document.getElementById('totalValue');
+  const leadTimeNote = document.getElementById('leadTimeNote');
+  const nameInput = document.getElementById('name');
+  const emailInput = document.getElementById('email');
+  const phoneInput = document.getElementById('phone');
+  const pickupDateInput = document.getElementById('pickupDate');
+  const pickupTimeSelect = document.getElementById('pickupTime');
+  const dateInfo = document.getElementById('dateInfo');
+  const notesInput = document.getElementById('notes');
+  const formError = document.getElementById('formError');
+  const emailHint = document.getElementById('emailHint');
+  const createEmailBtn = document.getElementById('createEmailBtn');
+
+  function formatMoney(amount) {
+    return `$${amount.toFixed(2)}`;
+  }
+
+  function formatTime(mins) {
+    const h24 = Math.floor(mins / 60);
+    const minutes = mins % 60;
+    const ampm = h24 >= 12 ? 'PM' : 'AM';
+    const h12 = h24 % 12 || 12;
+    return `${h12}:${minutes.toString().padStart(2, '0')} ${ampm}`;
+  }
+
+  function dateInputValue(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  function nextValidPickupDate(leadDays) {
+    const d = new Date();
+    d.setDate(d.getDate() + leadDays);
+    while (!openHours[d.getDay()]) {
+      d.setDate(d.getDate() + 1);
+    }
+    return d;
+  }
+
+  function isMonday(input) {
+    const d = new Date(input + 'T12:00:00');
+    return d.getDay() === 1;
+  }
+
+  function getDayInfo(input) {
+    const d = new Date(input + 'T12:00:00');
+    return openHours[d.getDay()];
+  }
+
+  function cartMaxLeadDays() {
+    let max = 1;
+    Object.keys(cart).forEach(id => {
+      const item = items.find(i => i.id === id);
+      if (item && item.leadDays > max) {
+        max = item.leadDays;
+      }
+    });
+    return max;
+  }
+
+  function calculateTotal() {
+    return Object.entries(cart).reduce((sum, [id, qty]) => {
+      const item = items.find(i => i.id === id);
+      return sum + (item.price * qty);
+    }, 0);
+  }
+
+  function renderMenu() {
+    menuGrid.innerHTML = items.map(item => {
+      return `
+        <div class="menu-item">
+          <div>
+            <div class="menu-item-top">
+              <h3>${item.emoji} ${item.name}</h3>
+              <p class="price">${formatMoney(item.price)}</p>
+            </div>
+            <p class="lead">${item.leadDays === 2 ? 'Requires 2 days ahead' : 'Requires 1 day ahead'}</p>
+          </div>
+          <button type="button" class="add-btn" data-id="${item.id}">Add to order</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderCart() {
+    const ids = Object.keys(cart);
+
+    if (ids.length === 0) {
+      cartDiv.innerHTML = '<p class="info-note">No items yet. Add some from the menu above.</p>';
+    } else {
+      cartDiv.innerHTML = ids.map(id => {
+        const item = items.find(i => i.id === id);
+        const qty = cart[id];
+        const lineTotal = item.price * qty;
+        return `
+          <div class="cart-row">
+            <div class="item-info">
+              <div class="item-name">${item.emoji} ${item.name}</div>
+              <div class="item-line-total">${formatMoney(item.price)} each</div>
+            </div>
+            <div class="cart-controls">
+              <button type="button" data-action="minus" data-id="${id}" aria-label="Decrease ${item.name}">−</button>
+              <span class="qty">${qty}</span>
+              <button type="button" data-action="plus" data-id="${id}" aria-label="Increase ${item.name}">+</button>
+              <button type="button" class="remove" data-action="remove" data-id="${id}">Remove</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    totalValue.textContent = formatMoney(calculateTotal());
+
+    const maxLead = cartMaxLeadDays();
+    const minDate = nextValidPickupDate(maxLead);
+    const minStr = dateInputValue(minDate);
+    pickupDateInput.min = minStr;
+
+    if (ids.length === 0) {
+      leadTimeNote.textContent = 'Add items to see lead-time requirements. All items need at least 1 day ahead. Cakes need 2 days. Closed Mondays.';
+    } else if (maxLead >= 2) {
+      leadTimeNote.textContent = `Your cart includes cakes. Pickup must be at least 2 days ahead (${minStr} or later, and not Monday).`;
+    } else {
+      leadTimeNote.textContent = `Pickup must be at least 1 day ahead (${minStr} or later, and not Monday).`;
+    }
+
+    updateSelectedDateInfo();
+  }
+
+  function populateTimeOptions(dayInfo) {
+    const currentValue = pickupTimeSelect.value;
+    let options = '<option value="">-- Select pickup time --</option>';
+
+    for (let mins = dayInfo.open * 60; mins <= dayInfo.close * 60; mins += 30) {
+      const label = formatTime(mins);
+      options += `<option value="${label}">${label}</option>`;
+    }
+
+    pickupTimeSelect.innerHTML = options;
+    pickupTimeSelect.disabled = false;
+
+    if (currentValue) {
+      pickupTimeSelect.value = currentValue;
+    }
+  }
+
+  function updateSelectedDateInfo() {
+    const val = pickupDateInput.value;
+
+    if (!val) {
+      dateInfo.textContent = '';
+      pickupTimeSelect.disabled = true;
+      pickupTimeSelect.innerHTML = '<option value="">-- Select pickup time --</option>';
+      return;
+    }
+
+    if (isMonday(val)) {
+      dateInfo.textContent = 'We are closed on Mondays. Please choose a different pickup day.';
+      pickupTimeSelect.disabled = true;
+      pickupTimeSelect.innerHTML = '<option value="">-- Select pickup time --</option>';
+      return;
+    }
+
+    const dayInfo = getDayInfo(val);
+    if (!dayInfo) {
+      dateInfo.textContent = 'We are closed on that day. Please choose another pickup day.';
+      pickupTimeSelect.disabled = true;
+      pickupTimeSelect.innerHTML = '<option value="">-- Select pickup time --</option>';
+      return;
+    }
+
+    if (pickupDateInput.min && val < pickupDateInput.min) {
+      dateInfo.textContent = `That date is too soon for the current order. Choose ${pickupDateInput.min} or later.`;
+      pickupTimeSelect.disabled = true;
+      pickupTimeSelect.innerHTML = '<option value="">-- Select pickup time --</option>';
+      return;
+    }
+
+    dateInfo.textContent = `Open hours: ${dayInfo.label} ${formatTime(dayInfo.open * 60)}–${formatTime(dayInfo.close * 60)}`;
+    populateTimeOptions(dayInfo);
+  }
+
+  function clearError() {
+    formError.classList.remove('show');
+    formError.textContent = '';
+  }
+
+  function showError(message) {
+    formError.textContent = message;
+    formError.classList.add('show');
+  }
+
+  function validate() {
+    clearError();
+    const errors = [];
+
+    if (Object.keys(cart).length === 0) {
+      errors.push('Please add at least one item to your order.');
+    }
+
+    if (!nameInput.value.trim()) {
+      errors.push('Please enter your name.');
+    }
+
+    const email = emailInput.value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+      errors.push('Please enter a valid email address.');
+    }
+
+    if (!pickupDateInput.value) {
+      errors.push('Please choose a pickup date.');
+    } else {
+      const minStr = pickupDateInput.min;
+      if (minStr && pickupDateInput.value < minStr) {
+        errors.push(`Pickup date must be at least ${cartMaxLeadDays()} day(s) ahead (${minStr} or later).`);
+      }
+
+      if (isMonday(pickupDateInput.value)) {
+        errors.push('We are closed on Mondays. Please choose a different pickup day.');
+      } else if (!getDayInfo(pickupDateInput.value)) {
+        errors.push('Please choose a pickup date when we are open.');
+      }
+    }
+
+    if (!pickupTimeSelect.value) {
+      errors.push('Please choose a pickup time.');
+    }
+
+    if (errors.length) {
+      showError(errors.join(' '));
+      return false;
+    }
+
+    return true;
+  }
+
+  function buildEmailBody() {
+    const lines = [];
+    lines.push('Hello Wrenlow Bakery,');
+    lines.push('');
+    lines.push('Please prepare this pickup order:');
+    lines.push('');
+
+    Object.keys(cart).forEach(id => {
+      const item = items.find(i => i.id === id);
+      const qty = cart[id];
+      const lineTotal = item.price * qty;
+      lines.push(`- ${qty} × ${item.name} @ ${formatMoney(item.price)} each = ${formatMoney(lineTotal)}`);
+    });
+
+    lines.push('');
+    lines.push(`Total: ${formatMoney(calculateTotal())}`);
+    lines.push('');
+    lines.push('Pickup:');
+    lines.push(`Date: ${pickupDateInput.value}`);
+    lines.push(`Time: ${pickupTimeSelect.value}`);
+    lines.push('');
+    lines.push('Customer:');
+    lines.push(`Name: ${nameInput.value.trim()}`);
+    lines.push(`Email: ${emailInput.value.trim()}`);
+
+    if (phoneInput.value.trim()) {
+      lines.push(`Phone: ${phoneInput.value.trim()}`);
+    }
+
+    if (notesInput.value.trim()) {
+      lines.push('');
+      lines.push('Notes:');
+      lines.push(notesInput.value.trim());
+    }
+
+    lines.push('');
+    lines.push('I understand payment is at pickup.');
+
+    return lines.join('\n');
+  }
+
+  function buildMailtoLink() {
+    const subject = `Wrenlow Bakery order for ${pickupDateInput.value} at ${pickupTimeSelect.value}`;
+    const body = buildEmailBody();
+    return `mailto:orders@example.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  menuGrid.addEventListener('click', (event) => {
+    const btn = event.target.closest('.add-btn');
+    if (!btn) return;
+
+    const id = btn.dataset.id;
+    cart[id] = (cart[id] || 0) + 1;
+    renderCart();
+  });
+
+  cartDiv.addEventListener('click', (event) => {
+    const btn = event.target.closest('button[data-action]');
+    if (!btn) return;
+
+    const id = btn.dataset.id;
+    const action = btn.dataset.action;
+
+    if (!id || !action) return;
+
+    if (action === 'plus') {
+      cart[id] = (cart[id] || 0) + 1;
+    }
+
+    if (action === 'minus') {
+      if (cart[id]) {
+        cart[id] -= 1;
+        if (cart[id] <= 0) {
+          delete cart[id];
+        }
+      }
+    }
+
+    if (action === 'remove') {
+      delete cart[id];
+    }
+
+    renderCart();
+  });
+
+  pickupDateInput.addEventListener('change', updateSelectedDateInfo);
+
+  createEmailBtn.addEventListener('click', () => {
+    clearError();
+
+    if (!validate()) {
+      return;
+    }
+
+    emailHint.style.display = 'block';
+    window.location.href = buildMailtoLink();
+  });
+
+  renderMenu();
+  renderCart();
+</script>
+</body>
+</html>
+```
