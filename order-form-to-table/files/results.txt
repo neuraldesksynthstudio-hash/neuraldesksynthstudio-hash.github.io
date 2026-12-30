@@ -1,0 +1,76 @@
+One order page, one n8n workflow (n8n 3.7.6), December 29, 2026. Everything ran on our own machine. The customers are invented, the orders were really sent.
+
+1. THE ADDRESSES: 10 cases, 30 orders, 7 new rows. Setting Respond: Immediately (the default).
+
+1. published, page still has the test address
+   the page: does not look
+   orders 3, new rows 0
+   answers of n8n: 404, 404, 404
+   the customers read: Order received! Thank you, Dana Reed. We'll have it ready. / Order received! Thank you, Marcus Bell. We'll have it ready. / Order received! Thank you, Priya Shah. We'll have it ready.
+
+2. published, page still has the test address
+   the page: looks at the answer
+   orders 3, new rows 0
+   answers of n8n: 404, 404, 404
+   the customers read: Your order did not reach us. Please call us: 555-0163 / Your order did not reach us. Please call us: 555-0163 / Your order did not reach us. Please call us: 555-0163
+
+3. published, page has the production address
+   the page: does not look
+   orders 3, new rows 3
+   answers of n8n: 200, 200, 200
+   the customers read: Order received! Thank you, Dana Reed. We'll have it ready. / Order received! Thank you, Marcus Bell. We'll have it ready. / Order received! Thank you, Priya Shah. We'll have it ready.
+
+4. published, page has the production address
+   the page: looks at the answer
+   orders 3, new rows 3
+   answers of n8n: 200, 200, 200
+   the customers read: Order received! Thank you, Dana Reed. We'll have it ready. / Order received! Thank you, Marcus Bell. We'll have it ready. / Order received! Thank you, Priya Shah. We'll have it ready.
+
+5. not published, page has the production address
+   the page: does not look
+   orders 3, new rows 0
+   answers of n8n: blocked: net::ERR_FAILED, blocked: net::ERR_FAILED, blocked: net::ERR_FAILED
+   the customers read: Your order did not reach us. Please call us: 555-0163 / Your order did not reach us. Please call us: 555-0163 / Your order did not reach us. Please call us: 555-0163
+
+6. not published, page has the production address
+   the page: looks at the answer
+   orders 3, new rows 0
+   answers of n8n: blocked: net::ERR_FAILED, blocked: net::ERR_FAILED, blocked: net::ERR_FAILED
+   the customers read: Your order did not reach us. Please call us: 555-0163 / Your order did not reach us. Please call us: 555-0163 / Your order did not reach us. Please call us: 555-0163
+
+7. not published, test address, nobody is listening
+   the page: does not look
+   orders 3, new rows 0
+   answers of n8n: 404, 404, 404
+   the customers read: Order received! Thank you, Dana Reed. We'll have it ready. / Order received! Thank you, Marcus Bell. We'll have it ready. / Order received! Thank you, Priya Shah. We'll have it ready.
+
+8. not published, test address, nobody is listening
+   the page: looks at the answer
+   orders 3, new rows 0
+   answers of n8n: 404, 404, 404
+   the customers read: Your order did not reach us. Please call us: 555-0163 / Your order did not reach us. Please call us: 555-0163 / Your order did not reach us. Please call us: 555-0163
+
+9. test address, Execute workflow pressed once, three orders in a row
+   the page: looks at the answer
+   orders 3, new rows 1
+   answers of n8n: 200, 404, 404
+   the customers read: Order received! Thank you, Dana Reed. We'll have it ready. / Your order did not reach us. Please call us: 555-0163 / Your order did not reach us. Please call us: 555-0163
+
+10. test address, after n8n stopped listening by itself (120.5 s)
+   the page: looks at the answer
+   orders 3, new rows 0
+   answers of n8n: 404, 404, 404
+   the customers read: Your order did not reach us. Please call us: 555-0163 / Your order did not reach us. Please call us: 555-0163 / Your order did not reach us. Please call us: 555-0163
+
+2. THE SETTING "RESPOND": production address, published, the page looks at the answer.
+
+Immediately, table deleted: 1 order, 0 new rows, answer 200
+   the customer reads: Order received! Thank you, Marcus Bell. We'll have it ready.
+
+When Last Node Finishes, table deleted: 1 order, 0 new rows, answer 500
+   the customer reads: Your order did not reach us. Please call us: 555-0163
+
+When Last Node Finishes, table there: 3 orders, 3 new rows, answers 200, 200, 200
+   the customers read: Order received! Thank you, Dana Reed. We'll have it ready. / Order received! Thank you, Marcus Bell. We'll have it ready. / Order received! Thank you, Priya Shah. We'll have it ready.
+
+Between these two we sent 3 more orders and got 0 rows, because our script had not picked the new table. That was our mistake, all three customers read "Your order did not reach us", and they are not counted here.

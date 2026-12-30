@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>n8n webhook works in test, not for your customers: 0 of 3 orders arrived | Neural Desk Synth Studio</title><meta name="description" content="Our order page said &quot;Order received!&quot; to three customers, and the n8n table stayed empty. Test URL or production URL, what Publish does, the Respond setting, and what each case showed when we counted the rows.">
+<link rel="canonical" href="https://neuraldesksynthstudio-hash.github.io/order-form-to-table/">
+<meta property="og:title" content="n8n webhook works in test, not for your customers: 0 of 3 orders arrived"><meta property="og:description" content="Our order page said &quot;Order received!&quot; to three customers, and the n8n table stayed empty. Test URL or production URL, what Publish does, the Respond setting, and what each case showed when we counted the rows."><meta property="og:image" content="https://neuraldesksynthstudio-hash.github.io/order-form-to-table/cover.webp"><meta property="og:url" content="https://neuraldesksynthstudio-hash.github.io/order-form-to-table/"><meta property="og:site_name" content="Neural Desk Synth Studio"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10141b"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/hanken-800.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/style.css?v=38d804a3bd">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "n8n webhook works in test, not for your customers: 0 of 3 orders arrived", "description": "Our order page said \"Order received!\" to three customers, and the n8n table stayed empty. Test URL or production URL, what Publish does, the Respond setting, and what each case showed when we counted the rows.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "url": "https://neuraldesksynthstudio-hash.github.io/order-form-to-table/", "publisher": {"@type": "Organization", "name": "Neural Desk Synth Studio", "url": "https://neuraldesksynthstudio-hash.github.io"}}</script></head><body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="w top"><a class="name" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="">Neural Desk Synth Studio</a><nav aria-label="Main"><a href="/">Tests</a><a href="/about/">How we test</a></nav></header>
+<main id="main"><article class="read"><h1>n8n webhook works in test, not for your customers: 0 of 3 orders arrived</h1><p class="lead">Our own test order arrived. Then three customers read &quot;Order received!&quot;, and none of their orders reached the table, because the page still had n8n&#x27;s test address. After two changes, 3 of 3 arrived.</p><p class="note">Tested December 29, 2026.</p><h2 id="what-to-do-today">What to do today</h2>
+<ol>
+<li>In n8n, press <strong>Publish</strong>.</li>
+<li>Open the Webhook step, click <strong>Production URL</strong>, and put that address on your page. It is the one without the word "test".</li>
+<li>In the same step, set <strong>Respond</strong> to <strong>When Last Node Finishes</strong>, and publish again.</li>
+<li>Close the browser tab with n8n (n8n itself keeps running), order something yourself, and count the rows.</li>
+</ol>
+<p>If your own order is missing, your customers' orders are missing too. Do the last step again after every change.</p>
+<h2 id="why-it-works-for-you">Why it works for you</h2>
+<p><img src="two-addresses.webp" width="1440" height="303" alt="Two pictures of the Webhook step in n8n. On the left the test address, which ends in webhook-test/orders. On the right the production address, which ends in webhook/orders." loading="lazy"></p>
+<p>A webhook is an address that receives something, in our case an order. n8n gives every webhook two of them.</p>
+<ul>
+<li><strong>The test URL</strong> only listens after you press Execute workflow or Listen for test event. It takes one order, then it is over. If nobody orders, it stops by itself: after 120.5 seconds when we measured, and <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/common-issues">n8n's own page</a> says 120.</li>
+<li><strong>The production URL</strong> works as long as the workflow is published.</li>
+</ul>
+<p><img src="waiting.webp" width="1400" height="580" alt="The n8n workflow while it waits: Webhook, then Insert row, and the words: Waiting for you to call the Test URL." loading="lazy"></p>
+<p>So you press the button, order something, and the row is there. Everything looks finished. Then you close the tab, and your customers order at an address where nobody listens.</p>
+<p>n8n is built this way, and it says so in its error: "In test mode, the webhook only works for one call after you click this button". But your customer never sees that error.</p>
+<h2 id="what-we-counted">What we counted</h2>
+<p>One order page, three orders in each case, n8n 3.7.6, December 29, 2026.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Arrived</th>
+<th>What the customers read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test address, nobody is watching n8n</td>
+<td><strong>0 of 3</strong></td>
+<td>3 times "Order received!"</td>
+</tr>
+<tr>
+<td>Published, but the page still has the test address</td>
+<td><strong>0 of 3</strong></td>
+<td>3 times "Order received!"</td>
+</tr>
+<tr>
+<td>Production address, but not published</td>
+<td><strong>0 of 3</strong></td>
+<td>3 times "Your order did not reach us."</td>
+</tr>
+<tr>
+<td>Production address, and published</td>
+<td><strong>3 of 3</strong></td>
+<td>3 times "Order received!"</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Publish alone does not repair it.</strong> The page needs the other address too.</p>
+<p><img src="nobody-watching.webp" width="1440" height="810" alt="A phone that says Order received, next to the table Orders. Only our own test order is in it. Below: 3 customers read Order received, new rows: 0." loading="lazy"></p>
+<p><img src="three-rows.webp" width="1440" height="810" alt="The same phone and table after both changes. Dana Reed, Marcus Bell and Priya Shah are in the table. Below: 3 customers, 3 new rows." loading="lazy"></p>
+<p>Real orders don't light up in the n8n editor. You find them in the tab <strong>Executions</strong>, and in the table.</p>
+<h2 id="why-the-page-said-received">Why the page said "received"</h2>
+<p>Because it never looked at the answer. n8n answered with an error, and the page said thank you anyway. This is the part of our page that sends the order, a little shortened. The third line makes the difference:</p>
+<div class="copy"><pre><code>fetch(address, { method: &quot;POST&quot;, body: order })
+  .then(function (answer) {
+    if (!answer.ok) throw 0;
+    show(&quot;Order received!&quot;);
+  })
+  .catch(function () { show(&quot;Your order did not reach us.&quot;); });
+</code></pre><button type="button" hidden>Copy</button></div>
+<p>With that line, the same three orders to the test address gave 3 times "Your order did not reach us." The orders are still not in the table, but the customers know it and can call.</p>
+<p><img src="did-not-reach-us.webp" width="1440" height="810" alt="The phone says in red: Your order did not reach us. Please call us. The table shows only our own test order." loading="lazy"></p>
+<h2 id="one-more-setting-ok-does-not-mean-saved">One more setting: OK does not mean saved</h2>
+<p>By default, n8n's webhook answers <strong>Immediately</strong>. It says OK before the row is written. We deleted the table on purpose and ordered again, at the production address, on the page that looks at the answer:</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Respond</th>
+<th>Table</th>
+<th>Arrived</th>
+<th>The customer read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Immediately (the default)</td>
+<td>deleted</td>
+<td><strong>0 of 1</strong></td>
+<td>"Order received!"</td>
+</tr>
+<tr>
+<td>When Last Node Finishes</td>
+<td>deleted</td>
+<td><strong>0 of 1</strong></td>
+<td>"Your order did not reach us."</td>
+</tr>
+<tr>
+<td>When Last Node Finishes</td>
+<td>there</td>
+<td><strong>3 of 3</strong></td>
+<td>3 times "Order received!"</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="respond.webp" width="836" height="413" alt="The Webhook step in n8n with the setting Respond on When Last Node Finishes." loading="lazy"></p>
+<p>So choose <strong>When Last Node Finishes</strong> and publish again. It only helps if your page looks at the answer. If you want to try the bad day yourself, do it with a test table, not with your real one.</p>
+<h2 id="how-it-is-built">How it is built</h2>
+<ul>
+<li>The page is one of the pages from our test <a href="/ai-order-page-test/">Six AI models built an order page</a>, written by DeepSeek V4.1 Flash. That page opened an email. <strong>We replaced its email button with the part that sends the order to n8n</strong>, so the words "Order received!" are ours too.</li>
+<li>The workflow has two steps. <strong>Webhook</strong>: method POST, path <code>orders</code>. <strong>Data table</strong>, Insert row: name, phone, pickup, items, total.</li>
+</ul>
+<h2 id="what-it-costs">What it costs</h2>
+<p>For real orders n8n has to be on all the time. Prices read on December 29, 2026.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Way</th>
+<th>A month</th>
+<th>What to know first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://n8n.io/pricing/">n8n Cloud, Starter</a></td>
+<td>$24, or $20 if you pay for a year</td>
+<td>2,500 workflow runs, and one order is one run. The trial lasts 14 days, and n8n says "No credit card required".</td>
+</tr>
+<tr>
+<td>Your own server</td>
+<td>$6 to $12, for example at <a href="https://www.digitalocean.com/pricing/droplets">DigitalOcean</a></td>
+<td>n8n's Community edition is free. You need an address with https, updates and backups. n8n <a href="https://docs.n8n.io/deploy/host-n8n/install-options/use-a-cloud-provider/deploy-to-digital-ocean">recommends this for expert users</a>.</td>
+</tr>
+<tr>
+<td><a href="https://docs.google.com/forms/">Google Forms</a></td>
+<td>Free</td>
+<td>It is a form of its own, not your order page, and it adds up no total. Answers can go <a href="https://support.google.com/docs/answer/2917686">into a Google Sheet</a>. We have not tested it.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Which one to take:</strong> Google Forms if a plain form is enough. n8n Cloud if you want to keep your own page and don't want to look after a server. Your own server only if somebody in your business likes that kind of work.</p>
+<h2 id="what-this-test-cant-tell-you">What this test can't tell you</h2>
+<ul>
+<li>One version of n8n, one computer, three orders in each case. In the four situations of the first table all three orders ended the same way, but that is no statistic.</li>
+<li>Everything ran on our own computer, not on the internet. We have not tried n8n Cloud or DigitalOcean.</li>
+<li>The bakery and its customers are invented. The orders were really sent, and the rows were counted in n8n's database.</li>
+</ul>
+<h2 id="all-results">All results</h2>
+<ul>
+<li><a href="files/results.txt">Every case with the answers of n8n and the words on the page</a>: 10 cases with the two addresses, 30 orders, 7 rows, and the test with the deleted table.</li>
+<li><a href="files/order-page.txt">The order page as we used it</a>, as plain text. The part that sends the order starts at "the sending part, ours".</li>
+</ul><h2>Tools on this page</h2><ul><li><a href="/tools/n8n/">n8n</a></li></ul><p class="note"><a href="/about/">How we test</a></p></article></main>
+<footer><div class="w"><nav aria-label="Channels"><a href="https://www.youtube.com/@NeuralDeskSynthStudio">YouTube</a><a href="https://www.tiktok.com/@neural.desk.synth">TikTok</a><a href="https://x.com/NeuralDeskmt">X</a></nav><nav aria-label="About"><a href="/about/">How we test</a><a href="/privacy/">Privacy and partner links</a></nav></div></footer>
+<script>
+document.querySelectorAll('.copy button').forEach(b=>{b.hidden=false;b.onclick=()=>navigator.clipboard.writeText(b.previousElementSibling.innerText).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',2000)})});
+document.querySelectorAll('.video[data-id]').forEach(a=>a.onclick=v=>{v.preventDefault();const d=document.createElement('div'),f=document.createElement('iframe');d.className='video';f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1';f.title='Video';f.allow='autoplay; encrypted-media; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;d.append(f);a.replaceWith(d);f.focus()});
+</script></body></html>
