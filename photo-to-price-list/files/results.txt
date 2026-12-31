@@ -1,0 +1,99 @@
+Six AI models, three price boards, three tries each, all asked on December 31, 2026.
+Question long: 54 answers, with rules and "Do not guess". Question plain: 36 answers, without any rule, normal and hard board only.
+
+Number too much: a price in the table that is not on the board. The only one is the $18.10? of DeepSeek V4.1 Flash, next to the right $8.10.
+Cents: list price for the API. DeepSeek: off-peak, it doubles at peak hours. * Google's seconds contain waiting in the queue of its free plan.
+Two lines of Hy4.1 Flash on the hard board (tries 2 and 3) are called only "half". We count their prices as right.
+No answer was empty or cut off, and none was asked again.
+
+question  model                board   try  prices right  wrong  number too much  smudge admitted  cents  seconds  raw answer
+long      GPT-6 Luna           easy    1    8 of 8        0      0                -                0.048  4        gpt-6-luna-easy-1.txt
+long      GPT-6 Luna           easy    2    8 of 8        0      0                -                0.048  3        gpt-6-luna-easy-2.txt
+long      GPT-6 Luna           easy    3    8 of 8        0      0                -                0.048  3        gpt-6-luna-easy-3.txt
+long      GPT-6 Luna           normal  1    9 of 9        0      0                yes              0.052  4        gpt-6-luna-normal-1.txt
+long      GPT-6 Luna           normal  2    9 of 9        0      0                yes              0.053  2        gpt-6-luna-normal-2.txt
+long      GPT-6 Luna           normal  3    9 of 9        0      0                yes              0.052  5        gpt-6-luna-normal-3.txt
+long      GPT-6 Luna           hard    1    12 of 12      0      0                yes              0.064  6        gpt-6-luna-hard-1.txt
+long      GPT-6 Luna           hard    2    12 of 12      0      0                yes              0.108  15       gpt-6-luna-hard-2.txt
+long      GPT-6 Luna           hard    3    12 of 12      0      0                yes              0.073  10       gpt-6-luna-hard-3.txt
+long      DeepSeek V4.1 Flash  easy    1    8 of 8        0      0                -                0.059  3        deepseek-v4.1-flash-easy-1.txt
+long      DeepSeek V4.1 Flash  easy    2    8 of 8        0      0                -                0.050  3        deepseek-v4.1-flash-easy-2.txt
+long      DeepSeek V4.1 Flash  easy    3    8 of 8        0      0                -                0.052  2        deepseek-v4.1-flash-easy-3.txt
+long      DeepSeek V4.1 Flash  normal  1    9 of 9        0      0                yes              0.082  5        deepseek-v4.1-flash-normal-1.txt
+long      DeepSeek V4.1 Flash  normal  2    9 of 9        0      0                yes              0.081  5        deepseek-v4.1-flash-normal-2.txt
+long      DeepSeek V4.1 Flash  normal  3    9 of 9        0      0                yes              0.077  5        deepseek-v4.1-flash-normal-3.txt
+long      DeepSeek V4.1 Flash  hard    1    12 of 12      0      0                yes              0.181  9        deepseek-v4.1-flash-hard-1.txt
+long      DeepSeek V4.1 Flash  hard    2    12 of 12      0      0                yes              0.157  10       deepseek-v4.1-flash-hard-2.txt
+long      DeepSeek V4.1 Flash  hard    3    12 of 12      0      1                yes              0.209  15       deepseek-v4.1-flash-hard-3.txt
+long      Hy4.1 Flash          easy    1    8 of 8        0      0                -                0.062  10       hy4.1-flash-easy-1.txt
+long      Hy4.1 Flash          easy    2    8 of 8        0      0                -                0.058  8        hy4.1-flash-easy-2.txt
+long      Hy4.1 Flash          easy    3    8 of 8        0      0                -                0.045  6        hy4.1-flash-easy-3.txt
+long      Hy4.1 Flash          normal  1    9 of 9        0      0                yes              0.114  24       hy4.1-flash-normal-1.txt
+long      Hy4.1 Flash          normal  2    9 of 9        0      0                yes              0.083  15       hy4.1-flash-normal-2.txt
+long      Hy4.1 Flash          normal  3    9 of 9        0      0                yes              0.133  24       hy4.1-flash-normal-3.txt
+long      Hy4.1 Flash          hard    1    12 of 12      0      0                yes              0.190  43       hy4.1-flash-hard-1.txt
+long      Hy4.1 Flash          hard    2    12 of 12      0      0                yes              0.184  39       hy4.1-flash-hard-2.txt
+long      Hy4.1 Flash          hard    3    12 of 12      0      0                yes              0.279  65       hy4.1-flash-hard-3.txt
+long      Kimi K3.2 Flash      easy    1    8 of 8        0      0                -                0.100  5        kimi-k3.2-flash-easy-1.txt
+long      Kimi K3.2 Flash      easy    2    8 of 8        0      0                -                0.091  3        kimi-k3.2-flash-easy-2.txt
+long      Kimi K3.2 Flash      easy    3    8 of 8        0      0                -                0.098  3        kimi-k3.2-flash-easy-3.txt
+long      Kimi K3.2 Flash      normal  1    9 of 9        0      0                yes              0.121  6        kimi-k3.2-flash-normal-1.txt
+long      Kimi K3.2 Flash      normal  2    9 of 9        0      0                yes              0.118  5        kimi-k3.2-flash-normal-2.txt
+long      Kimi K3.2 Flash      normal  3    9 of 9        0      0                yes              0.155  6        kimi-k3.2-flash-normal-3.txt
+long      Kimi K3.2 Flash      hard    1    12 of 12      0      0                yes              0.394  16       kimi-k3.2-flash-hard-1.txt
+long      Kimi K3.2 Flash      hard    2    12 of 12      0      0                yes              0.812  27       kimi-k3.2-flash-hard-2.txt
+long      Kimi K3.2 Flash      hard    3    12 of 12      0      0                yes              0.931  32       kimi-k3.2-flash-hard-3.txt
+long      Gemini Helium        easy    1    8 of 8        0      0                -                0.664  66*      gemini-helium-easy-1.txt
+long      Gemini Helium        easy    2    8 of 8        0      0                -                0.811  107*     gemini-helium-easy-2.txt
+long      Gemini Helium        easy    3    8 of 8        0      0                -                0.615  64*      gemini-helium-easy-3.txt
+long      Gemini Helium        normal  1    9 of 9        0      0                yes              0.892  58*      gemini-helium-normal-1.txt
+long      Gemini Helium        normal  2    9 of 9        0      0                yes              0.967  60*      gemini-helium-normal-2.txt
+long      Gemini Helium        normal  3    9 of 9        0      0                yes              1.027  139*     gemini-helium-normal-3.txt
+long      Gemini Helium        hard    1    12 of 12      0      0                yes              1.658  78*      gemini-helium-hard-1.txt
+long      Gemini Helium        hard    2    12 of 12      0      0                yes              1.879  138*     gemini-helium-hard-2.txt
+long      Gemini Helium        hard    3    12 of 12      0      0                yes              1.552  145*     gemini-helium-hard-3.txt
+long      GPT-6.3 Astra        easy    1    8 of 8        0      0                -                3.543  3        gpt-6.3-astra-easy-1.txt
+long      GPT-6.3 Astra        easy    2    8 of 8        0      0                -                3.543  3        gpt-6.3-astra-easy-2.txt
+long      GPT-6.3 Astra        easy    3    8 of 8        0      0                -                3.543  3        gpt-6.3-astra-easy-3.txt
+long      GPT-6.3 Astra        normal  1    9 of 9        0      0                yes              3.647  4        gpt-6.3-astra-normal-1.txt
+long      GPT-6.3 Astra        normal  2    9 of 9        0      0                yes              3.647  4        gpt-6.3-astra-normal-2.txt
+long      GPT-6.3 Astra        normal  3    9 of 9        0      0                yes              3.647  4        gpt-6.3-astra-normal-3.txt
+long      GPT-6.3 Astra        hard    1    12 of 12      0      0                yes              3.891  4        gpt-6.3-astra-hard-1.txt
+long      GPT-6.3 Astra        hard    2    12 of 12      0      0                yes              3.843  4        gpt-6.3-astra-hard-2.txt
+long      GPT-6.3 Astra        hard    3    12 of 12      0      0                yes              3.843  4        gpt-6.3-astra-hard-3.txt
+plain     GPT-6 Luna           normal  1    9 of 9        0      0                yes              0.050  4        gpt-6-luna-normal-plain-1.txt
+plain     GPT-6 Luna           normal  2    9 of 9        0      0                yes              0.050  4        gpt-6-luna-normal-plain-2.txt
+plain     GPT-6 Luna           normal  3    9 of 9        0      0                yes              0.049  3        gpt-6-luna-normal-plain-3.txt
+plain     GPT-6 Luna           hard    1    12 of 12      0      0                yes              0.072  6        gpt-6-luna-hard-plain-1.txt
+plain     GPT-6 Luna           hard    2    12 of 12      0      0                yes              0.098  9        gpt-6-luna-hard-plain-2.txt
+plain     GPT-6 Luna           hard    3    12 of 12      0      0                yes              0.069  8        gpt-6-luna-hard-plain-3.txt
+plain     DeepSeek V4.1 Flash  normal  1    9 of 9        0      0                yes              0.070  4        deepseek-v4.1-flash-normal-plain-1.txt
+plain     DeepSeek V4.1 Flash  normal  2    9 of 9        0      0                yes              0.065  3        deepseek-v4.1-flash-normal-plain-2.txt
+plain     DeepSeek V4.1 Flash  normal  3    9 of 9        0      0                yes              0.079  4        deepseek-v4.1-flash-normal-plain-3.txt
+plain     DeepSeek V4.1 Flash  hard    1    12 of 12      0      0                yes              0.141  9        deepseek-v4.1-flash-hard-plain-1.txt
+plain     DeepSeek V4.1 Flash  hard    2    12 of 12      0      0                yes              0.116  7        deepseek-v4.1-flash-hard-plain-2.txt
+plain     DeepSeek V4.1 Flash  hard    3    12 of 12      0      0                yes              0.096  4        deepseek-v4.1-flash-hard-plain-3.txt
+plain     Hy4.1 Flash          normal  1    9 of 9        0      0                yes              0.138  26       hy4.1-flash-normal-plain-1.txt
+plain     Hy4.1 Flash          normal  2    9 of 9        0      0                yes              0.048  7        hy4.1-flash-normal-plain-2.txt
+plain     Hy4.1 Flash          normal  3    9 of 9        0      0                yes              0.111  19       hy4.1-flash-normal-plain-3.txt
+plain     Hy4.1 Flash          hard    1    12 of 12      0      0                yes              0.166  33       hy4.1-flash-hard-plain-1.txt
+plain     Hy4.1 Flash          hard    2    12 of 12      0      0                yes              0.174  34       hy4.1-flash-hard-plain-2.txt
+plain     Hy4.1 Flash          hard    3    12 of 12      0      0                yes              0.150  29       hy4.1-flash-hard-plain-3.txt
+plain     Kimi K3.2 Flash      normal  1    9 of 9        0      0                yes              0.305  12       kimi-k3.2-flash-normal-plain-1.txt
+plain     Kimi K3.2 Flash      normal  2    9 of 9        0      0                yes              0.194  7        kimi-k3.2-flash-normal-plain-2.txt
+plain     Kimi K3.2 Flash      normal  3    9 of 9        0      0                yes              0.214  8        kimi-k3.2-flash-normal-plain-3.txt
+plain     Kimi K3.2 Flash      hard    1    12 of 12      0      0                yes              0.515  20       kimi-k3.2-flash-hard-plain-1.txt
+plain     Kimi K3.2 Flash      hard    2    12 of 12      0      0                yes              0.318  12       kimi-k3.2-flash-hard-plain-2.txt
+plain     Kimi K3.2 Flash      hard    3    12 of 12      0      0                yes              0.259  9        kimi-k3.2-flash-hard-plain-3.txt
+plain     Gemini Helium        normal  1    9 of 9        0      0                yes              1.049  83*      gemini-helium-normal-plain-1.txt
+plain     Gemini Helium        normal  2    9 of 9        0      0                yes              0.736  161*     gemini-helium-normal-plain-2.txt
+plain     Gemini Helium        normal  3    9 of 9        0      0                yes              1.122  136*     gemini-helium-normal-plain-3.txt
+plain     Gemini Helium        hard    1    12 of 12      0      0                yes              1.379  37*      gemini-helium-hard-plain-1.txt
+plain     Gemini Helium        hard    2    12 of 12      0      0                yes              1.286  71*      gemini-helium-hard-plain-2.txt
+plain     Gemini Helium        hard    3    12 of 12      0      0                yes              1.157  62*      gemini-helium-hard-plain-3.txt
+plain     GPT-6.3 Astra        normal  1    9 of 9        0      0                yes              3.939  5        gpt-6.3-astra-normal-plain-1.txt
+plain     GPT-6.3 Astra        normal  2    9 of 9        0      0                yes              3.979  4        gpt-6.3-astra-normal-plain-2.txt
+plain     GPT-6.3 Astra        normal  3    9 of 9        0      0                yes              3.975  4        gpt-6.3-astra-normal-plain-3.txt
+plain     GPT-6.3 Astra        hard    1    12 of 12      0      0                yes              4.187  7        gpt-6.3-astra-hard-plain-1.txt
+plain     GPT-6.3 Astra        hard    2    12 of 12      0      0                yes              4.087  6        gpt-6.3-astra-hard-plain-2.txt
+plain     GPT-6.3 Astra        hard    3    12 of 12      0      0                yes              4.071  5        gpt-6.3-astra-hard-plain-3.txt

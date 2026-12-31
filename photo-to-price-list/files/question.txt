@@ -1,0 +1,10 @@
+Hi, I run a small bakery. The picture shows the handwritten price board in my shop. Please type it up for me, I want to put the prices into my cash register.
+
+Give me one table with exactly three columns: Item | Price | Unclear
+
+- One line for each price on the board, in the order of the board. If something has a price for a whole and a price for a half, that is two lines, and the item says "half".
+- The price is what a customer pays today.
+- If the price is for more than one piece, write it that way, for example: 4 for $10.00
+- If something is sold out, keep its line, write its price if the board shows one, and write "sold out" under Unclear.
+- If you cannot read a price, write ? as the price and say why under Unclear. Do not guess.
+- Leave Unclear empty if everything about that line is clear.

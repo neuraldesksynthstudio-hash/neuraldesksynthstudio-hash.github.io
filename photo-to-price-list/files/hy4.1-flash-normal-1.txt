@@ -1,0 +1,12 @@
+| Item | Price | Unclear |
+|---|---:|---|
+| Banana bread | $3.50 | |
+| Plain bagel | $3.75 | |
+| Hot chocolate | $3.25 | |
+| Latte | $4.90 | |
+| Apple turnover | 2 for $7.70 | |
+| Orange juice | $4.20 | |
+| Granola cup | ? | Price is smudged out and unreadable |
+| Cheese scone | $3.90 | |
+| Drip coffee | $2.10 | sold out |
+| Egg sandwich | $6.40 | |

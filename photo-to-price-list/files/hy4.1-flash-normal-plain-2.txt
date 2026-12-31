@@ -1,0 +1,20 @@
+Here's the breakfast price board from Wrenlow Bakery typed up for you:
+
+| Item | Price |
+|---|---|
+| Banana bread | $3.50 |
+| Plain bagel | $3.75 |
+| Hot chocolate | $3.25 |
+| Latte | $4.90 |
+| Apple turnover | 2 for $7.70 |
+| Orange juice | $4.20 |
+| Granola cup | $ — (amount smudged/erased, not legible) |
+| Cheese scone | $3.90 |
+| Drip coffee | $2.10 |
+| Egg sandwich | $6.40 |
+
+A few notes for entering these into your register:
+- **Latte:** an earlier price of $6.20 is crossed out, so $4.90 is the current price.
+- **Apple turnover:** listed as a bundle — "2 for $7.70" (that works out to $3.85 each if you need a single-unit price).
+- **Granola cup:** the price after the "$" has been rubbed out on the board, so you'll need to fill that one in yourself.
+- **Drip coffee:** marked "sold out" on the board, but the listed price is $2.10.

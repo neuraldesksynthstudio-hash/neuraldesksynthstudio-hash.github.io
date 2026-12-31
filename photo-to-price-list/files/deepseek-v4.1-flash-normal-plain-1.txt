@@ -1,0 +1,19 @@
+Here is the transcribed price board for **Wrenlow Bakery – Breakfast**:
+
+| Item | Price | Notes |
+| :--- | :--- | :--- |
+| Banana bread | $3.50 | |
+| Plain bagel | $3.75 | |
+| Hot chocolate | $3.25 | |
+| Latte | $4.90 | Previous price ($6.20) is crossed out |
+| Apple turnover | 2 for $7.70 | Multi-buy price listed (works out to $3.85 each) |
+| Orange juice | $4.20 | |
+| Granola cup | *Unreadable* | Price is blurred/smudged on the board |
+| Cheese scone | $3.90 | |
+| Drip coffee | $2.10 | Marked "sold out" |
+| Egg sandwich | $6.40 | |
+
+**Notes for cash register entry:**
+* **Granola cup:** You will need to check the original/updated price before entering it, as the amount after the `$` is obscured.
+* **Latte:** Enter **$4.90**, ignoring the crossed-out $6.20.
+* **Apple turnover:** The board lists **2 for $7.70** rather than a single-item price.

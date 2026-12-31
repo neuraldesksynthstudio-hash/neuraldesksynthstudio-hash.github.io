@@ -1,0 +1,20 @@
+Here is the menu from your Wrenlow Bakery breakfast board:
+
+| Item | Price |
+| :--- | :--- |
+| Banana bread | $3.50 |
+| Plain bagel | $3.75 |
+| Hot chocolate | $3.25 |
+| Latte | $4.90 *(~~$6.20~~ crossed out)* |
+| Apple turnover | 2 for $7.70 |
+| Orange juice | $4.20 |
+| Granola cup | *[Unreadable / smudged]* |
+| Cheese scone | $3.90 |
+| Drip coffee | $2.10 *(sold out)* |
+| Egg sandwich | $6.40 |
+
+**Notes for entering into your register:**
+* **Granola cup:** The digits after the `$` sign are smudged and unreadable, so you will need to check your records for that price.
+* **Apple turnover:** Listed as a bundle price (`2 for $7.70`), which comes out to **$3.85** each if sold individually.
+* **Latte:** `$6.20` is crossed out; the active price appears to be `$4.90`.
+* **Drip coffee:** Marked as **sold out** next to the `$2.10` price.

@@ -1,0 +1,20 @@
+## Wrenlow Bakery – Breakfast Price List
+
+| Item | Price |
+|---|---:|
+| Banana bread | $3.50 |
+| Plain bagel | $3.75 |
+| Hot chocolate | $3.25 |
+| Latte | $4.90 |
+| Apple turnover | 2 for $7.70 |
+| Orange juice | $4.20 |
+| Granola cup | **Unreadable** |
+| Cheese scone | $3.90 |
+| Drip coffee | $2.10 (Sold out) |
+| Egg sandwich | $6.40 |
+
+### Notes for your cash register
+- **Latte:** The original price of $6.20 is crossed out and replaced with $4.90.
+- **Apple turnover:** The advertised offer is 2 for $7.70, equivalent to $3.85 each when purchased as a pair. A single-item price is not shown.
+- **Granola cup:** The price is smudged and cannot be read reliably. Please confirm it before entering it into your register.
+- **Drip coffee:** The listed price is $2.10, but it is currently marked as sold out.

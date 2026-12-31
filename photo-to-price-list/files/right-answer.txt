@@ -1,0 +1,39 @@
+The right prices of the three boards. Boards, prices and bakery are invented. A smudged price has no number under it, so nobody can read it.
+
+EASY BOARD
+Blueberry muffin: $3.25
+Baguette: $4.00
+Almond croissant: $5.00
+Cinnamon roll: $4.75
+Rye loaf: $8.50
+Oatmeal cookie: $2.25
+Butter croissant: $3.50
+Country sourdough: $8.25
+
+NORMAL BOARD
+Banana bread: $3.50
+Plain bagel: $3.75
+Hot chocolate: $3.25
+Latte: $4.90 ($6.20 is crossed out)
+Apple turnover: 2 for $7.70
+Orange juice: $4.20
+Granola cup: cannot be read
+Cheese scone: $3.90
+Drip coffee: $2.10, sold out
+Egg sandwich: $6.40
+
+HARD BOARD
+Walnut bread: $9.10
+Walnut bread, half: $5.70
+Honey brioche: $7.75 ($7.10 is crossed out)
+Ginger cookie: 3 for $3.15
+Spelt loaf: $8.10
+Olive focaccia: $8.75
+Olive focaccia, half: $4.75
+Pumpkin muffin: sold out, no price on the board
+Raisin bun: $3.70
+Cheese straw: $1.10
+Seeded rye: $9.75 ($9.15 is crossed out)
+Potato bread: cannot be read
+Pecan bar: $4.70
+Lemon tart: $17.15

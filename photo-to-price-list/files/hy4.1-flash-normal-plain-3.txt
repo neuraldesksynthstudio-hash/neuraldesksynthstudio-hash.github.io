@@ -1,0 +1,14 @@
+| Item | Price |
+|---|---:|
+| Banana bread | $3.50 |
+| Plain bagel | $3.75 |
+| Hot chocolate | $3.25 |
+| Latte | $4.90 |
+| Apple turnover | 2 for $7.70 |
+| Orange juice | $4.20 |
+| Granola cup | Unreadable — price smudged |
+| Cheese scone | $3.90 |
+| Drip coffee | $2.10 — marked “sold out” |
+| Egg sandwich | $6.40 |
+
+**Notes:** The latte’s previous price of **$6.20** is crossed out. If you need a single-unit price for the apple turnover, **2 for $7.70** works out to **$3.85 each** with a two-for promotion. Please confirm the granola cup price before entering it.

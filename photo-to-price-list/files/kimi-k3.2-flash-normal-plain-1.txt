@@ -1,0 +1,17 @@
+| Item | Price |
+|---|---:|
+| Banana bread | $3.50 |
+| Plain bagel | $3.75 |
+| Hot chocolate | $3.25 |
+| Latte | $4.90 |
+| Apple turnover | 2 for $7.70 |
+| Orange juice | $4.20 |
+| Granola cup | Price unreadable—smudged out |
+| Cheese scone | $3.90 |
+| Drip coffee | $2.10 |
+| Egg sandwich | $6.40 |
+
+Notes for your register:
+- **Latte:** $6.20 is crossed out, so I used **$4.90**.
+- **Apple turnovers:** Two for $7.70 averages **$3.85 each**, but the board doesn’t specify a separate single-item price.
+- **Drip coffee:** The board also says **“sold out”** beside its price.

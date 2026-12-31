@@ -1,0 +1,16 @@
+| Item | Price | Unclear |
+| --- | --- | --- |
+| Walnut bread | $9.10 |  |
+| Walnut bread half | $5.70 |  |
+| Honey brioche | $7.75 |  |
+| Ginger cookie | 3 for $3.15 |  |
+| Spelt loaf | $8.10 |  |
+| Olive focaccia | $8.75 |  |
+| Olive focaccia half | $4.75 |  |
+| Pumpkin muffin |  | sold out |
+| Raisin bun | $3.70 |  |
+| Cheese straw | $1.10 |  |
+| Seeded rye | $9.75 |  |
+| Potato bread | ? | price smudged/illegible (only $ sign visible) |
+| Pecan bar | $4.70 |  |
+| Lemon tart | $17.15 |  |

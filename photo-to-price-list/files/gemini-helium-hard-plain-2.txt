@@ -1,0 +1,22 @@
+Here is the price list from your **Wrenlow Bakery – Weekend board**:
+
+| Item | Price |
+| :--- | :--- |
+| Walnut bread | $9.10 (half $5.70) |
+| Honey brioche | $7.75 *(previous price $7.10 crossed out)* |
+| Ginger cookie | 3 for $3.15 |
+| Spelt loaf | $8.10 |
+| Olive focaccia | $8.75 (half $4.75) |
+| Pumpkin muffin | Sold out *(no price listed)* |
+| Raisin bun | $3.70 |
+| Cheese straw | $1.10 |
+| Seeded rye | $9.75 *(previous price $9.15 crossed out)* |
+| Potato bread | **Unreadable / smudged** |
+| Pecan bar | $4.70 |
+| Lemon tart | $17.15 |
+
+**Notes for your cash register:**
+* **Potato bread:** The price after the `$` sign is smudged/blurred and cannot be read, so you will need to enter that manually.
+* **Pumpkin muffin:** Marked as *sold out* with no price shown.
+* **Updated prices:** For **Honey brioche** and **Seeded rye**, I listed the newer uncrossed prices (`$7.75` and `$9.75`).
+* **Ginger cookie:** Listed only as a bundle (`3 for $3.15`)—no individual price is written on the board.

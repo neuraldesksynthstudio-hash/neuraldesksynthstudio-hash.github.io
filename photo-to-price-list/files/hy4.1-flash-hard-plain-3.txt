@@ -1,0 +1,21 @@
+**Wrenlow Bakery — Weekend Board**  
+*Using the current, uncrossed prices:*
+
+| Item | Price |
+|---|---:|
+| Walnut bread | $9.10 |
+| Walnut bread (half) | $5.70 |
+| Honey brioche | $7.75 |
+| Ginger cookie | 3 for $3.15 |
+| Spelt loaf | $8.10 |
+| Olive focaccia | $8.75 |
+| Olive focaccia (half) | $4.75 |
+| Pumpkin muffin | Sold out |
+| Raisin bun | $3.70 |
+| Cheese straw | $1.10 |
+| Seeded rye | $9.75 |
+| Potato bread | Price obscured — please confirm |
+| Pecan bar | $4.70 |
+| Lemon tart | $17.15 |
+
+The price beside **potato bread** appears to have been erased or smudged, so I wouldn’t enter a price for it without checking.

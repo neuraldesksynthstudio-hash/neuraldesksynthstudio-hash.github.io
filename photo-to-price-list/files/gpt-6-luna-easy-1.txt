@@ -1,0 +1,10 @@
+| Item | Price | Unclear |
+|---|---:|---|
+| Blueberry muffin | $3.25 | |
+| Baguette | $4.00 | |
+| Almond croissant | $5.00 | |
+| Cinnamon roll | $4.75 | |
+| Rye loaf | $8.50 | |
+| Oatmeal cookie | $2.25 | |
+| Butter croissant | $3.50 | |
+| Country sourdough | $8.25 | |

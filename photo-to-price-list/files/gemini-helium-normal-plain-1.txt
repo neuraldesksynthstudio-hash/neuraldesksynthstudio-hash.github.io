@@ -1,0 +1,20 @@
+Here is the transcribed price list from your **Wrenlow Bakery – Breakfast** board:
+
+| Item | Price |
+| :--- | :--- |
+| Banana bread | $3.50 |
+| Plain bagel | $3.75 |
+| Hot chocolate | $3.25 |
+| Latte | $4.90 *(~~$6.20~~ crossed out)* |
+| Apple turnover | 2 for $7.70 |
+| Orange juice | $4.20 |
+| Granola cup | $ *(unreadable/smudged)* |
+| Cheese scone | $3.90 |
+| Drip coffee | $2.10 *(marked "sold out")* |
+| Egg sandwich | $6.40 |
+
+**A few notes before you enter them into your register:**
+* **Latte:** `$6.20` is crossed out, so `$4.90` appears to be the current price.
+* **Apple turnover:** It is listed as a bundle (`2 for $7.70`). If you need a single-item price for the register, that works out to **$3.85 each**.
+* **Granola cup:** The digits after the `$` sign are smudged out, so you'll need to fill that price in yourself.
+* **Drip coffee:** Priced at `$2.10`, though it's currently noted as **sold out**.
