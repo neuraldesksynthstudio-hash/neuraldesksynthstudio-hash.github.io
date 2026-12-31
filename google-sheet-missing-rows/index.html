@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Sheets missing rows in n8n: every run is green, orders are gone | Neural Desk Synth Studio</title><meta name="description" content="Your n8n workflow says success, but Google Sheets is missing rows? Append Row can overwrite rows when orders come at the same time. How to check and fix it.">
+<link rel="canonical" href="https://neuraldesksynthstudio-hash.github.io/google-sheet-missing-rows/">
+<meta property="og:title" content="Google Sheets missing rows in n8n: every run is green, orders are gone"><meta property="og:description" content="Your n8n workflow says success, but Google Sheets is missing rows? Append Row can overwrite rows when orders come at the same time. How to check and fix it."><meta property="og:image" content="https://neuraldesksynthstudio-hash.github.io/google-sheet-missing-rows/same-row.webp"><meta property="og:url" content="https://neuraldesksynthstudio-hash.github.io/google-sheet-missing-rows/"><meta property="og:site_name" content="Neural Desk Synth Studio"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10141b"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/hanken-800.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/style.css?v=38d804a3bd">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Google Sheets missing rows in n8n: every run is green, orders are gone", "description": "Your n8n workflow says success, but Google Sheets is missing rows? Append Row can overwrite rows when orders come at the same time. How to check and fix it.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "url": "https://neuraldesksynthstudio-hash.github.io/google-sheet-missing-rows/", "publisher": {"@type": "Organization", "name": "Neural Desk Synth Studio", "url": "https://neuraldesksynthstudio-hash.github.io"}}</script></head><body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="w top"><a class="name" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="">Neural Desk Synth Studio</a><nav aria-label="Main"><a href="/">Tests</a><a href="/about/">How we test</a></nav></header>
+<main id="main"><article class="read"><h1>Google Sheets missing rows in n8n: every run is green, orders are gone</h1><p class="lead">When orders arrive at the same moment, n8n&#x27;s Append Row can write them all into the same row. In our test, 20 orders at once left 1 or 2 rows, and every run was green. The fix is a waiting list in n8n, and only one workflow that writes to the sheet. We tested with a stand-in for Google Sheets, not with Google.</p><p class="note">Tested December 31, 2026.</p><h2 id="check-it-in-a-minute-count-runs-against-rows">Check it in a minute: count runs against rows</h2>
+<ol>
+<li>In n8n, open the workflow that writes your orders, and click the tab <strong>Executions</strong>.</li>
+<li>Click the funnel, and under <strong>Execution start</strong> choose one busy day.</li>
+<li>Count the runs that say <strong>Succeeded</strong>, and count the rows of that day in your sheet. If each order is one run, the two numbers must be the same.</li>
+</ol>
+<p><strong>Fewer rows than runs?</strong> Look for runs that started in the same second or a few seconds apart. Click one and open its first step: there is the order. Search for it in the sheet. Is it missing, while the order next to it is there? Then you probably have the problem of this page.</p>
+<p><img src="runs.webp" width="1440" height="875" alt="The tab Executions in n8n. A long list of runs, all from the same second, all say Succeeded." loading="lazy"></p>
+<p>These 20 runs are from our test. All of them say Succeeded, and the sheet had 1 row.</p>
+<p><strong>A missing order is still in its run,</strong> as long as n8n keeps that run. Copy it into the sheet by hand first, then repair the workflow.</p>
+<p>Do all orders have a run and a row, but some customers say they ordered? Then the order got lost earlier. <a href="/order-form-check/">This check with 2 orders finds out where</a>.</p>
+<h2 id="why-it-happens">Why it happens</h2>
+<p><img src="same-row.webp" width="1440" height="744" alt="Drawing: order A and order B both read that the sheet has 7 rows. Both write into row 8. Only order B is left, and both runs are green." loading="lazy"></p>
+<p>n8n reads your sheet, counts the rows, and writes the order into the next one. If a second order comes before the first one is written, it counts the same rows and gets the same row number. The later order is written over the earlier one, and both runs are green, because both really wrote something.</p>
+<p>This is how <strong>Append Row</strong> works by default in n8n 3.7.6. We read it in <a href="https://github.com/n8n-io/n8n/tree/n8n@3.7.6/packages/nodes-base/nodes/Google/Sheet">n8n's own code</a>. <strong>Append or Update Row</strong> has the same gap.</p>
+<h2 id="what-to-change-a-waiting-list-and-only-one-writer">What to change: a waiting list, and only one writer</h2>
+<p>Every order first goes into a table inside n8n. A second workflow starts on a timer and writes all waiting orders into the sheet. So two orders never write to the sheet at the same time.</p>
+<p>The price is a short wait: on n8n Cloud an order is in the sheet up to about an hour later, on your own server up to about a minute later. Step 3 says why.</p>
+<h3 id="1-make-the-waiting-list">1. Make the waiting list</h3>
+<p>In n8n's overview, open the tab <strong>Data tables</strong> and click <strong>Create data table</strong>. Name it <code>Waiting orders</code>. With <strong>Add Column</strong>, add one column for each column of your sheet, and one more with the name <code>written</code>. Leave the type on <strong>string</strong>.</p>
+<p><strong>Your sheet stays as it is, but some names must be different in the list.</strong> Use only the letters a to z, digits and <code>_</code>, and start with a letter. With a space in the name, n8n says "Invalid column name". The names <code>id</code>, <code>createdAt</code> and <code>updatedAt</code> are taken: n8n makes these columns itself and says "This column already exists".</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Column in your sheet</th>
+<th>Name in the waiting list</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer name</td>
+<td><code>customer_name</code></td>
+</tr>
+<tr>
+<td>id</td>
+<td><code>order_id</code></td>
+</tr>
+<tr>
+<td>items</td>
+<td><code>items</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-change-the-workflow-that-takes-the-orders">2. Change the workflow that takes the orders</h3>
+<p>Delete its Google Sheets step. In its place, add <strong>Data table</strong>, then <strong>Insert row</strong>.</p>
+<ul>
+<li><strong>Data table:</strong> Waiting orders</li>
+<li><strong>Values to insert:</strong> the same fields of the order as before, each into its column of the list: the customer's name into <code>customer_name</code>, the order's own id into <code>order_id</code>. In <code>written</code>, type the word <code>no</code></li>
+</ul>
+<p>Press <strong>Publish</strong>, then send one test order through your order form. Now one order waits in the list. You need it in the next part. Until the second workflow is ready, new orders wait in the list and are not in your sheet yet.</p>
+<h3 id="3-make-a-second-workflow-with-four-steps">3. Make a second workflow with four steps</h3>
+<p><img src="writer.webp" width="1440" height="251" alt="The second workflow in n8n: Schedule Trigger, Orders not written yet, Google Sheets, Mark these as written." loading="lazy"></p>
+<p><strong>First choose how often it starts.</strong> Each start counts as a run, also when no order waits. n8n Cloud Starter has 2,500 runs a month (<a href="https://n8n.io/pricing/">n8n's prices</a>, December 31, 2026), and each order is a run too.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Where your n8n runs</th>
+<th>Trigger Interval</th>
+<th>Runs in 30 days</th>
+<th>An order is in the sheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n8n Cloud</td>
+<td><strong>Hours</strong>, 1</td>
+<td>720</td>
+<td>up to about an hour later</td>
+</tr>
+<tr>
+<td>Your own server</td>
+<td><strong>Minutes</strong>, 1</td>
+<td>43,200</td>
+<td>up to about a minute later</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>On n8n Cloud, don't take every minute:</strong> it needs far more runs than the Starter plan has.</p>
+<ol>
+<li><strong>Schedule Trigger.</strong> On n8n Cloud: Trigger Interval <strong>Hours</strong>, Hours Between Triggers <strong>1</strong>. On your own server: Trigger Interval <strong>Minutes</strong>, Minutes Between Triggers <strong>1</strong>.</li>
+<li><strong>Data table, Get row(s).</strong> Click the name of the step at the top and change it to <code>Orders not written yet</code>. Data table: Waiting orders. Add a condition: Column <code>written</code>, Condition <strong>Equals</strong>, Value <code>no</code>. Switch on <strong>Return All</strong>. Then press <strong>Execute step</strong>: your test order appears on the right.</li>
+<li><strong>Google Sheets, Append Row.</strong> Choose your sheet. Mapping Column Mode: <strong>Map Each Column Manually</strong>. On the left, under <strong>INPUT</strong>, you see the fields of your test order. Drag each one into the column of your sheet where it belongs: <code>customer_name</code> into <code>Customer name</code>, <code>order_id</code> into <code>id</code>. Leave out <code>written</code>, <code>createdAt</code>, <code>updatedAt</code> and the <code>id</code> on the left: that <code>id</code> is n8n's own number for the row, not your order's. Is there nothing on the left? Then no order waits, or <strong>Execute step</strong> in step 2 is missing.</li>
+<li><strong>Data table, Update row(s).</strong> Data table: Waiting orders. Add a condition: Column <code>id</code> (here n8n's own number is right), Condition <strong>Equals</strong>. At Value, switch from Fixed to <strong>Expression</strong> and paste this line:</li>
+</ol>
+<div class="copy"><pre><code>{{ $('Orders not written yet').item.json.id }}
+</code></pre><button type="button" hidden>Copy</button></div>
+<p>Under <strong>Values to update</strong>, put <code>yes</code> into <code>written</code>, and remove the other columns with the bin next to them.</p>
+<p><img src="drag.webp" width="1440" height="865" alt="The step Google Sheets in n8n. On the left the fields of the test order, on the right the columns of the sheet. The field customer_name is just being dragged into the column Customer name." loading="lazy"></p>
+<p>The picture shows step 3: <code>order_id</code> is already in <code>id</code>, and <code>customer_name</code> is just being dropped into <code>Customer name</code>.</p>
+<p><img src="mark.webp" width="830" height="1168" alt="The last step in n8n. Operation Update, table Waiting orders, column id, condition Equals, and the pasted line as the value." loading="lazy"></p>
+<h3 id="4-try-it-then-publish-the-second-workflow">4. Try it, then publish the second workflow</h3>
+<p>Press <strong>Execute</strong> at the bottom of the second workflow. Your test order must now be in the sheet (delete that row afterwards). Then press <strong>Publish</strong>. From now on, no other workflow may add rows to this sheet.</p>
+<p><strong>Don't take a shortcut in the last step.</strong> The line with <code>id</code> marks only the orders that were just written. If you mark every "no" as "yes" instead, an order that arrives in between is marked too, and never gets into the sheet.</p>
+<h2 id="test-it-yourself-with-5-orders-at-once">Test it yourself with 5 orders at once</h2>
+<p>Use a copy of your sheet, so that nobody bakes the test orders. If your workflow also sends emails, switch those steps off for the test.</p>
+<p><strong>Without any tool:</strong> ask a few people to open your order form, count to three, and press Send together.</p>
+<p><strong>With one line:</strong> this sends 5 orders at the same moment. It is for a workflow that starts with a Webhook step set to POST. Put in your own Production URL and your own field names, and paste it into the Terminal (on Windows: Command Prompt).</p>
+<div class="copy"><pre><code>curl -Z &quot;https://YOUR-N8N/webhook/orders?n=[1-5]&quot; -d &quot;order=Test&amp;customer=Test&quot;
+</code></pre><button type="button" hidden>Copy</button></div>
+<p><strong>Then start the second workflow by hand,</strong> so that you don't wait for its timer: open it and press <strong>Execute</strong> at the bottom. Count the rows: 5 orders must give 5 rows.</p>
+<p>We ran this line once on each of our two ways (on Linux only): the old one left <strong>2 of 5</strong> rows, the waiting list <strong>5 of 5</strong>.</p>
+<p>One good test does not prove that the old way is safe. Orders only get lost when they come close enough together.</p>
+<h2 id="what-about-minimise-api-calls">What about "Minimise API Calls"?</h2>
+<p>You find it in the Google Sheets step, under <strong>Options</strong>, <strong>Add option</strong>. n8n's manual calls it "Use Append". It <strong>may help, but that is not proven</strong>. With it, n8n asks Google to find the end of the table, instead of counting itself.</p>
+<p>If Google does this for one order at a time, no order gets lost. Google's <a href="https://developers.google.com/workspace/sheets/api/reference/rest/v4/spreadsheets.values/append">page about it</a> says nothing about two writers at the same moment. In 2016, a <a href="https://mail-archive.com/google-spreadsheets-api@googlegroups.com/msg02682.html">mail from Google's side</a> said about a sister function that two requests can overwrite each other. So don't rely on it.</p>
+<h2 id="what-we-counted">What we counted</h2>
+<p>20 orders, each its own run, 3 tries for each line and each speed. We let the stand-in answer after 0.3 seconds, and again after 1 second. Every run was green.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Rows in the sheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All at once, Append Row as it is</td>
+<td><strong>1 or 2</strong> of 20</td>
+</tr>
+<tr>
+<td>All at once into the waiting list, one writer</td>
+<td><strong>20</strong> of 20</td>
+</tr>
+<tr>
+<td>One after another, Append Row as it is</td>
+<td><strong>20</strong> of 20</td>
+</tr>
+<tr>
+<td>All at once, "Minimise API Calls", if the sheet takes one order at a time</td>
+<td><strong>20</strong> of 20</td>
+</tr>
+<tr>
+<td>All at once, "Minimise API Calls", if it works as described in 2016</td>
+<td><strong>1 to 3</strong> of 20</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last two lines show why we can't promise anything about this option: we built both rules ourselves, and only Google knows which one is true.</p>
+<p>We also sent 10 orders and then 10 more while the writer was at work. All 20 were in the sheet, in 3 of 3 tries.</p>
+<h2 id="what-we-did-not-test">What we did not test</h2>
+<ul>
+<li><strong>The real Google Sheets.</strong> The n8n was real (3.7.6, on our own computer, not n8n Cloud). The sheet was a small program of ours that answers like Google Sheets. So we can say what n8n asks for, but not how many rows you lose.</li>
+<li><strong>A normal day.</strong> 20 orders in the same moment is harder than a normal day. Two orders within a second or two can be enough: in our test, one order needed 0.65 or 2.05 seconds from reading the sheet until its row was written. With the real Google we don't know this time.</li>
+<li><strong>A writer that breaks off.</strong> If the second workflow stops after writing and before marking, the same orders come into the sheet a second time. That is our reasoning, we did not run it. The same goes for a writer that is still at work when the next one starts: then two of them can meet. So don't press <strong>Execute</strong> just when the timer is due, and if you have very many orders on your own server, choose more minutes between two starts.</li>
+</ul>
+<p>Other people describe the same thing in n8n's forum, for example <a href="https://community.n8n.io/t/google-sheets-append-row-drops-rows-under-high-webhook-concurrency/254786">about 100 runs and far fewer rows</a> (January 2026) and <a href="https://community.n8n.io/t/10-writes-to-google-sheets-at-once-all-reported-success-only-1-row-survived/343465">10 writes, 1 row</a> (December 2026). Those are their numbers, not ours.</p><h2>Tools on this page</h2><ul><li><a href="/tools/n8n/">n8n</a></li></ul><p class="note"><a href="/about/">How we test</a></p></article></main>
+<footer><div class="w"><nav aria-label="Channels"><a href="https://www.youtube.com/@NeuralDeskSynthStudio">YouTube</a><a href="https://www.tiktok.com/@neural.desk.synth">TikTok</a><a href="https://x.com/NeuralDeskmt">X</a></nav><nav aria-label="About"><a href="/about/">How we test</a><a href="/privacy/">Privacy and partner links</a></nav></div></footer>
+<script>
+document.querySelectorAll('.copy button').forEach(b=>{b.hidden=false;b.onclick=()=>navigator.clipboard.writeText(b.previousElementSibling.innerText).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',2000)})});
+document.querySelectorAll('.video[data-id]').forEach(a=>a.onclick=v=>{v.preventDefault();const d=document.createElement('div'),f=document.createElement('iframe');d.className='video';f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1';f.title='Video';f.allow='autoplay; encrypted-media; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;d.append(f);a.replaceWith(d);f.focus()});
+</script></body></html>
