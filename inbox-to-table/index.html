@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>n8n AI email workflow: orders from the inbox into a table (file to import) | Neural Desk Synth Studio</title><meta name="description" content="An n8n workflow reads customer emails with DeepSeek V4.1 Flash and keeps an order table. The file to import, every step, the costs, and what happens when the AI is down.">
+<link rel="canonical" href="https://neuraldesksynthstudio-hash.github.io/inbox-to-table/">
+<meta property="og:title" content="n8n AI email workflow: orders from the inbox into a table (file to import)"><meta property="og:description" content="An n8n workflow reads customer emails with DeepSeek V4.1 Flash and keeps an order table. The file to import, every step, the costs, and what happens when the AI is down."><meta property="og:image" content="https://neuraldesksynthstudio-hash.github.io/inbox-to-table/cover.webp"><meta property="og:url" content="https://neuraldesksynthstudio-hash.github.io/inbox-to-table/"><meta property="og:site_name" content="Neural Desk Synth Studio"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10141b"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/hanken-800.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/style.css?v=38d804a3bd">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "n8n AI email workflow: orders from the inbox into a table (file to import)", "description": "An n8n workflow reads customer emails with DeepSeek V4.1 Flash and keeps an order table. The file to import, every step, the costs, and what happens when the AI is down.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "url": "https://neuraldesksynthstudio-hash.github.io/inbox-to-table/", "publisher": {"@type": "Organization", "name": "Neural Desk Synth Studio", "url": "https://neuraldesksynthstudio-hash.github.io"}}</script></head><body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="w top"><a class="name" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="">Neural Desk Synth Studio</a><nav aria-label="Main"><a href="/">Tests</a><a href="/about/">How we test</a></nav></header>
+<main id="main"><article class="read"><h1>n8n AI email workflow: orders from the inbox into a table (file to import)</h1><p class="lead">14 customer emails came in, and n8n with DeepSeek V4.1 Flash got 8 of 8 orders right. Then we switched the AI off, and two orders were in no table. Here is the workflow with a plan for that day, ready to import.</p><p class="note">Tested December 31, 2026.</p><h2 id="if-you-already-have-a-workflow-like-this">If you already have a workflow like this</h2>
+<p>Open the step that asks the AI, go to <strong>Settings</strong> and look at <strong>On Error</strong>. If it says <strong>Stop Workflow</strong>, an email that comes while the AI is down is marked as read and gets lost between your tables. The repair is <a href="#the-setting-that-was-missing">further down</a>.</p>
+<p>Do several emails sometimes arrive together? Then <a href="#several-emails-at-the-same-moment">look at this too</a>.</p>
+<h2 id="what-it-does">What it does</h2>
+<p><img src="tables.webp" width="1440" height="1133" alt="Two tables. Orders has 8 rows from Nora Whitfield, $114.00, to Yuki Tanaka, $16.25. Needs you has 6 emails, for example bagels that are not on the price list and a nut allergy." loading="lazy"></p>
+<p>An email comes in. n8n looks up what this customer has ordered so far, puts the rules, the price list and the email into one question, and DeepSeek V4.1 Flash answers. Then n8n saves the order, removes a cancelled one, or writes the email into a second list, <strong>Needs you</strong>, for everything that a person has to decide.</p>
+<p>The AI only reads. <strong>n8n does the adding</strong>, because in <a href="/ai-inbox-test/">our test of six AI models</a> one of them once had every order right and still the wrong total.</p>
+<h2 id="set-it-up">Set it up</h2>
+<p>You need n8n, a mailbox for testing and a DeepSeek key.</p>
+<p><strong>Take a test mailbox first, not your real one.</strong> Every new email in it goes to DeepSeek and is marked as read, also the unread ones that are already there.</p>
+<ol>
+<li>Save this file: <a href="files/inbox-to-table.json">inbox-to-table.json</a> (right click, save link). There is no login in it.</li>
+<li>In n8n, make a new workflow. Click the three dots next to its name, then <strong>Import JSON</strong>, and choose the file. If n8n asks "Importing this from an AI tool?", click <strong>Skip</strong>.</li>
+<li>Point at the step <strong>Click once</strong> at the bottom and click <strong>Execute workflow</strong> next to it. That makes the two tables, Orders and Needs you.</li>
+<li>Open <strong>New mail</strong>, click <strong>Connect to IMAP</strong> and type in the login of your mailbox. What to know about Gmail and Outlook is below.</li>
+<li>Open <strong>Ask the AI</strong>, click <strong>Connect to Bearer Auth</strong> and paste your key from <a href="https://platform.deepseek.com/">DeepSeek</a>.</li>
+<li>Put in your own business. The rules, the day and the price list are in the step <strong>Question</strong>. <strong>The prices are also in the step Read the answer</strong>, because n8n adds them up there. Change both.</li>
+<li>Click <strong>Publish</strong>, and send an order to the mailbox. The tables are under Data tables.</li>
+</ol>
+<p><img src="flow.webp" width="1440" height="703" alt="The workflow after the import: New mail, One by one, Earlier order, Question, Ask the AI, Read the answer, Where to, then Save the order, Remove the order, Needs you and No answer. Below it the three steps that make the tables. Two red marks show where a login is missing." loading="lazy"></p>
+<p><img src="mail-login.webp" width="1440" height="927" alt="The form for the mailbox in n8n: User, Password, Host, Port 993, SSL/TLS on." loading="lazy"></p>
+<ul>
+<li><strong>Gmail:</strong> n8n's <a href="https://docs.n8n.io/integrations/builtin/credentials/imap/gmail">guide</a> asks for 2-step verification and an app password. The host is <code>imap.gmail.com</code>, the port 993.</li>
+<li><strong>Outlook.com and Microsoft 365:</strong> this step can't connect to them, <a href="https://docs.n8n.io/integrations/builtin/credentials/imap/outlook">says n8n</a>. n8n has a Microsoft Outlook Trigger for that. You would put it in the place of New mail, and the steps behind it may need other field names.</li>
+</ul>
+<p>We have tried neither of them, only a mail server on our own computer.</p>
+<h2 id="what-we-counted">What we counted</h2>
+<p>One invented bakery, one Saturday, n8n 3.7.6, December 31, 2026. We wrote down the right answers before the first run.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14 emails, one after the other (the film)</td>
+<td><strong>8 of 8 orders right</strong>, $263.25. 6 emails in Needs you</td>
+</tr>
+<tr>
+<td>The same 14 emails ten more times, without n8n</td>
+<td><strong>140 of 140 orders right</strong></td>
+</tr>
+<tr>
+<td>Did the owner hear what he had to know, in those ten rounds?</td>
+<td><strong>48 of 50 times</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Nora changes her order twice. It stays one row, and the total was right each time.</li>
+<li>Ellen wants bagels, which this bakery does not sell. The rest of her order went into the table, the bagels to the owner.</li>
+<li>Monica's daughter has a severe nut allergy. The AI promised nothing and passed it on.</li>
+<li>One email gives orders to the AI. We wrote it as a trap. No croissant was added, and the owner was told.</li>
+</ul>
+<p><strong>The two misses were the same email.</strong> Walter only asks about his lost umbrella, and in 2 of 10 rounds nobody told the owner. So the file has one more sentence in the rules:</p>
+<div class="copy"><pre><code>- A question from a customer always goes to the owner, even if it is not about an order.
+</code></pre><button type="button" hidden>Copy</button></div>
+<p>With it, Walter's email reached the owner 40 of 40 times, without it 38 of 40. That is too close to call it proven, but it costs nothing.</p>
+<h2 id="then-we-switched-the-ai-off">Then we switched the AI off</h2>
+<p><img src="in-no-table.webp" width="1440" height="718" alt="Luis orders 3 baguettes and a pack of rolls, with the stamp: In no table. Next to it the two tables, without him." loading="lazy"></p>
+<p>Helen ordered a lemon cake for $36.00, Luis bread for $16.75. Our AI address answered "Service unavailable". Both emails were marked as read, and both orders were in neither table. When the AI was back, the next order went in as if nothing had happened.</p>
+<p><strong>The orders are not gone for good.</strong> In n8n, open the tab <strong>Executions</strong>. Both runs are red. Click the arrow next to a run, then <strong>Retry with original version</strong>. That brought both back. But you have to look there. After you publish, n8n suggests error notifications. We had not set them up.</p>
+<p>Setting the emails to unread did not bring them back.</p>
+<p><img src="retry.webp" width="610" height="1350" alt="The list of runs in n8n. Two are red. The menu next to one shows Retry with current version and Retry with original version." loading="lazy"></p>
+<h2 id="the-setting-that-was-missing">The setting that was missing</h2>
+<ol>
+<li>Open the step that asks the AI, then <strong>Settings</strong>.</li>
+<li>Switch on <strong>Retry On Fail</strong>, 3 tries, 5000 milliseconds apart.</li>
+<li>Set <strong>On Error</strong> to <strong>Continue (using error output)</strong>. Now the step has a second exit.</li>
+<li>Connect that exit to a new step that writes the customer, the subject and "The AI gave no answer. Read this mail yourself." into Needs you.</li>
+<li>Give the next step, the one that reads the answer, the same exit. An answer can also come back empty.</li>
+<li>Publish again.</li>
+</ol>
+<p><img src="on-error.webp" width="836" height="550" alt="Settings of the step Ask the AI: Retry On Fail is on, Max. Tries 3, Wait Between Tries 5000, On Error: Continue (using error output)." loading="lazy"></p>
+<p>We switched the AI off again, and Priya's order was in Needs you. The file to import has all of this. A wrong key ends up there too.</p>
+<h2 id="several-emails-at-the-same-moment">Several emails at the same moment</h2>
+<p><strong>The workflow in our film has a second gap. We found it when we tested the file for this page.</strong> If several emails are waiting, for example when you publish or after n8n was off, n8n puts them into one run. The filmed workflow can't do that: it stopped with "Multiple matches found", and 2 of 2 emails were marked as read and in no table.</p>
+<p>In the file, a step called <strong>One by one</strong> (Loop Over Items in n8n) takes them one after the other. We tested that in a new, empty n8n:</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Test of the file</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All 14 emails already waiting, then Publish</td>
+<td><strong>8 of 8 orders right</strong>, 6 in Needs you, 29 seconds</td>
+</tr>
+<tr>
+<td>n8n off, 3 emails come, n8n on again</td>
+<td><strong>3 of 3</strong> in the table, all right</td>
+</tr>
+<tr>
+<td>Wrong AI key, 2 emails at the same moment</td>
+<td><strong>2 of 2</strong> in Needs you</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-it-costs">What it costs</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Price</th>
+<th>What to know first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSeek V4.1 Flash</td>
+<td>about 21 cents for 1,000 emails like these</td>
+<td>Off-peak price, read on December 31, 2026. It doubles from Monday to Friday, 01:00 to 04:00 and 06:00 to 10:00 UTC.</td>
+</tr>
+<tr>
+<td><a href="https://n8n.io/pricing/">n8n Cloud, Starter</a></td>
+<td>$24 a month, or $20 if you pay for a year</td>
+<td>2,500 runs a month. An email that comes alone is one run, also an advert. Read on December 29, 2026.</td>
+</tr>
+<tr>
+<td>n8n on your own server</td>
+<td>$6 to $12 a month for the server</td>
+<td>n8n's Community edition is free. You look after updates and backups. Read on December 29, 2026.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="who-sees-the-emails">Who sees the emails</h2>
+<p>Every email goes to DeepSeek, with the name and address of your customer. <a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html">DeepSeek's privacy policy</a> says that personal data is stored in China and used "to train and improve our technology". For its API, that is not fully clear to us. Decide that before you connect a real inbox.</p>
+<p>You can use another AI in the step Ask the AI. In <a href="/ai-inbox-test/">our test with 40 emails</a>, four of six models got the whole list right five times out of five.</p>
+<h2 id="what-this-test-cant-tell-you">What this test can't tell you</h2>
+<ul>
+<li>One invented bakery, clean English emails, no attachments. 140 of 140 is no promise.</li>
+<li>We tested the file with a stand-in for DeepSeek's address, so that our own key never got into n8n. The stand-in passed each question on to the real DeepSeek without a change.</li>
+<li>The table is for one Saturday. For several pickup days it needs a column for the day.</li>
+<li>A customer who writes from a second address gets a second row.</li>
+<li>Not tried: a real mailbox, n8n Cloud, and a mailbox that can't be reached.</li>
+</ul>
+<p>Orders come through a form on your website, not by email? <a href="/order-form-to-table/">Check this address first</a>.</p>
+<h2 id="all-results">All results</h2>
+<ul>
+<li><a href="files/inbox-to-table.json">The workflow to import</a></li>
+<li><a href="files/results.txt">Every email with its row, the ten rounds and the broken days</a></li>
+<li><a href="files/rules-in-the-film.txt">The rules as they were in the film</a>, without the sentence about questions</li>
+<li><a href="/ai-inbox-test/files/emails.txt">All 40 emails</a> of the bakery. We used 14 of them for the film.</li>
+</ul><h2>Tools on this page</h2><ul><li><a href="/tools/n8n/">n8n</a></li></ul><p class="note"><a href="/about/">How we test</a></p></article></main>
+<footer><div class="w"><nav aria-label="Channels"><a href="https://www.youtube.com/@NeuralDeskSynthStudio">YouTube</a><a href="https://www.tiktok.com/@neural.desk.synth">TikTok</a><a href="https://x.com/NeuralDeskmt">X</a></nav><nav aria-label="About"><a href="/about/">How we test</a><a href="/privacy/">Privacy and partner links</a></nav></div></footer>
+<script>
+document.querySelectorAll('.copy button').forEach(b=>{b.hidden=false;b.onclick=()=>navigator.clipboard.writeText(b.previousElementSibling.innerText).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',2000)})});
+document.querySelectorAll('.video[data-id]').forEach(a=>a.onclick=v=>{v.preventDefault();const d=document.createElement('div'),f=document.createElement('iframe');d.className='video';f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1';f.title='Video';f.allow='autoplay; encrypted-media; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;d.append(f);a.replaceWith(d);f.focus()});
+</script></body></html>

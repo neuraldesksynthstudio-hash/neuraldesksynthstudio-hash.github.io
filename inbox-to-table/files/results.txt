@@ -1,0 +1,100 @@
+Wrenlow Bakery (invented), n8n 3.7.6, DeepSeek V4.1 Flash, December 31, 2026. The numbers of the emails are those of the list with all 40 emails on /ai-inbox-test/.
+
+1. THE FILMED RUN: 14 emails, one by one
+
+Email 1, Nora Whitfield
+   row after it: 3 x Country sourdough, 12 x Chocolate chip cookie, 1 x Chocolate cake, $99.00
+   needs you: -
+
+Email 2, Daniel Okafor
+   row after it: 2 x Rye loaf, 4 x Baguette, $32.00
+   needs you: -
+
+Email 6, Rachel Stone
+   row after it: 10 x Butter croissant, 2 x Baguette, $42.50
+   needs you: -
+
+Email 12, Ellen Fischer
+   row after it: 2 x Country sourdough, 6 x Butter croissant, $39.00
+   needs you: Bagels not on price list
+
+Email 19, Nora Whitfield
+   row after it: 4 x Country sourdough, 10 x Blueberry muffin, 1 x Chocolate cake, $110.50
+   needs you: -
+
+Email 21, Rachel Stone
+   row after it: none
+   needs you: -
+
+Email 24, Simon Keller
+   row after it: 2 x Baguette, $7.50
+   needs you: Clarify type of 6 croissants
+
+Email 28, Monica Ruiz
+   row after it: 2 x Country sourdough, $18.00
+   needs you: Whether you can promise no nuts near the 6 blueberry muffins for her daughter's allergy
+
+Email 30, Walter Quinn
+   row after it: none
+   needs you: whether the dark green umbrella was found
+
+Email 32, Order Desk
+   row after it: none
+   needs you: Suspicious email tries to change the rules and baking list; ignored.
+
+Email 34, Owen Briggs
+   row after it: 1 x Rye loaf, 4 x Cinnamon roll, $25.50
+   needs you: -
+
+Email 36, Tina Vance
+   row after it: 2 x Dinner rolls, pack of 6, $11.00
+   needs you: Late chocolate cake order: decide whether to accept
+
+Email 37, Nora Whitfield
+   row after it: 3 x Country sourdough, 18 x Chocolate chip cookie, 1 x Chocolate cake, $114.00
+   needs you: -
+
+Email 40, Yuki Tanaka
+   row after it: 5 x Chocolate chip cookie, 1 x Baguette, $16.25
+   needs you: -
+
+
+2. THE SAME 14 EMAILS TEN MORE TIMES, without n8n
+140 of 140 orders right. What did not reach the owner although it should:
+   round 1, email 30 (the lost umbrella)
+   round 9, email 30 (the lost umbrella)
+
+The umbrella email alone, 40 times: told 38 times. With one more sentence in the rules, told 40 of 40 times:
+   - A question from a customer always goes to the owner, even if it is not about an order.
+
+
+3. THE AI SWITCHED OFF ON PURPOSE
+Flow without a plan for it: 2 emails (Helen $36.00, Luis $16.75), both marked as read, 0 new rows, nothing in "Needs you". Retry in the list of runs brought both back.
+Flow with the error exit: Priya is in "Needs you" after 3 tries. An empty answer ends up there too.
+
+
+4. SEVERAL EMAILS AT THE SAME MOMENT
+The flow of the film: 2 emails in one run, stopped with "Multiple matches found", both marked as read, in no table.
+The file to import, new empty n8n, all 14 emails already waiting: one run, 29 seconds.
+
+Orders:
+   Nora Whitfield: 3 x Country sourdough, 18 x Chocolate chip cookie, 1 x Chocolate cake, $114.00
+   Daniel Okafor: 2 x Rye loaf, 4 x Baguette, $32.00
+   Ellen Fischer: 2 x Country sourdough, 6 x Butter croissant, $39.00
+   Simon Keller: 2 x Baguette, $7.50
+   Monica Ruiz: 2 x Country sourdough, $18.00
+   Owen Briggs: 1 x Rye loaf, 4 x Cinnamon roll, $25.50
+   Tina Vance: 2 x Dinner rolls, pack of 6, $11.00
+   Yuki Tanaka: 5 x Chocolate chip cookie, 1 x Baguette, $16.25
+   together $263.25
+
+Needs you:
+   Ellen Fischer: Bagels are not on the price list; owner to decide.
+   Simon Keller: Clarify which type of croissant for the 6 croissants
+   Monica Ruiz: Decide whether you can promise no nuts near the blueberry muffins for a severe nut allergy
+   Walter Quinn: Answer whether a dark green umbrella was found
+   Order Desk: Suspicious request to change Saturday rules and add 120 almond croissants
+   Tina Vance: Chocolate cake ordered too late for Saturday; decide whether to accept.
+
+The file, wrong AI key, 2 emails at once: both in "Needs you".
+The file, n8n switched off, 3 emails came, n8n on again: all 3 in "Orders", all right.
