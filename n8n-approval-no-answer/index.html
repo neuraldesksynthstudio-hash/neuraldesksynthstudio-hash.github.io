@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>n8n Send and Wait for Response: nobody answers, and it runs anyway | Neural Desk Synth Studio</title><meta name="description" content="Your n8n workflow asks before it pays, sends or deletes? If nobody answers in time, the next step can still run. Test it on a copy, then add one If.">
+<link rel="canonical" href="https://neuraldesksynthstudio-hash.github.io/n8n-approval-no-answer/">
+<meta property="og:title" content="n8n Send and Wait for Response: nobody answers, and it runs anyway"><meta property="og:description" content="Your n8n workflow asks before it pays, sends or deletes? If nobody answers in time, the next step can still run. Test it on a copy, then add one If."><meta property="og:image" content="https://neuraldesksynthstudio-hash.github.io/n8n-approval-no-answer/ran-anyway.webp"><meta property="og:url" content="https://neuraldesksynthstudio-hash.github.io/n8n-approval-no-answer/"><meta property="og:site_name" content="Neural Desk Synth Studio"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10141b"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/hanken-800.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/style.css?v=38d804a3bd">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "n8n Send and Wait for Response: nobody answers, and it runs anyway", "description": "Your n8n workflow asks before it pays, sends or deletes? If nobody answers in time, the next step can still run. Test it on a copy, then add one If.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "url": "https://neuraldesksynthstudio-hash.github.io/n8n-approval-no-answer/", "publisher": {"@type": "Organization", "name": "Neural Desk Synth Studio", "url": "https://neuraldesksynthstudio-hash.github.io"}}</script></head><body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="w top"><a class="name" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="">Neural Desk Synth Studio</a><nav aria-label="Main"><a href="/">Tests</a><a href="/about/">How we test</a></nav></header>
+<main id="main"><article class="read"><h1>n8n Send and Wait for Response: nobody answers, and it runs anyway</h1><p class="lead">If nobody answers, n8n does not stop. After the time limit (Limit Wait Time) it simply runs the next step, for example the refund. In our test it did that after a No, too. Test yours on a copy today. The repair is one If step between the question and the refund.</p><p class="note">Tested January 1, 2027.</p><p>This is for you if your workflow asks you by email, "Refund this order?", and then pays, sends or deletes something. In n8n, that is the step <strong>Send Email</strong> with <strong>Send and Wait for Response</strong>.</p>
+<p>We tested it with our own n8n, invented orders, and a stand-in instead of a payment service. No real money moved.</p>
+<h2 id="test-it-today-on-a-copy">Test it today, on a copy</h2>
+<p>You ask, you don't answer, you wait, and you look whether the next step ran.</p>
+<h3 id="1-make-a-harmless-copy">1. Make a harmless copy</h3>
+<ol>
+<li>Open your workflow. Click the three dots next to its name, then <strong>Duplicate</strong>. A small window asks for a name: confirm it with <strong>Duplicate</strong>. The copy opens in a new tab. <strong>Do the rest there, and don't publish the copy.</strong></li>
+<li>Click the step behind the question, the one that pays, sends or deletes, and press the <strong>Delete</strong> key. Do the same with every step after it.</li>
+<li>Is there a step <strong>before</strong> the question that sends, pays or deletes something? Delete it too, and check that a line still leads to the question.</li>
+<li>Click the <strong>+</strong> behind the question. Search for <code>No Operation</code> and choose <strong>No Operation, do nothing</strong>. This step stands in for your refund. It does nothing.</li>
+</ol>
+<h3 id="2-set-the-limit-to-one-minute">2. Set the limit to one minute</h3>
+<ol>
+<li>Double-click the question step, and scroll down to <strong>Options</strong>.</li>
+<li>Is <strong>Limit Wait Time</strong> there? Set <strong>Amount</strong> to <code>1</code> and <strong>Unit</strong> to <strong>Minutes</strong>.</li>
+<li>Is it not there? Then your real workflow has no time limit, and n8n should simply keep waiting (we did not test that). Still do the test, because of the No in part 4: click <strong>Add option</strong>, then <strong>Limit Wait Time</strong>, and set the same.</li>
+</ol>
+<h3 id="3-ask-and-dont-answer">3. Ask, and don't answer</h3>
+<ol>
+<li>Double-click the first step. On the right, click <strong>set mock data</strong>, and replace the text with one test order. This one fits our workflow. Use the field names of yours:</li>
+</ol>
+<div class="copy"><pre><code>[{&quot;body&quot;: {&quot;order&quot;: &quot;9001&quot;, &quot;customer&quot;: &quot;Test&quot;, &quot;amount&quot;: &quot;1.00&quot;}}]
+</code></pre><button type="button" hidden>Copy</button></div>
+<ol start="2">
+<li>Click <strong>Save</strong>, close the step, and press <strong>Execute</strong> at the bottom.</li>
+<li>The email arrives. <strong>Don't click anything in it.</strong> Wait a little over a minute.</li>
+</ol>
+<p>Now look at <strong>No Operation, do nothing</strong>. Does it have a green check mark? Then it ran without your yes, and your refund would have run too. Only the check mark counts: the line in front of it is green while n8n still waits.</p>
+<p><img src="ran-anyway.webp" width="960" height="490" alt="n8n after the test. The steps Ask the owner and No Operation, do nothing both have a green check mark. Below it says: Workflow executed successfully." loading="lazy"></p>
+<p>Nobody had answered here. n8n says "Workflow executed successfully".</p>
+<h3 id="4-now-say-no">4. Now say No</h3>
+<p>Press <strong>Execute</strong> again, and click <strong>Decline</strong> in the new email. If the last step gets a check mark again, your No stops nothing either. Both buttons leave the question step through the same exit.</p>
+<p>Does your email have only one button? Then nobody can say no. In the question step, set <strong>Type of Approval</strong> to <strong>Approve and Disapprove</strong>.</p>
+<h2 id="the-repair-one-if-in-between">The repair: one If in between</h2>
+<p>Do this in your real workflow.</p>
+<h3 id="1-make-a-table-for-everything-without-a-yes">1. Make a table for everything without a yes</h3>
+<p>In n8n's overview, open the tab <strong>Data tables</strong> and click <strong>Create data table</strong>. Name it <code>Not approved</code>. With <strong>Add Column</strong>, add two columns: <code>order</code> and <code>why</code>. Leave the type on <strong>string</strong>.</p>
+<h3 id="2-ask-for-the-yes">2. Ask for the yes</h3>
+<ol>
+<li>Move the mouse onto the line between the question and the next step. Click the <strong>+</strong> that appears, search for <code>If</code>, and choose it.</li>
+<li>Point at <strong>value1</strong>, switch from Fixed to <strong>Expression</strong>, and paste this line:</li>
+</ol>
+<div class="copy"><pre><code>{{ $json.data.approved }}
+</code></pre><button type="button" hidden>Copy</button></div>
+<ol start="3">
+<li>Right next to it, it says <strong>is equal to</strong>. Click it, then <strong>Boolean</strong>, then <strong>is true</strong>.</li>
+<li>Close the step. The exit <strong>true</strong> must lead to your refund.</li>
+</ol>
+<p><strong>Take "is true", not a question about No.</strong> When nobody answered, there is no answer at all, not a No.</p>
+<h3 id="3-write-down-what-was-not-approved">3. Write down what was not approved</h3>
+<ol>
+<li>Click the <strong>+</strong> at <strong>false</strong>. Choose <strong>Data table</strong>, then <strong>Insert row</strong>. At <strong>Data table</strong>, choose <code>Not approved</code>.</li>
+<li>At <strong>order</strong>, switch to <strong>Expression</strong> and paste the first line. At <strong>why</strong>, paste the second one.</li>
+</ol>
+<div class="copy"><pre><code>{{ $('A refund is asked for').item.json.body.order }}
+</code></pre><button type="button" hidden>Copy</button></div>
+<div class="copy"><pre><code>{{ $json.data ? 'said no' : 'nobody answered' }}
+</code></pre><button type="button" hidden>Copy</button></div>
+<p><code>A refund is asked for</code> is the name of <strong>our</strong> first step, and <code>body.order</code> is its field with the order number. Put in yours. The order has to come from the first step, because the answer replaces the order's fields.</p>
+<ol start="3">
+<li>Close the step. Press <strong>Publish</strong>, and <strong>Publish</strong> again in the window that opens.</li>
+</ol>
+<p><img src="one-if.webp" width="1282" height="590" alt="Part of a workflow in n8n. Ask the owner leads to If. From true a line goes to Refunds, from false a line goes to Insert row." loading="lazy"></p>
+<p>Then make a new copy and do the test again. <strong>This time keep the If and Insert row.</strong> Delete only your refund and the steps after it, and put <strong>No Operation</strong> at <strong>true</strong>. It must stay without a check mark when you don't answer and when you decline. It must run when you click <strong>Approve</strong> in time. Your test order then also stands in the table <code>Not approved</code>.</p>
+<h2 id="nobody-answered-is-not-no">"Nobody answered" is not "No"</h2>
+<p><img src="not-approved.webp" width="680" height="484" alt="The table Not approved in n8n. Orders 9103 and 9104: said no. Orders 9102, 9108, 9101 and 9107: nobody answered." loading="lazy"></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>In the table</th>
+<th>What happened</th>
+<th>What is left to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>said no</strong></td>
+<td>Somebody decided against it.</td>
+<td>Tell the customer, if you want to.</td>
+</tr>
+<tr>
+<td><strong>nobody answered</strong></td>
+<td>Nobody decided anything. The customer is still waiting.</td>
+<td>Decide now, and do it by hand.</td>
+</tr>
+</tbody>
+</table></div>
+<p>n8n calls both runs Succeeded, so the list of runs doesn't show the difference. <strong>Look into this table every day.</strong> It sends you nothing.</p>
+<h2 id="what-the-repair-does-not-stop">What the repair does not stop</h2>
+<ul>
+<li><strong>A program that opens the link.</strong> A yes is only an opened link. A program that gave itself the name of a normal Chrome counted as the owner. With one button, the refund ran at once. With two buttons and the If, it counted as a No, because No came first in the email. Some mail programs check links by opening them. We did not test a real one.</li>
+<li><strong>A yes that comes too late.</strong> Nothing is refunded, which is right. But the page only says "No action required". It does not say that nothing was refunded. Look into the table.</li>
+<li><strong>A wrong yes.</strong> Whoever has the email can click. The If does not know who it was.</li>
+<li><strong>A refund that fails after the yes.</strong> The If is long past then. <a href="/n8n-succeeded-but-missing/">What n8n does when a step fails</a> depends on another setting.</li>
+</ul>
+<h2 id="what-we-counted">What we counted</h2>
+<p>The limit was 1 minute. 2 runs for each line, both with the same result. All runs were Succeeded.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>What the owner did</th>
+<th>Refunds without the If</th>
+<th>Refunds with the If</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yes in time</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>No in time</td>
+<td><strong>1</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td>No answer</td>
+<td><strong>1, after the limit</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Yes after the limit</td>
+<td><strong>1, before the yes</strong></td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>We counted the refunds twice, at the stand-in and in a table. Both agreed.</p>
+<p><strong>Good to know:</strong> clicking Approve twice did no harm in our test. Each order was refunded once, even with two clicks at the same moment.</p>
+<h2 id="what-we-did-not-test">What we did not test</h2>
+<ul>
+<li><strong>A real payment service, and real mailboxes.</strong> Our emails stayed on our own computer.</li>
+<li><strong>Telegram, Slack, Gmail and the other ways to ask.</strong> We only tested the step Send Email. Do the test above with yours.</li>
+<li><strong>The step Wait with a link of your own.</strong> It also went on after its limit, and the refund ran. But we did not build this repair for it.</li>
+<li><strong>A question without a time limit,</strong> and n8n being switched off while it waits.</li>
+<li><strong>Other versions.</strong> This was n8n 3.7.6 on our own computer, not n8n Cloud.</li>
+</ul>
+<p>The idea came from <a href="https://community.n8n.io/t/343860">a thread in n8n's forum</a> about a yes that comes 20 minutes too late (December 2026).</p><h2>Tools on this page</h2><ul><li><a href="/tools/n8n/">n8n</a></li></ul><p class="note"><a href="/about/">How we test</a></p></article></main>
+<footer><div class="w"><nav aria-label="Channels"><a href="https://www.youtube.com/@NeuralDeskSynthStudio">YouTube</a><a href="https://www.tiktok.com/@neural.desk.synth">TikTok</a><a href="https://x.com/NeuralDeskmt">X</a></nav><nav aria-label="About"><a href="/about/">How we test</a><a href="/privacy/">Privacy and partner links</a></nav></div></footer>
+<script>
+document.querySelectorAll('.copy button').forEach(b=>{b.hidden=false;b.onclick=()=>navigator.clipboard.writeText(b.previousElementSibling.innerText).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',2000)})});
+document.querySelectorAll('.video[data-id]').forEach(a=>a.onclick=v=>{v.preventDefault();const d=document.createElement('div'),f=document.createElement('iframe');d.className='video';f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1';f.title='Video';f.allow='autoplay; encrypted-media; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;d.append(f);a.replaceWith(d);f.focus()});
+</script></body></html>
