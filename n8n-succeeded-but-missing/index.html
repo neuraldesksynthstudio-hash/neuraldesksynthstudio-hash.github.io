@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>n8n workflow succeeded but orders are missing: what to check first | Neural Desk Synth Studio</title><meta name="description" content="n8n says Succeeded, but an order is missing in your sheet? Check the setting On Error, then build a small daily check that names the missing order.">
+<link rel="canonical" href="https://neuraldesksynthstudio-hash.github.io/n8n-succeeded-but-missing/">
+<meta property="og:title" content="n8n workflow succeeded but orders are missing: what to check first"><meta property="og:description" content="n8n says Succeeded, but an order is missing in your sheet? Check the setting On Error, then build a small daily check that names the missing order."><meta property="og:image" content="https://neuraldesksynthstudio-hash.github.io/n8n-succeeded-but-missing/ten-orders.webp"><meta property="og:url" content="https://neuraldesksynthstudio-hash.github.io/n8n-succeeded-but-missing/"><meta property="og:site_name" content="Neural Desk Synth Studio"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10141b"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/hanken-800.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/style.css?v=38d804a3bd">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "n8n workflow succeeded but orders are missing: what to check first", "description": "n8n says Succeeded, but an order is missing in your sheet? Check the setting On Error, then build a small daily check that names the missing order.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "url": "https://neuraldesksynthstudio-hash.github.io/n8n-succeeded-but-missing/", "publisher": {"@type": "Organization", "name": "Neural Desk Synth Studio", "url": "https://neuraldesksynthstudio-hash.github.io"}}</script></head><body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="w top"><a class="name" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="">Neural Desk Synth Studio</a><nav aria-label="Main"><a href="/">Tests</a><a href="/about/">How we test</a></nav></header>
+<main id="main"><article class="read"><h1>n8n workflow succeeded but orders are missing: what to check first</h1><p class="lead">Look at the setting On Error of the step that saves your orders. If it says Continue, n8n can lose an order and still say Succeeded. In our test, one refused order even took the three after it along. A small check in the evening can name the missing ones. We tested with a stand-in for Google Sheets, not with Google.</p><p class="note">Tested January 1, 2027.</p><h2 id="click-this-first-on-error">Click this first: On Error</h2>
+<ol>
+<li>In n8n, open the workflow that saves your orders, and double-click the step that writes them into your sheet.</li>
+<li>Click the tab <strong>Settings</strong>, and look at <strong>On Error</strong>.</li>
+<li>Look at <strong>Retry On Fail</strong> too. It is in the same tab.</li>
+<li>Do the same for every other step that saves or sends something.</li>
+</ol>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>On Error says</th>
+<th>What happens when one order fails</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stop Workflow</strong></td>
+<td>The run stops and is marked as an error. You can see it.</td>
+</tr>
+<tr>
+<td><strong>Continue</strong></td>
+<td>The order is lost, and the run says Succeeded.</td>
+</tr>
+<tr>
+<td><strong>Continue (using error output)</strong></td>
+<td>The order leaves through a second exit, <strong>Error</strong>. Where that leads decides everything.</td>
+</tr>
+</tbody>
+</table></div>
+<p>You also see it from outside: a small arrow → on a step means that it continues after an error.</p>
+<h2 id="is-the-exit-error-connected">Is the exit "Error" connected?</h2>
+<p>Close the step. Does its exit <strong>Error</strong> lead to another step? If not, the order is gone, and the run still says Succeeded.</p>
+<p><strong>In a loop it gets worse.</strong> Loop Over Items only hands out the next order when something comes back to it. The refused order does not come back, so the loop ends there.</p>
+<p><img src="ten-orders.webp" width="1440" height="893" alt="Drawing: 10 orders, 1001 to 1010. Six are in the sheet, 1007 was refused and is gone, 1008 to 1010 were never tried. n8n says Succeeded." loading="lazy"></p>
+<h2 id="google-sheets-retry-on-fail-may-do-nothing">Google Sheets: Retry On Fail may do nothing</h2>
+<p>Is <strong>Retry On Fail</strong> on, and On Error is one of the two <strong>Continue</strong> choices? In our test, the Google Sheets step then tried only once. One short hiccup was enough to lose the order. With <strong>Stop Workflow</strong> it tried again, and the order was saved.</p>
+<p>We saw this with Append Row in n8n 3.7.6. The step HTTP Request did try again, with Continue too.</p>
+<h2 id="what-to-choose">What to choose</h2>
+<ul>
+<li><strong>Each order starts its own run</strong> (a form, for example): choose <strong>Stop Workflow</strong>, and switch on <strong>Retry On Fail</strong>. If it still fails, the run is marked as an error, and the order is still in it.</li>
+<li><strong>One run brings a list of orders and goes through them in a loop:</strong> choose <strong>Continue (using error output)</strong>, and connect the exit as below. Then one bad order does not stop the others.</li>
+</ul>
+<h3 id="connect-the-exit-and-lead-it-back">Connect the exit, and lead it back</h3>
+<ol>
+<li>In n8n's overview, open the tab <strong>Data tables</strong> and click <strong>Create data table</strong>. Name it <code>Look at these</code>. With <strong>Add Column</strong>, add two columns: <code>order</code> and <code>error</code>. Leave the type on <strong>string</strong>.</li>
+<li>In your workflow, click the <strong>+</strong> at <strong>Error</strong>. Choose <strong>Data table</strong>, then <strong>Insert row</strong>. At <strong>Data table</strong>, choose <code>Look at these</code>.</li>
+<li>Point at <strong>order</strong>, switch from Fixed to <strong>Expression</strong>, and paste this line:</li>
+</ol>
+<div class="copy"><pre><code>{{ $('Loop Over Items').item.json.order }}
+</code></pre><button type="button" hidden>Copy</button></div>
+<p>The last word, <code>order</code>, is the field with your order number. To see what yours is called, open a run in the tab <strong>Executions</strong> and double-click the step before your loop: the names stand under <strong>OUTPUT</strong>. Is yours called "Order number"? Then end the line with <code>.json['Order number'] }}</code>. <code>Loop Over Items</code> must be the name of your loop step.</p>
+<ol start="4">
+<li>Do the same at <strong>error</strong>, with this line:</li>
+</ol>
+<div class="copy"><pre><code>{{ $json.error.message || $json.error }}
+</code></pre><button type="button" hidden>Copy</button></div>
+<ol start="5">
+<li>Close the step. Drag a line from the dot on its right side to the dot on the left side of <strong>Loop Over Items</strong>. Press <strong>Publish</strong>.</li>
+</ol>
+<p><img src="error-exit.webp" width="910" height="773" alt="Part of a workflow in n8n. From Error a line goes to the step Insert row, and from Insert row a line goes back to Loop Over Items." loading="lazy"></p>
+<p>With this, 9 of 10 orders were in our sheet, and number 1007 stood in <code>Look at these</code> with its error. <strong>Without the line back, the orders after it are still missing.</strong> Look into this table every day, and enter the orders by hand.</p>
+<h2 id="the-evening-check-which-order-is-missing">The evening check: which order is missing?</h2>
+<p>The settings above only help with errors that n8n notices. This check compares two lists once a day: the orders that came in, and the orders in your sheet. Then it writes one sentence:</p>
+<p><code>10 came in, 9 arrived, missing: 1007, double: none</code></p>
+<p><strong>Counting alone is not enough.</strong> In one test, an order was missing and another one was there twice. That made 10 of 10. The check still named both.</p>
+<p><strong>You need</strong> an order number that is different for each order, and a column for it in your sheet. Without a number, this check does not work.</p>
+<p><strong>What it costs:</strong> one run a day, so 30 or 31 a month. n8n Cloud Starter has 2,500 (<a href="https://n8n.io/pricing/">n8n's prices</a>, December 31, 2026). Writing down the orders uses no extra run, because n8n counts runs, not steps.</p>
+<h3 id="1-make-two-tables">1. Make two tables</h3>
+<p>Under <strong>Data tables</strong>, create two tables. All columns have the type <strong>string</strong>.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Orders received</code></td>
+<td><code>order</code> and <code>entry</code></td>
+</tr>
+<tr>
+<td><code>Evening check</code></td>
+<td><code>result</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-write-down-every-order-first">2. Write down every order first</h3>
+<ol>
+<li>Open the workflow that takes your orders. Click the <strong>+</strong> at the top right, choose <strong>Data table</strong>, then <strong>Insert row</strong>. At <strong>Data table</strong>, choose <code>Orders received</code>.</li>
+<li>At <strong>order</strong>, switch to <strong>Expression</strong> and paste the first line. At <strong>entry</strong>, paste the second one. It keeps the whole order, so that you can enter it by hand later.</li>
+</ol>
+<div class="copy"><pre><code>{{ $json.order }}
+</code></pre><button type="button" hidden>Copy</button></div>
+<div class="copy"><pre><code>{{ JSON.stringify($json) }}
+</code></pre><button type="button" hidden>Copy</button></div>
+<p>Again, <code>order</code> is the field with your order number. If the orders come straight from a <strong>Webhook</strong> step, write <code>$json.body.order</code>.</p>
+<ol start="3">
+<li>Close the step, and <strong>drag it higher than all your other steps</strong>. Then drag a line to it: from the first step, if each order starts its own run. If one run brings a list, take the step that splits the list, before the loop. Your old lines stay as they are.</li>
+<li>Press <strong>Publish</strong>.</li>
+</ol>
+<p><img src="note-step.webp" width="686" height="535" alt="Part of a workflow in n8n. Split Out has two lines: one up to the step Insert row1, one to Loop Over Items. Insert row1 is higher than the others." loading="lazy"></p>
+<p><strong>Why higher?</strong> n8n does the upper line first. We also put the step below the others: the run stopped at the bad order, nothing was written down, and the check said "0 came in, missing: none".</p>
+<h3 id="3-build-the-check-four-steps">3. Build the check, four steps</h3>
+<p>Make a new workflow, click <strong>Add first step</strong>, and then add each next step with the <strong>+</strong> behind the last one. Leave the names of the steps as they are, because the text in step 4 uses them.</p>
+<ol>
+<li><strong>Schedule Trigger.</strong> Trigger Interval <strong>Days</strong>, Days Between Triggers <strong>1</strong>, Trigger at Hour <strong>8pm</strong>, or when your day is over.</li>
+<li><strong>Data table, Get row(s).</strong> Data table: <code>Orders received</code>. Switch on <strong>Return All</strong>. In the tab <strong>Settings</strong>, switch on <strong>Always Output Data</strong>.</li>
+<li><strong>Google Sheets, Get row(s) in sheet.</strong> Choose the same document and sheet as in your order workflow. In <strong>Settings</strong>, switch on <strong>Always Output Data</strong> and <strong>Execute Once</strong>.</li>
+<li><strong>Data table, Insert row.</strong> Data table: <code>Evening check</code>. At <strong>result</strong>, switch to <strong>Expression</strong> and paste the text below. In <strong>Settings</strong>, switch on <strong>Execute Once</strong>.</li>
+</ol>
+<div class="copy"><pre><code>{{ ((came, there) =&gt;
+  came.length + ' came in, '
+  + came.filter(x =&gt; there.includes(x)).length + ' arrived, missing: '
+  + (came.filter(x =&gt; !there.includes(x)).join(', ') || 'none') + ', double: '
+  + (came.filter(x =&gt; there.indexOf(x) !== there.lastIndexOf(x)).join(', ') || 'none')
+)(
+  $('Get row(s)').all()
+    .filter(i =&gt; i.json.order
+      &amp;&amp; new Date(i.json.createdAt) &lt; Date.now() - 10 * 60000
+      &amp;&amp; new Date(i.json.createdAt) &gt; Date.now() - 25 * 3600000)
+    .map(i =&gt; String(i.json.order).trim()).unique(),
+  $('Get row(s) in sheet').all()
+    .map(i =&gt; String(i.json['order']).trim())
+) }}
+</code></pre><button type="button" hidden>Copy</button></div>
+<p>Only one thing in it is yours: <code>'order'</code> near the end, in <code>i.json['order']</code>. Put the name of the column in your <strong>sheet</strong> there, for example <code>'Order number'</code>.</p>
+<p>Press <strong>Publish</strong>. The time is the time of your n8n. If it is wrong, click the three dots next to the workflow's name, then <strong>Settings</strong>, and set <strong>Timezone</strong>.</p>
+<h3 id="4-test-it-take-one-order-out">4. Test it: take one order out</h3>
+<p><strong>Don't skip this.</strong> Our own first version compared the time in a wrong way. It said "0 came in, missing: none" every time, calm and green, also when orders were missing.</p>
+<ol>
+<li>Send two test orders through your form, and wait until both are in the sheet.</li>
+<li>Delete the row of one of them.</li>
+<li>Wait 10 minutes, because the check leaves out orders that are younger. Without that, it reports orders that are just being written.</li>
+<li>Open the check and press <strong>Execute</strong>. Then open the table <code>Evening check</code>: the sentence must name the deleted order.</li>
+</ol>
+<p>From then on, look into <code>Evening check</code> every evening. Is an order missing? Find its number in <code>Orders received</code>, and copy the order from <code>entry</code> into the sheet.</p>
+<p><strong>"0 came in" on a normal day is an alarm.</strong> So is an evening without a new sentence.</p>
+<h2 id="what-the-check-does-not-find">What the check does not find</h2>
+<ul>
+<li><strong>An order that never reached n8n:</strong> your form was broken, or n8n was off. It is in neither list. Only the form's own list can show it.</li>
+<li><strong>Its own failure.</strong> If it can't read the sheet, its run ends with an error and it writes no sentence. It does not send you anything.</li>
+<li><strong>Wrong content.</strong> It only looks for the order number. A wrong price in the right row counts as arrived.</li>
+<li><strong>Two orders with the same number.</strong> It counts them as one.</li>
+</ul>
+<h2 id="why-else-an-order-can-be-missing">Why else an order can be missing</h2>
+<p>If several orders arrive at the same moment, they can be written into the same row, and every run says Succeeded. Then On Error is not the cause. <a href="/google-sheet-missing-rows/">How to check that, and the repair</a>.</p>
+<h2 id="what-we-counted">What we counted</h2>
+<p>10 orders in one run, and the sheet refused order 1007 every time. Retry On Fail was on, with 3 tries. 2 runs for each line, both with the same result.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>On Error in the Google Sheets step</th>
+<th>Rows in the sheet</th>
+<th>n8n says</th>
+<th>1007</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stop Workflow</td>
+<td>6 of 10</td>
+<td>Error</td>
+<td>tried 3 times</td>
+</tr>
+<tr>
+<td>Continue</td>
+<td><strong>9</strong> of 10</td>
+<td><strong>Succeeded</strong></td>
+<td>lost, tried once</td>
+</tr>
+<tr>
+<td>Error exit, not connected</td>
+<td><strong>6</strong> of 10</td>
+<td><strong>Succeeded</strong></td>
+<td>lost, tried once</td>
+</tr>
+<tr>
+<td>Error exit to a table, no line back</td>
+<td><strong>6</strong> of 10</td>
+<td><strong>Succeeded</strong></td>
+<td>in the table, without its number</td>
+</tr>
+<tr>
+<td>Error exit to a table and back to the loop</td>
+<td>9 of 10</td>
+<td>Succeeded</td>
+<td>in the table, with its number</td>
+</tr>
+</tbody>
+</table></div>
+<p>With <strong>Stop Workflow</strong>, the three orders after 1007 were missing too. But there you see the error.</p>
+<p>When the sheet refused 1007 only once, Stop Workflow saved all 10 orders, and Continue only 9.</p>
+<h2 id="what-we-did-not-test">What we did not test</h2>
+<ul>
+<li><strong>The real Google Sheets.</strong> The n8n was real (3.7.6, on our own computer, not n8n Cloud). The sheet was a small program of ours that answers like Google Sheets.</li>
+<li><strong>How often this happens to you.</strong> We made the order fail on purpose, with one kind of error (503, "service unavailable").</li>
+<li><strong>Other steps of Google Sheets,</strong> such as Append or Update Row, and other versions of n8n.</li>
+<li><strong>Thousands of orders.</strong> The table <code>Orders received</code> keeps growing. Our tests had 10 orders.</li>
+<li><strong>A message to your phone or mailbox.</strong> The sentence lands in a table, and somebody has to look.</li>
+</ul>
+<p>Somebody in n8n's forum describes <a href="https://community.n8n.io/t/i-broke-one-item-in-a-10-item-loop-on-purpose-the-run-still-came-back-green/343902">10 items in a loop, 9 rows and a green run</a> (December 2026). Those are their numbers, not ours, and the first post doesn't name the settings.</p><h2>Tools on this page</h2><ul><li><a href="/tools/n8n/">n8n</a></li></ul><p class="note"><a href="/about/">How we test</a></p></article></main>
+<footer><div class="w"><nav aria-label="Channels"><a href="https://www.youtube.com/@NeuralDeskSynthStudio">YouTube</a><a href="https://www.tiktok.com/@neural.desk.synth">TikTok</a><a href="https://x.com/NeuralDeskmt">X</a></nav><nav aria-label="About"><a href="/about/">How we test</a><a href="/privacy/">Privacy and partner links</a></nav></div></footer>
+<script>
+document.querySelectorAll('.copy button').forEach(b=>{b.hidden=false;b.onclick=()=>navigator.clipboard.writeText(b.previousElementSibling.innerText).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',2000)})});
+document.querySelectorAll('.video[data-id]').forEach(a=>a.onclick=v=>{v.preventDefault();const d=document.createElement('div'),f=document.createElement('iframe');d.className='video';f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1';f.title='Video';f.allow='autoplay; encrypted-media; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;d.append(f);a.replaceWith(d);f.focus()});
+</script></body></html>
