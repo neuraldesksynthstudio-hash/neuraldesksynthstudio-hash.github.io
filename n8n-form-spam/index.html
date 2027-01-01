@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>n8n form spam: stop junk entries before they use up your runs | Neural Desk Synth Studio</title><meta name="description" content="Spam in your n8n form? A filter after the form keeps your table clean, but each junk entry still uses a run. What to click first, and what it does not stop.">
+<link rel="canonical" href="https://neuraldesksynthstudio-hash.github.io/n8n-form-spam/">
+<meta property="og:title" content="n8n form spam: stop junk entries before they use up your runs"><meta property="og:description" content="Spam in your n8n form? A filter after the form keeps your table clean, but each junk entry still uses a run. What to click first, and what it does not stop."><meta property="og:image" content="https://neuraldesksynthstudio-hash.github.io/n8n-form-spam/runs-counted.webp"><meta property="og:url" content="https://neuraldesksynthstudio-hash.github.io/n8n-form-spam/"><meta property="og:site_name" content="Neural Desk Synth Studio"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10141b"><link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/hanken-800.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/style.css?v=38d804a3bd">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "n8n form spam: stop junk entries before they use up your runs", "description": "Spam in your n8n form? A filter after the form keeps your table clean, but each junk entry still uses a run. What to click first, and what it does not stop.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "url": "https://neuraldesksynthstudio-hash.github.io/n8n-form-spam/", "publisher": {"@type": "Organization", "name": "Neural Desk Synth Studio", "url": "https://neuraldesksynthstudio-hash.github.io"}}</script></head><body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="w top"><a class="name" href="/"><img src="/assets/mark.svg" width="36" height="36" alt="">Neural Desk Synth Studio</a><nav aria-label="Main"><a href="/">Tests</a><a href="/about/">How we test</a></nav></header>
+<main id="main"><article class="read"><h1>n8n form spam: stop junk entries before they use up your runs</h1><p class="lead">Switch on Ignore Bots in your n8n form first: it refuses simple bots before a run starts. A filter behind the form only keeps your table clean. In our test, all 210 entries still used a run.</p><p class="note">Tested December 31, 2026.</p><h2 id="click-this-first-ignore-bots">Click this first: Ignore Bots</h2>
+<ol>
+<li>In n8n, open the workflow with your form, and double-click its first step, <strong>On form submission</strong>.</li>
+<li>Scroll down to <strong>Options</strong>, click <strong>Add option</strong>, and choose <strong>Ignore Bots</strong>.</li>
+<li>Click the switch under <strong>Ignore Bots</strong>, so that it is on. It is off when you add it.</li>
+<li>Close the step and press <strong>Publish</strong>. Without that, your form stays as it was.</li>
+<li>Open your form on your phone and send a test order. It must arrive.</li>
+</ol>
+<p><img src="ignore-bots.webp" width="820" height="425" alt="The form step in n8n, at the bottom under Options: the switch Ignore Bots is on. Below it is the button Add option." loading="lazy"></p>
+<p><strong>What it does:</strong> n8n refuses these callers before the workflow starts, so they use no run.</p>
+<p><strong>What it does not stop:</strong> it only looks at the name a program gives itself. A bot that says "I am Chrome" gets in.</p>
+<p>Is your first step called <strong>Webhook</strong>, because you have your own order page? Then go to <a href="#you-have-your-own-page-only-run-if">your own page</a>.</p>
+<h2 id="why-a-filter-alone-is-not-enough">Why a filter alone is not enough</h2>
+<p><img src="runs-counted.webp" width="1440" height="1094" alt="Drawing: with a condition behind the form, 210 runs are counted and then the junk is sorted out. With Ignore Bots, 100 entries are refused at the form and 110 runs are counted." loading="lazy"></p>
+<p>Many people put a filter behind the form. It keeps the table clean, and no AI has to read the junk. But the workflow has already started, and <strong>n8n counts that run.</strong></p>
+<ul>
+<li><strong>In runs:</strong> n8n Cloud Starter has 2,500 runs a month (<a href="https://n8n.io/pricing/">n8n's prices</a>, December 31, 2026). 200 junk entries a night use them up in 12 to 13 nights, and your real orders need runs too. What happens above the limit on Starter, we did not find clearly on that page.</li>
+<li><strong>In AI money:</strong> if an AI reads every entry, 200 entries cost about $1.60 with GPT-6.3 Astra, or 2 cents with GPT-6 Luna. This is a sum from list prices, with 500 tokens in and 100 out for each entry.</li>
+<li><strong>On your own server,</strong> n8n does not limit the runs. There, a clean table is the main reason.</li>
+</ul>
+<h2 id="then-a-field-that-only-bots-fill-in">Then: a field that only bots fill in</h2>
+<p>You add a field that people can't see. Many simple bots fill in every field they find. An entry with something in this field goes into a second table, and you look at it there.</p>
+<p><strong>This does not save runs.</strong> It keeps your order table clean.</p>
+<h3 id="1-make-the-second-table">1. Make the second table</h3>
+<p>In n8n's overview, open the tab <strong>Data tables</strong> and click <strong>Create data table</strong>. Name it <code>Look at these</code>. With <strong>Add Column</strong>, add one column with the name <code>entry</code>. Leave the type on <strong>string</strong>.</p>
+<h3 id="2-add-the-field-to-your-form">2. Add the field to your form</h3>
+<p>Open <strong>On form submission</strong> again and click <strong>Add Form Element</strong>.</p>
+<ul>
+<li><strong>Label:</strong> <code>More info</code></li>
+<li><strong>Element Type:</strong> leave it on <strong>Text Input</strong>. Don't take <strong>Hidden Field</strong>: simple bots that skip hidden fields get past it.</li>
+<li>Click <strong>Add Attributes</strong>, choose <strong>Custom Field Name</strong>, and type <code>more_info</code></li>
+<li>Click <strong>Add Attributes</strong> again, choose <strong>Placeholder</strong>, and type <code>Leave this empty</code></li>
+</ul>
+<p>Leave <strong>Required Field</strong> out. Nobody can fill in a field they don't see.</p>
+<h3 id="3-sort-the-entries">3. Sort the entries</h3>
+<ol>
+<li>Close the step. Point at the line between the form and the next step, click the <strong>+</strong> on it, and choose <strong>If</strong>.</li>
+<li>Point at <strong>value1</strong>, switch from Fixed to <strong>Expression</strong>, and paste this line:</li>
+</ol>
+<div class="copy"><pre><code>{{ $json.more_info }}
+</code></pre><button type="button" hidden>Copy</button></div>
+<ol start="3">
+<li>Click <strong>is equal to</strong>, then <strong>String</strong>, then <strong>is empty</strong>. Close the step.</li>
+<li>Your old steps now hang on <strong>true</strong>. Click the <strong>+</strong> at <strong>false</strong>, choose <strong>Data table</strong>, then <strong>Insert row</strong>.</li>
+<li>At <strong>Data table</strong>, choose <code>Look at these</code>. Point at <strong>entry</strong>, switch to <strong>Expression</strong>, and paste this line. It saves the whole entry, whatever your fields are called:</li>
+</ol>
+<div class="copy"><pre><code>{{ JSON.stringify($json) }}
+</code></pre><button type="button" hidden>Copy</button></div>
+<p><img src="second-table.webp" width="900" height="620" alt="The step If in n8n. From true a line goes to Save the order, from false to Insert row." loading="lazy"></p>
+<h3 id="4-test-it-then-hide-the-field">4. Test it, then hide the field</h3>
+<ol>
+<li>Press <strong>Publish</strong> and open your form. You still see the field "More info". Write something into it and send. This entry must be in <code>Look at these</code>, and not with your orders.</li>
+<li>Open <strong>On form submission</strong>. Under <strong>Options</strong>, click <strong>Add option</strong>, and choose <strong>Custom Form Styling</strong>. There is already text in the box. Leave it, click at its very end, and paste this as a new line:</li>
+</ol>
+<div class="copy"><pre><code>.form-group:has([placeholder=&quot;Leave this empty&quot;]) { display: none; }
+</code></pre><button type="button" hidden>Copy</button></div>
+<ol start="3">
+<li>Press <strong>Publish</strong> and open your form again. The field must be gone. Send a normal order: it must be with your orders.</li>
+</ol>
+<p><strong>Look into the second table once a week,</strong> and then empty it. A browser or a password program may fill in the field for a real customer. We have not tested how often that happens. The customer reads "Form Submitted" in both cases.</p>
+<p><strong>What it does not stop:</strong> bots that leave the field empty, and bots that send without opening your form.</p>
+<h2 id="you-have-your-own-page-only-run-if">You have your own page: Only Run If</h2>
+<p>Does your own order page send to a <strong>Webhook</strong> step? Then you have an option that the form step doesn't have. It looks at the entry <strong>before</strong> the run starts.</p>
+<ol>
+<li>Put this into the form on your page, or give it to the person or the AI that built it, and say: "Add this to the form, and send <code>more_info</code> along with the other fields."</li>
+</ol>
+<div class="copy"><pre><code>&lt;div style=&quot;display:none&quot;&gt;&lt;input name=&quot;more_info&quot; tabindex=&quot;-1&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;
+</code></pre><button type="button" hidden>Copy</button></div>
+<ol start="2">
+<li>In n8n, double-click the <strong>Webhook</strong> step. Under <strong>Options</strong>, click <strong>Add option</strong> and choose <strong>Only Run If</strong>. Point at it, switch to <strong>Expression</strong> and paste:</li>
+</ol>
+<div class="copy"><pre><code>{{ !$json.body.more_info }}
+</code></pre><button type="button" hidden>Copy</button></div>
+<ol start="3">
+<li>Press <strong>Publish</strong>, and send a test order from your page. Look into your table: it must be there. <strong>If the box stays empty after you switch to Expression, every order is refused,</strong> and n8n still answers OK. We tried it: 3 of 3 were gone.</li>
+</ol>
+<p>An entry with something in the field now uses no run. But it is <strong>gone</strong>: n8n keeps no copy and still answers OK. So nobody notices if a real order is refused. If you can't live with that, use the second table from above instead, and pay with a run. In <strong>If</strong>, the line is then <code>{{ $json.body.more_info }}</code>, because a Webhook puts the fields into <code>body</code>.</p>
+<p>If your page does not send the field, nothing is stopped, and your orders still come in. Don't you find <strong>Only Run If</strong>? n8n has it since version 2.28.0.</p>
+<p><strong>What it does not stop:</strong> the same bots as above.</p>
+<h2 id="what-you-should-not-use-on-an-order-form">What you should not use on an order form</h2>
+<ul>
+<li><strong>Authentication</strong> and <strong>IP(s) Allowlist</strong>: they are for forms of your own staff. In our test they locked out all 10 customers.</li>
+<li><strong>Remove Duplicates</strong> on the order text: two customers can want the same thing. We had two orders for "1 Rye Loaf". The second one was gone, and the customer still read "Form Submitted".</li>
+<li><strong>Required Field</strong> and the type <strong>Email</strong> as protection: only the visitor's browser checks them. 10 entries without a name, sent directly, were saved.</li>
+</ul>
+<h2 id="what-we-counted">What we counted</h2>
+<p>Our own form, our own simple script, 200 invented junk entries and 10 invented orders in between, the same for each line.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Runs used</th>
+<th>Junk with the orders</th>
+<th>Orders lost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Form as it is</td>
+<td><strong>210</strong></td>
+<td>200</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Ignore Bots</td>
+<td><strong>110</strong></td>
+<td>100</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Invisible field and a filter</td>
+<td><strong>210</strong></td>
+<td>40</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Ignore Bots, invisible field, second table</td>
+<td><strong>110</strong></td>
+<td>20</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Own page, Only Run If</td>
+<td><strong>50</strong></td>
+<td>40</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Don't read this as "stops half of all junk".</strong> We mixed the junk ourselves: half of it said honestly that it is a program. Your junk is different. What the table does show is which way saves runs, and which one only cleans the table.</p>
+<h2 id="what-we-did-not-test">What we did not test</h2>
+<ul>
+<li><strong>Real bots.</strong> A better one gets past all of this. Then you need a check like a CAPTCHA, and the n8n form (3.7.6) has none built in.</li>
+<li><strong>n8n Cloud.</strong> We used the real n8n 3.7.6 on our own computer. The runs are what n8n itself saved, not a bill.</li>
+<li><strong>A website that sends from its server to your Webhook.</strong> Ignore Bots exists in the Webhook step too, but there it could refuse your own website. Send a test order after every change.</li>
+</ul><h2>Tools on this page</h2><ul><li><a href="/tools/n8n/">n8n</a></li></ul><p class="note"><a href="/about/">How we test</a></p></article></main>
+<footer><div class="w"><nav aria-label="Channels"><a href="https://www.youtube.com/@NeuralDeskSynthStudio">YouTube</a><a href="https://www.tiktok.com/@neural.desk.synth">TikTok</a><a href="https://x.com/NeuralDeskmt">X</a></nav><nav aria-label="About"><a href="/about/">How we test</a><a href="/privacy/">Privacy and partner links</a></nav></div></footer>
+<script>
+document.querySelectorAll('.copy button').forEach(b=>{b.hidden=false;b.onclick=()=>navigator.clipboard.writeText(b.previousElementSibling.innerText).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',2000)})});
+document.querySelectorAll('.video[data-id]').forEach(a=>a.onclick=v=>{v.preventDefault();const d=document.createElement('div'),f=document.createElement('iframe');d.className='video';f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1';f.title='Video';f.allow='autoplay; encrypted-media; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;d.append(f);a.replaceWith(d);f.focus()});
+</script></body></html>

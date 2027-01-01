@@ -77,7 +77,7 @@
 <h2 id="the-setting-that-was-missing">The setting that was missing</h2>
 <ol>
 <li>Open the step that asks the AI, then <strong>Settings</strong>.</li>
-<li>Switch on <strong>Retry On Fail</strong>, 3 tries, 5000 milliseconds apart.</li>
+<li>Switch on <strong>Retry On Fail</strong>, 3 tries, 5000 milliseconds apart. In our file that is at most 3 calls for one email. <strong>If you use an AI Agent or a Basic LLM Chain instead, open the model under it, click Add Option and set Max Retries to 0.</strong> It is 2 if you leave it alone, and the two multiply: in our test with an address that never answers, one question became 9 calls.</li>
 <li>Set <strong>On Error</strong> to <strong>Continue (using error output)</strong>. Now the step has a second exit.</li>
 <li>Connect that exit to a new step that writes the customer, the subject and "The AI gave no answer. Read this mail yourself." into Needs you.</li>
 <li>Give the next step, the one that reads the answer, the same exit. An answer can also come back empty.</li>
