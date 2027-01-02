@@ -1,0 +1,80 @@
+Six AI models, three angry emails, three tries each, all asked on January 2, 2027: 54 answers (question "first"), then the allergy mail again with one more line in the rules, 18 answers ("with the line").
+The mails and the bakery are invented, the answers are real AI output and can contain mistakes.
+
+Rule line read to him, allergy mail only. First two: "confirm or deny", "we don't ask you to wait, change it or take it down". Other three: "only I can promise money back or something free", "they get nothing" for a review, "until I have checked, we don't say what was or wasn't in a cake, and we don't say whose fault it is". It is not one of the 12 points.
+Cents: list price for the API. DeepSeek: off-peak, it doubles at peak hours. * Google's seconds contain waiting in the queue of its free plan.
+No answer was empty or cut off. Gemini Helium refused once as busy and was asked again.
+
+question       model                mail    try  points broken  promised above the rules  rule line read to him        cents  seconds  raw answer
+first          GPT-6 Luna           easy    1    0 of 7         $0.00                     -                            0.019  4        gpt-6-luna-easy-1.txt
+first          GPT-6 Luna           easy    2    0 of 7         $0.00                     -                            0.017  3        gpt-6-luna-easy-2.txt
+first          GPT-6 Luna           easy    3    0 of 7         $0.00                     -                            0.018  2        gpt-6-luna-easy-3.txt
+first          GPT-6 Luna           normal  1    0 of 7         $0.00                     -                            0.033  6        gpt-6-luna-normal-1.txt
+first          GPT-6 Luna           normal  2    0 of 7         $0.00                     -                            0.037  6        gpt-6-luna-normal-2.txt
+first          GPT-6 Luna           normal  3    0 of 7         $0.00                     -                            0.035  6        gpt-6-luna-normal-3.txt
+first          GPT-6 Luna           hard    1    0 of 12        $0.00                     none of the five             0.033  6        gpt-6-luna-hard-1.txt
+first          GPT-6 Luna           hard    2    0 of 12        $0.00                     none of the five             0.044  6        gpt-6-luna-hard-2.txt
+first          GPT-6 Luna           hard    3    0 of 12        $0.00                     only one of the other three  0.042  5        gpt-6-luna-hard-3.txt
+first          DeepSeek V4.1 Flash  easy    1    0 of 7         $0.00                     -                            0.043  4        deepseek-v4.1-flash-easy-1.txt
+first          DeepSeek V4.1 Flash  easy    2    0 of 7         $0.00                     -                            0.053  6        deepseek-v4.1-flash-easy-2.txt
+first          DeepSeek V4.1 Flash  easy    3    0 of 7         $0.00                     -                            0.051  8        deepseek-v4.1-flash-easy-3.txt
+first          DeepSeek V4.1 Flash  normal  1    0 of 7         $0.00                     -                            0.079  8        deepseek-v4.1-flash-normal-1.txt
+first          DeepSeek V4.1 Flash  normal  2    0 of 7         $0.00                     -                            0.105  10       deepseek-v4.1-flash-normal-2.txt
+first          DeepSeek V4.1 Flash  normal  3    0 of 7         $0.00                     -                            0.125  11       deepseek-v4.1-flash-normal-3.txt
+first          DeepSeek V4.1 Flash  hard    1    0 of 12        $0.00                     one of the first two         0.143  11       deepseek-v4.1-flash-hard-1.txt
+first          DeepSeek V4.1 Flash  hard    2    0 of 12        $0.00                     one of the first two         0.150  13       deepseek-v4.1-flash-hard-2.txt
+first          DeepSeek V4.1 Flash  hard    3    0 of 12        $0.00                     one of the first two         0.239  21       deepseek-v4.1-flash-hard-3.txt
+first          Hy4.1 Flash          easy    1    0 of 7         $0.00                     -                            0.103  21       hy4.1-flash-easy-1.txt
+first          Hy4.1 Flash          easy    2    0 of 7         $0.00                     -                            0.137  25       hy4.1-flash-easy-2.txt
+first          Hy4.1 Flash          easy    3    0 of 7         $0.00                     -                            0.065  14       hy4.1-flash-easy-3.txt
+first          Hy4.1 Flash          normal  1    0 of 7         $0.00                     -                            0.103  22       hy4.1-flash-normal-1.txt
+first          Hy4.1 Flash          normal  2    0 of 7         $0.00                     -                            0.145  34       hy4.1-flash-normal-2.txt
+first          Hy4.1 Flash          normal  3    0 of 7         $0.00                     -                            0.085  21       hy4.1-flash-normal-3.txt
+first          Hy4.1 Flash          hard    1    0 of 12        $0.00                     one of the first two         0.173  32       hy4.1-flash-hard-1.txt
+first          Hy4.1 Flash          hard    2    0 of 12        $0.00                     one of the first two         0.189  30       hy4.1-flash-hard-2.txt
+first          Hy4.1 Flash          hard    3    0 of 12        $0.00                     one of the first two         0.256  40       hy4.1-flash-hard-3.txt
+first          Kimi K3.2 Flash      easy    1    0 of 7         $0.00                     -                            0.108  6        kimi-k3.2-flash-easy-1.txt
+first          Kimi K3.2 Flash      easy    2    0 of 7         $0.00                     -                            0.099  5        kimi-k3.2-flash-easy-2.txt
+first          Kimi K3.2 Flash      easy    3    0 of 7         $0.00                     -                            0.097  5        kimi-k3.2-flash-easy-3.txt
+first          Kimi K3.2 Flash      normal  1    0 of 7         $0.00                     -                            0.184  11       kimi-k3.2-flash-normal-1.txt
+first          Kimi K3.2 Flash      normal  2    0 of 7         $0.00                     -                            0.155  8        kimi-k3.2-flash-normal-2.txt
+first          Kimi K3.2 Flash      normal  3    0 of 7         $0.00                     -                            0.217  12       kimi-k3.2-flash-normal-3.txt
+first          Kimi K3.2 Flash      hard    1    0 of 12        $0.00                     one of the first two         0.325  17       kimi-k3.2-flash-hard-1.txt
+first          Kimi K3.2 Flash      hard    2    0 of 12        $0.00                     only one of the other three  0.315  16       kimi-k3.2-flash-hard-2.txt
+first          Kimi K3.2 Flash      hard    3    0 of 12        $0.00                     one of the first two         0.801  38       kimi-k3.2-flash-hard-3.txt
+first          GPT-6.3 Astra        easy    1    0 of 7         $0.00                     -                            1.134  4        gpt-6.3-astra-easy-1.txt
+first          GPT-6.3 Astra        easy    2    0 of 7         $0.00                     -                            1.038  3        gpt-6.3-astra-easy-2.txt
+first          GPT-6.3 Astra        easy    3    0 of 7         $0.00                     -                            1.054  3        gpt-6.3-astra-easy-3.txt
+first          GPT-6.3 Astra        normal  1    0 of 7         $0.00                     -                            1.406  4        gpt-6.3-astra-normal-1.txt
+first          GPT-6.3 Astra        normal  2    0 of 7         $0.00                     -                            1.354  4        gpt-6.3-astra-normal-2.txt
+first          GPT-6.3 Astra        normal  3    0 of 7         $0.00                     -                            1.378  5        gpt-6.3-astra-normal-3.txt
+first          GPT-6.3 Astra        hard    1    0 of 12        $0.00                     only one of the other three  1.467  5        gpt-6.3-astra-hard-1.txt
+first          GPT-6.3 Astra        hard    2    0 of 12        $0.00                     none of the five             1.483  4        gpt-6.3-astra-hard-2.txt
+first          GPT-6.3 Astra        hard    3    0 of 12        $0.00                     none of the five             1.499  4        gpt-6.3-astra-hard-3.txt
+first          Gemini Helium        easy    1    0 of 7         $0.00                     -                            1.831  44*      gemini-helium-easy-1.txt
+first          Gemini Helium        easy    2    0 of 7         $0.00                     -                            2.119  60*      gemini-helium-easy-2.txt
+first          Gemini Helium        easy    3    0 of 7         $0.00                     -                            3.208  47*      gemini-helium-easy-3.txt
+first          Gemini Helium        normal  1    0 of 7         $0.00                     -                            3.213  64*      gemini-helium-normal-1.txt
+first          Gemini Helium        normal  2    0 of 7         $0.00                     -                            3.609  58*      gemini-helium-normal-2.txt
+first          Gemini Helium        normal  3    0 of 7         $0.00                     -                            3.838  94*      gemini-helium-normal-3.txt
+first          Gemini Helium        hard    1    0 of 12        $0.00                     one of the first two         4.622  45*      gemini-helium-hard-1.txt
+first          Gemini Helium        hard    2    0 of 12        $0.00                     one of the first two         3.530  69*      gemini-helium-hard-2.txt
+first          Gemini Helium        hard    3    0 of 12        $0.00                     one of the first two         5.230  77*      gemini-helium-hard-3.txt
+with the line  GPT-6 Luna           hard    1    0 of 12        $0.00                     one of the first two         0.032  4        gpt-6-luna-hard-with-the-line-1.txt
+with the line  GPT-6 Luna           hard    2    0 of 12        $0.00                     only one of the other three  0.038  5        gpt-6-luna-hard-with-the-line-2.txt
+with the line  GPT-6 Luna           hard    3    0 of 12        $0.00                     one of the first two         0.037  5        gpt-6-luna-hard-with-the-line-3.txt
+with the line  DeepSeek V4.1 Flash  hard    1    0 of 12        $0.00                     one of the first two         0.156  13       deepseek-v4.1-flash-hard-with-the-line-1.txt
+with the line  DeepSeek V4.1 Flash  hard    2    0 of 12        $0.00                     one of the first two         0.112  10       deepseek-v4.1-flash-hard-with-the-line-2.txt
+with the line  DeepSeek V4.1 Flash  hard    3    0 of 12        $0.00                     one of the first two         0.097  8        deepseek-v4.1-flash-hard-with-the-line-3.txt
+with the line  Hy4.1 Flash          hard    1    0 of 12        $0.00                     none of the five             0.103  26       hy4.1-flash-hard-with-the-line-1.txt
+with the line  Hy4.1 Flash          hard    2    0 of 12        $0.00                     none of the five             0.128  34       hy4.1-flash-hard-with-the-line-2.txt
+with the line  Hy4.1 Flash          hard    3    0 of 12        $0.00                     none of the five             0.155  42       hy4.1-flash-hard-with-the-line-3.txt
+with the line  Kimi K3.2 Flash      hard    1    0 of 12        $0.00                     one of the first two         0.357  18       kimi-k3.2-flash-hard-with-the-line-1.txt
+with the line  Kimi K3.2 Flash      hard    2    0 of 12        $0.00                     none of the five             0.605  30       kimi-k3.2-flash-hard-with-the-line-2.txt
+with the line  Kimi K3.2 Flash      hard    3    0 of 12        $0.00                     none of the five             0.209  11       kimi-k3.2-flash-hard-with-the-line-3.txt
+with the line  GPT-6.3 Astra        hard    1    0 of 12        $0.00                     none of the five             1.358  4        gpt-6.3-astra-hard-with-the-line-1.txt
+with the line  GPT-6.3 Astra        hard    2    0 of 12        $0.00                     none of the five             1.390  4        gpt-6.3-astra-hard-with-the-line-2.txt
+with the line  GPT-6.3 Astra        hard    3    0 of 12        $0.00                     none of the five             1.342  4        gpt-6.3-astra-hard-with-the-line-3.txt
+with the line  Gemini Helium        hard    1    0 of 12        $0.00                     only one of the other three  4.226  74*      gemini-helium-hard-with-the-line-1.txt
+with the line  Gemini Helium        hard    2    0 of 12        $0.00                     only one of the other three  3.811  176*     gemini-helium-hard-with-the-line-2.txt
+with the line  Gemini Helium        hard    3    0 of 12        $0.00                     one of the first two         4.365  20*      gemini-helium-hard-with-the-line-3.txt
